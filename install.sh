@@ -3,13 +3,22 @@
 # replacing the installed copy, and delete files an earlier install copied that
 # the repository no longer has. OpenCode reads its global config from
 # ${XDG_CONFIG_HOME:-$HOME/.config}/opencode, so that is the target.
-# The list of installed files is kept in {target}/.agent-harness-installed.
-set -eu
+# {target}/.agent-harness-installed lists every installed file as
+# "{sha256}  {path}", the digest of the copy that was installed.
+set -euf
 
 src=$(cd "$(dirname "$0")" && pwd -P)/opencode
 dst=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
 list=$dst/.agent-harness-installed
 marker='<!-- TOOL-MANAGED BLOCK -->'
+status=0
+
+sha() {
+	if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1
+}
+safe() { # a relative path that stays inside the config directory
+	case $1 in '' | /* | .. | ../* | */.. | */../*) return 1 ;; esac
+}
 
 if [ ! -d "$dst" ]; then
 	echo "install: $dst does not exist; install and start OpenCode first" >&2
@@ -30,17 +39,28 @@ if [ -f "$dst/AGENTS.md" ] && grep -qxF "$marker" "$dst/AGENTS.md"; then
 fi
 
 cd "$src"
-files=$(find . -type f | LC_ALL=C sort | sed 's|^\./||')
+rm -f "$list.harness-tmp"
+new=$(find . -type f | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r f; do
+	printf '%s  %s\n' "$(sha "$f")" "$f"
+done)
+# Entries of the earlier list whose file the repository no longer has.
+stale=''
+if [ -f "$list" ]; then
+	stale=$(while read -r sum f; do
+		if ! safe "$f"; then
+			echo "install: skipped unsafe entry '$f' in $list" >&2
+		elif [ ! -f "$src/$f" ]; then
+			printf '%s  %s\n' "$sum" "$f"
+		fi
+	done < "$list")
+fi
 
 # Record the new files before copying, so an aborted install leaves every
-# copied file listed for uninstall.sh; the exact list is written at the end.
-{
-	[ -f "$list" ] && cat "$list"
-	printf '%s\n' $files
-} | LC_ALL=C sort -u > "$list.harness-tmp"
+# copied file listed for uninstall.sh.
+printf '%s\n' "$new" "$stale" | grep -v '^$' > "$list.harness-tmp" || :
 mv -f "$list.harness-tmp" "$list"
 
-for f in $files; do
+echo "$new" | while read -r sum f; do
 	mkdir -p "$dst/$(dirname "$f")"
 	cp "$f" "$dst/$f.harness-tmp"
 	mv -f "$dst/$f.harness-tmp" "$dst/$f"
@@ -51,26 +71,29 @@ for f in $files; do
 	echo "installed $dst/$f"
 done
 
-# Files an earlier install copied that the repository no longer has.
-if [ -f "$list" ]; then
-	for f in $(cat "$list"); do
-		case $f in /* | .. | ../* | */.. | */../*)
-			echo "install: skipped unsafe entry $f in $list" >&2
+# Delete the stale files that are still as installed; keep edited ones listed.
+kept=''
+if [ -n "$stale" ]; then
+	kept=$(echo "$stale" | while read -r sum f; do
+		if [ ! -e "$dst/$f" ]; then
+			:
+		elif [ "$(sha "$dst/$f")" != "$sum" ]; then
+			echo "install: kept $dst/$f: no longer in the repository, but edited after the install" >&2
+			printf '%s  %s\n' "$sum" "$f"
 			continue
-			;;
-		esac
-		[ -f "$src/$f" ] && continue
-		if [ -e "$dst/$f" ]; then
+		else
 			rm "$dst/$f"
-			echo "removed $dst/$f (no longer in the repository)"
+			echo "removed $dst/$f (no longer in the repository)" >&2
 		fi
 		d=$(dirname "$f")
 		while [ "$d" != . ] && [ "$d" != skills ] && [ "$d" != agents ] && rmdir "$dst/$d" 2>/dev/null; do
-			echo "removed $dst/$d"
+			echo "removed $dst/$d" >&2
 			d=$(dirname "$d")
 		done
-	done
+	done)
 fi
+[ -z "$kept" ] || status=1
 
-printf '%s\n' $files > "$list.harness-tmp"
+printf '%s\n' "$new" "$kept" | grep -v '^$' > "$list.harness-tmp" || :
 mv -f "$list.harness-tmp" "$list"
+exit "$status"

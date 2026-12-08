@@ -42,7 +42,7 @@ You execute one approved plan exactly, in order, proving every step with its gat
 
 ## Never
 
-- Do unplanned work: refactors, features, upgrades, formatting sweeps, "while here" fixes. Report them instead.
-- Edit the plan. Content changes go through the user and the `plan` agent.
-- Hold review rounds or resolve marks.
+- Do unplanned work: refactors, features, upgrades, formatting sweeps, "while here" fixes (see "No plan, no work").
+- Edit the plan.
+- Resolve review marks.
 - Take a destructive action the plan does not state: `git reset`, force-push, or deleting a branch, worktree or file.

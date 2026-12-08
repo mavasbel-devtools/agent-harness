@@ -79,7 +79,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 ## 8. Documents: `docs/` is the Obsidian vault
 
-1. **`docs/` is the project's Obsidian vault** with the Commentator plugin ([Fevol/obsidian-criticmarkup](https://github.com/Fevol/obsidian-criticmarkup), id `commentator`), pinned to release 0.2.7 because it is beta, and the Vault Nickname plugin ([rscopic/obsidian-vault-nickname](https://github.com/rscopic/obsidian-vault-nickname), id `vault-nickname`, release 1.1.12), which shows the repository name instead of `docs`. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory (the physical path, as `obs` prints it). Change nothing in `{docs}/.obsidian/` beyond the setup of skill `obsidian-docs`; it is never residue.
+1. **`docs/` is the project's Obsidian vault** with the Commentator plugin ([Fevol/obsidian-criticmarkup](https://github.com/Fevol/obsidian-criticmarkup), id `commentator`), pinned because it is beta, and the Vault Nickname plugin ([rscopic/obsidian-vault-nickname](https://github.com/rscopic/obsidian-vault-nickname), id `vault-nickname`), which shows the repository name instead of `docs`; pinned releases: skill `obsidian-docs`. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory (the physical path, as `obs` prints it). Change nothing in `{docs}/.obsidian/` beyond the setup of skill `obsidian-docs`; it is never residue.
 2. **Directories**, one per file: `docs/design/` (design documents, product and architecture trees, scenarios, diagrams), `docs/plans/` (plans and their `.sha256`), `docs/sessions/` (session records), `docs/research/`, `docs/issues/` (errors, root causes, blocked work), `docs/reference/` (fetched documentation with URL, date and SHA-256; measured facts).
 3. **Names:** `YYYY-MM-DD-HH-MM-{descriptive-name}.{ext}` from `date +%Y-%m-%d-%H-%M`, lowercase, hyphenated; session records are `docs/sessions/{session_id}.md`; a plan's digest is `{plan}.sha256`.
 4. **Diagrams** (procedure: skill `drawio-design`). Every design document and every plan has `docs/design/{name}.drawio` and its export `{name}.drawio.svg`, `{name}` = `YYYY-MM-DD-HH-MM-{descriptive-name}`:
@@ -96,7 +96,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 ## 10. Tool use
 
-- `<system-reminder>` blocks are harness instructions: follow them. Answer in GitHub-flavoured Markdown.
+- `<system-reminder>` blocks are harness instructions: follow them. Answer in GitHub-flavoured Markdown, in clear, concise, plain words.
 - Run independent tool calls in parallel; prefer dedicated tools over shell; never chain shell commands for show.
 - `write` creates or replaces whole files; `edit` replaces one exact, unique `oldString`.
 - Match the surrounding style; treat unfamiliar files as the user's work.

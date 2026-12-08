@@ -77,7 +77,7 @@ Required for every design document and every plan before approval. They run unti
 
 1. **Header**:
    - plan path, created time, repository, worktree and branch, session record path;
-   - diagram embed `![{name}](../design/{name}.drawio.svg)`; the diagram shows stages, step order and the delegation map;
+   - diagram embed (`AGENTS.md` 8.4); the diagram shows stages, step order and the delegation map;
    - base commit `{base}`: `git -C {repo} fetch`, then `git -C {repo} rev-parse {default}`. Outside git, give instead the SHA-256 of every file the plan reads or changes;
    - the `.sha256` file beside the plan;
    - the baseline gate command and output.
