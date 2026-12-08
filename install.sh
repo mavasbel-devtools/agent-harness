@@ -65,7 +65,7 @@ fi
 } | grep -v '^$' | LC_ALL=C sort -u > "$list.harness-tmp" || :
 mv -f "$list.harness-tmp" "$list"
 
-echo "$new" | while read -r sum f; do
+printf '%s\n' "$new" | while read -r sum f; do
 	mkdir -p "$dst/$(dirname "$f")"
 	cp "$f" "$dst/$f.harness-tmp"
 	mv -f "$dst/$f.harness-tmp" "$dst/$f"
@@ -79,7 +79,7 @@ done
 # Delete the stale files that are still as installed; keep edited ones listed.
 kept=''
 if [ -n "$stale" ]; then
-	kept=$(echo "$stale" | while read -r sum f; do
+	kept=$(printf '%s\n' "$stale" | while read -r sum f; do
 		rm -f "$dst/$f.harness-tmp"
 		if [ ! -e "$dst/$f" ]; then
 			:

@@ -84,6 +84,14 @@ printf '%s  %s\n' "$(sha "$cfg/skills/gone/SKILL.md")" skills/gone/SKILL.md >> "
 check "install removes a dropped file with a leftover temporary file" quiet install
 check "  its folder is gone" test ! -e "$cfg/skills/gone"
 
+# A dropped entry whose name holds a backslash escape.
+mkdir -p "$cfg/skills/a\\cb" "$cfg/skills/z"
+echo stale > "$cfg/skills/a\\cb/SKILL.md"
+echo stale > "$cfg/skills/z/SKILL.md"
+printf '%s  %s\n' "$(sha "$cfg/skills/z/SKILL.md")" 'skills/a\cb/SKILL.md' "$(sha "$cfg/skills/z/SKILL.md")" skills/z/SKILL.md >> "$list"
+check "install removes dropped entries whose names hold a backslash" quiet install
+check "  both folders are gone" test ! -e "$cfg/skills/a\\cb" -a ! -e "$cfg/skills/z"
+
 # Negative: unsafe or glob entries in the list never delete anything else.
 echo keep > "$XDG_CONFIG_HOME/outside"
 echo "0  ../outside" >> "$list"
