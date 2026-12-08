@@ -54,9 +54,10 @@ sh uninstall.sh
 ```sh
 sh tests/test.sh
 TEST_SHELL=dash sh tests/test.sh   # both scripts under dash
+PATH=/usr/bin:/bin sh tests/test.sh   # shasum instead of sha256sum (macOS)
 ```
 
-Prints one `ok - …` line per check (58) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
+Prints one `ok - …` line per check (60) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
 
 ## Not included
 

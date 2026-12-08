@@ -6,6 +6,7 @@
 # {target}/.agent-harness-installed lists every installed file as
 # "{sha256}  {path}", the digest of the copy that was installed.
 set -euf
+unset CDPATH
 
 src=$(cd "$(dirname "$0")" && pwd -P)/opencode
 dst=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
@@ -14,14 +15,14 @@ marker='<!-- TOOL-MANAGED BLOCK -->'
 status=0
 
 sha() {
-	if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1
+	if command -v sha256sum >/dev/null 2>&1; then sha256sum < "$1"; else shasum -a 256 < "$1"; fi | cut -d ' ' -f 1
 }
 safe() { # a relative path that stays inside the config directory
 	case $1 in '' | /* | .. | ../* | */.. | */../*) return 1 ;; esac
 }
 
 if [ ! -d "$dst" ]; then
-	echo "install: $dst does not exist; install and start OpenCode first" >&2
+	printf '%s\n' "install: $dst does not exist; install and start OpenCode first" >&2
 	exit 1
 fi
 # Physical, absolute path: the script changes directory below.
@@ -35,7 +36,7 @@ if [ -f "$dst/AGENTS.md" ] && grep -qxF "$marker" "$dst/AGENTS.md"; then
 	live=$(sed -n "/^$marker\$/,\$p" "$dst/AGENTS.md")
 	repo=$(sed -n "/^$marker\$/,\$p" "$src/AGENTS.md")
 	if [ "$live" != "$repo" ]; then
-		echo "install: the tool-managed block of $dst/AGENTS.md differs from $src/AGENTS.md;" >&2
+		printf '%s\n' "install: the tool-managed block of $dst/AGENTS.md differs from $src/AGENTS.md;" >&2
 		echo "install: copy it into the repository first; nothing was changed" >&2
 		exit 1
 	fi
@@ -52,7 +53,7 @@ stale=''
 if [ -f "$list" ]; then
 	stale=$(while read -r sum f; do
 		if ! safe "$f"; then
-			echo "install: skipped unsafe entry '$f' in $list" >&2
+			printf '%s\n' "install: skipped unsafe entry '$f' in $list" >&2
 		elif [ ! -f "$src/$f" ]; then
 			printf '%s  %s\n' "$sum" "$f"
 		fi
@@ -73,10 +74,10 @@ printf '%s\n' "$new" | while read -r sum f; do
 	cp "$f" "$dst/$f.harness-tmp"
 	mv -f "$dst/$f.harness-tmp" "$dst/$f"
 	cmp -s "$f" "$dst/$f" || {
-		echo "install: $dst/$f differs from $src/$f after the copy" >&2
+		printf '%s\n' "install: $dst/$f differs from $src/$f after the copy" >&2
 		exit 1
 	}
-	echo "installed $dst/$f"
+	printf '%s\n' "installed $dst/$f"
 done
 
 # Delete the stale files that are still as installed; keep edited ones listed.
@@ -87,16 +88,16 @@ if [ -n "$stale" ]; then
 		if [ ! -e "$dst/$f" ]; then
 			:
 		elif ! printf '%s\n' "$stale" | grep -qxF "$(sha "$dst/$f")  $f"; then
-			echo "install: kept $dst/$f: no longer in the repository, but edited after the install" >&2
+			printf '%s\n' "install: kept $dst/$f: no longer in the repository, but edited after the install" >&2
 			printf '%s  %s\n' "$sum" "$f"
 			continue
 		else
 			rm "$dst/$f"
-			echo "removed $dst/$f (no longer in the repository)" >&2
+			printf '%s\n' "removed $dst/$f (no longer in the repository)" >&2
 		fi
 		d=$(dirname "$f")
 		while [ "$d" != . ] && [ "$d" != skills ] && [ "$d" != agents ] && rmdir "$dst/$d" 2>/dev/null; do
-			echo "removed $dst/$d" >&2
+			printf '%s\n' "removed $dst/$d" >&2
 			d=$(dirname "$d")
 		done
 	done)

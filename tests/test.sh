@@ -1,7 +1,8 @@
 #!/bin/sh
 # Tests for install.sh and uninstall.sh against a throw-away config directory.
 # Run: sh tests/test.sh   (prints one "ok" line per check, exits 1 on the first failure)
-# TEST_SHELL=dash sh tests/test.sh runs both scripts under dash instead of sh.
+# TEST_SHELL=dash sh tests/test.sh runs both scripts under dash instead of sh;
+# PATH=/usr/bin:/bin sh tests/test.sh uses shasum instead of sha256sum on macOS.
 set -u
 
 repo=$(cd "$(dirname "$0")/.." && pwd -P)
@@ -23,7 +24,7 @@ check() { # description, then the command that must succeed
 	if "$@"; then echo "ok - $d"; else echo "FAIL - $d" >&2; exit 1; fi
 }
 sha() {
-	if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1
+	if command -v sha256sum >/dev/null 2>&1; then sha256sum < "$1"; else shasum -a 256 < "$1"; fi | cut -d ' ' -f 1
 }
 install() { "$run" "$copy/install.sh"; }
 uninstall() { "$run" "$copy/uninstall.sh"; }
@@ -163,6 +164,11 @@ check "install succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/
 check "  the files land in that directory" test -f "$work/rel/cfg/opencode/AGENTS.md"
 check "uninstall succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/rel' && XDG_CONFIG_HOME=cfg $run '$copy/uninstall.sh'"
 check "  the files are gone" test ! -e "$work/rel/cfg/opencode/AGENTS.md"
+
+# An exported CDPATH must not redirect the script's relative cd.
+mkdir -p "$work/cd/cfg/opencode" "$work/cdother/cfg/opencode"
+check "install ignores an exported CDPATH" quiet sh -c "cd '$work/cd' && CDPATH='$work/cdother' XDG_CONFIG_HOME=cfg $run '$copy/install.sh'"
+check "  the files land in the intended directory" test -f "$work/cd/cfg/opencode/AGENTS.md" -a ! -e "$work/cdother/cfg/opencode/AGENTS.md"
 
 # Uninstall after a clean install, with temporary files left by an interrupted install.
 quiet install

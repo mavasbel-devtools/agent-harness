@@ -10,18 +10,18 @@ list=$dst/.agent-harness-installed
 status=0
 
 sha() {
-	if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1
+	if command -v sha256sum >/dev/null 2>&1; then sha256sum < "$1"; else shasum -a 256 < "$1"; fi | cut -d ' ' -f 1
 }
 
 rm -f "$list.harness-tmp"
 if [ ! -f "$list" ]; then
-	echo "uninstall: $list is missing; nothing to remove"
+	printf '%s\n' "uninstall: $list is missing; nothing to remove"
 	exit 0
 fi
 
 while read -r sum f; do
 	case $f in '' | /* | .. | ../* | */.. | */../*)
-		echo "uninstall: skipped unsafe entry '$f' in $list" >&2
+		printf '%s\n' "uninstall: skipped unsafe entry '$f' in $list" >&2
 		status=1
 		continue
 		;;
@@ -32,24 +32,24 @@ while read -r sum f; do
 	if [ ! -e "$dst/$f" ]; then
 		:
 	elif ! grep -qxF "$(sha "$dst/$f")  $f" "$list"; then
-		echo "uninstall: kept $dst/$f: edited after the install" >&2
+		printf '%s\n' "uninstall: kept $dst/$f: edited after the install" >&2
 		status=1
 		continue
 	else
 		rm "$dst/$f"
-		echo "removed $dst/$f"
+		printf '%s\n' "removed $dst/$f"
 	fi
 	# Empty folders the install created below skills/; skills/, agents/ and
 	# the config directory itself stay.
 	d=$(dirname "$f")
 	while [ "$d" != . ] && [ "$d" != skills ] && [ "$d" != agents ] && rmdir "$dst/$d" 2>/dev/null; do
-		echo "removed $dst/$d"
+		printf '%s\n' "removed $dst/$d"
 		d=$(dirname "$d")
 	done
 done < "$list"
 
 if [ "$status" -eq 0 ]; then
 	rm "$list"
-	echo "removed $list"
+	printf '%s\n' "removed $list"
 fi
 exit "$status"
