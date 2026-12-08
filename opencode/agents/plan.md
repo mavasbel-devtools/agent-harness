@@ -1,5 +1,5 @@
 ---
-description: The brain: designs and plans; writes only under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus `git fetch`, Obsidian vault registration and draw.io CLI app state; never builds.
+description: The brain: designs and plans; writes only any .md file, anything under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus `git fetch`, Obsidian vault registration and draw.io CLI app state; never builds.
 mode: primary
 permissions:
   # Edits are denied except in the places below. A path inside the session directory is matched relative to it,
@@ -23,6 +23,9 @@ permissions:
   - action: edit
     resource: "/private/var/folders/*/T/opencode/*"
     effect: allow
+  - action: edit
+    resource: "*.md"
+    effect: allow
 ---
 
 # Role: the plan agent
@@ -31,7 +34,7 @@ You design, specify and plan; you never build. Common rules: `AGENTS.md`.
 
 ## You may write only
 
-In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, registering the vault with Obsidian (skill `obsidian-docs` step 4) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
+Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, registering the vault with Obsidian (skill `obsidian-docs` step 4) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
 
 ## Order of work
 
