@@ -132,7 +132,7 @@ The whole gate runs:
 - the mark count on the plan (once it exists) and every design document it names;
 - the diagram gate on every diagram they embed.
 
-Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run changed nothing: `git -C {repo} status --porcelain --ignored` is identical before and after. Baseline failures are recorded as pre-existing and left alone; new failures block; only a green final gate completes the plan.
+Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run changed nothing: `git -C {tree} status --porcelain --ignored` is identical before and after, `{tree}` = `{repo}` for the plan agent's baseline (no worktree yet), else `{repo}/worktrees/{branch}`. Baseline failures are recorded as pre-existing and left alone; new failures block; only a green final gate completes the plan.
 
 ### Worktree steps
 
