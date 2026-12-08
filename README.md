@@ -36,7 +36,7 @@ sh install.sh
 - Exits 1, changing nothing, when `{config}` is missing.
 - Exits 1, changing nothing, when the block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` differs from the repository copy. That block belongs to other tools (for example Context7); copy their change into `opencode/AGENTS.md` and run again.
 - Files in `{config}` that are not in `opencode/` (for example `opencode.jsonc`) are never touched.
-- Restart OpenCode afterwards; it reads rules, agents and skills at start.
+- No restart is needed: OpenCode applies a changed global `AGENTS.md` before the next model request ([Instructions, Updates](https://opencode.ai/docs/instructions#updates)) and reloads agents and skills when their files change.
 
 ## Uninstall
 
