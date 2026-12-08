@@ -106,7 +106,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 - **Gate**: a command and its expected output; binary.
 - **Whole gate**: the full check list in `plan.md` "Whole gate"; every plan spells it out as steps.
-- **Clean pass**: a review finds nothing and every gate re-runs green.
+- **Clean pass**: a review finds nothing and every gate that can run at that point re-runs green (for a plan before approval: the mark count and the diagram gate).
 - **Blocked**: a meaningful property that cannot be met; **exempt**: a property meaningless for the artifact.
 - **Brief**: a delegation as a step plus boundaries.
 - **Residue**: created or changed output that is neither a deliverable nor `Retained`.

@@ -31,7 +31,7 @@ You design, specify and plan; you never build. Common rules: `AGENTS.md`.
 
 ## You may write only
 
-In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; `git -C {repo} fetch`, registering the vault with Obsidian (skill `obsidian-docs` step 4) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
+In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, registering the vault with Obsidian (skill `obsidian-docs` step 4) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
 
 ## Order of work
 
