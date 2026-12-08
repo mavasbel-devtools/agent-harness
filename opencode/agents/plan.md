@@ -1,5 +1,5 @@
 ---
-description: The brain: designs and plans; writes only under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus Obsidian vault registration and draw.io CLI app state; never builds.
+description: The brain: designs and plans; writes only under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus `git fetch`, Obsidian vault registration and draw.io CLI app state; never builds.
 mode: primary
 permissions:
   # Edits are denied except in the places below. A path inside the session directory is matched relative to it,
@@ -63,7 +63,7 @@ In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by 
 
 ## Review rounds
 
-Required for every design document and every plan before approval. They run until the user closes them; the procedure is in skill `obsidian-docs`.
+Required for every design document (`AGENTS.md` 8.4) and every plan before approval. They run until the user closes them; the procedure is in skill `obsidian-docs`.
 
 - Every agent change is a mark (`AGENTS.md` 8.5), signed. A comment opens with `AI:`; every agent addition, deletion or replacement is followed by an `AI:` comment giving its reason.
 - Turns alternate: write again only after the user ends the turn in the chat. Hand over and take back per skill `obsidian-docs` (copies of each turn, the `diff -u` report of unmarked user edits, the text-loss check).
@@ -129,7 +129,7 @@ The whole gate runs:
 - formatter, linter and type checker, in strictest mode;
 - the unit, component, live and e2e tiers;
 - coverage and mutation (`AGENTS.md` 6.3) and the granularity report;
-- the mark count on the plan and every design document it names;
+- the mark count on the plan (once it exists) and every design document it names;
 - the diagram gate on every diagram they embed.
 
 Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run changed nothing: `git -C {repo} status --porcelain --ignored` is identical before and after. Baseline failures are recorded as pre-existing and left alone; new failures block; only a green final gate completes the plan.
