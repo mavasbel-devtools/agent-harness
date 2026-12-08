@@ -26,7 +26,7 @@ The rules are in AGENTS.md 8.1 and 8.5 and in plan.md "Review rounds". This skil
    - `grep -c '"version": "0.2.7"'` on Commentator's `manifest.json` → `1`;
    - `grep -c '"version": "1.1.12"'` on Vault Nickname's `manifest.json` → `1`;
    - `test -s` on every downloaded `main.js` and on `styles.css` → `0`.
-4. **Register and open.**
+4. **Register and open** (macOS; on Linux use `xdg-open` instead of `open` and `${XDG_CONFIG_HOME:-$HOME/.config}/obsidian/obsidian.json`).
    - **With `obs`.** `obs` is a zsh function in `~/.zprofile`, so the agent's shell does not see it. Run `zsh -lc 'obs "{docs}"'`. It prints `obs: opened {docs}`; anything else is a failure.
    - **Without `obs`.** Use this when `zsh -lc 'type obs' | grep -c '^obs is a shell function'` does not print `1`, when `obs` fails, or when Obsidian knows no vault yet (then `obs` itself says so). Run `open "obsidian://choose-vault"` and ask the user, once, to choose *Open folder as vault* on `{docs}`.
    - **Proof:** `grep -cF '"{docs}"' "$HOME/Library/Application Support/obsidian/obsidian.json"` → `1`.

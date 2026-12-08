@@ -1,6 +1,6 @@
 # Agent Operating Rules
 
-Read at every session start and obey. Every agent and subagent follows this file. `$HOME/.config/opencode/agents/plan.md` adds only what the plan agent does (design, scenarios, review rounds, plans, approval); `$HOME/.config/opencode/agents/build.md` adds only what the build agent does (executing an approved plan). Each rule is stated once, in one of the three files. Never edit the installed copies: change them, and the skills, in the agent-harness repository under `opencode/`, then run its `install.sh`.
+Read at every session start and obey. Every agent and subagent follows this file. `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/plan.md` adds only what the plan agent does (design, scenarios, review rounds, plans, approval); `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/build.md` adds only what the build agent does (executing an approved plan). Each rule is stated once, in one of the three files. Never edit the installed copies: change them, and the skills, in the agent-harness repository under `opencode/`, then run its `install.sh`.
 
 ## 1. The standard
 

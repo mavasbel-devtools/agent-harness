@@ -11,7 +11,7 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 | `opencode/agents/build.md` | `{config}/agents/build.md` | The build agent: executes an approved plan |
 | `opencode/skills/drawio-design/SKILL.md` | `{config}/skills/drawio-design/SKILL.md` | Skill: draw.io diagrams through the drawio MCP and CLI |
 | `opencode/skills/obsidian-docs/SKILL.md` | `{config}/skills/obsidian-docs/SKILL.md` | Skill: the `docs/` Obsidian vault and review rounds |
-| `install.sh` | — | Copies every file under `opencode/` into `{config}`, replacing what is there |
+| `install.sh` | — | Copies every file under `opencode/` into `{config}`, replacing what is there, and records them in `{config}/.agent-harness-installed` |
 | `uninstall.sh` | — | Deletes those files from `{config}` again |
 | `tests/test.sh` | — | Tests both scripts against a throw-away config directory |
 
@@ -20,7 +20,7 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 ## Prerequisites
 
 - OpenCode installed and started once, so `{config}` exists.
-- A POSIX `sh`, `find`, `cmp`, `sed` (macOS and Linux have them).
+- A POSIX `sh`, `find`, `cmp`, `sed` (macOS and Linux have them; tested with macOS `/bin/sh` and `dash`).
 
 ## Install
 
@@ -28,7 +28,9 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 sh install.sh
 ```
 
-- Prints `installed {path}` per file. Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file.
+- Prints `installed {path}` per file. Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file in place; it may leave a `{path}.harness-tmp`, which the next install replaces and `uninstall.sh` deletes.
+- Writes the installed paths to `{config}/.agent-harness-installed`. A file an earlier install copied that the repository no longer has (for example a renamed skill) is deleted, with its empty folders, and printed as `removed {path} (no longer in the repository)`.
+- Exits 1 with a message if a copy does not equal its source afterwards.
 - Exits 1, changing nothing, when `{config}` is missing.
 - Exits 1, changing nothing, when the block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` differs from the repository copy. That block belongs to other tools (for example Context7); copy their change into `opencode/AGENTS.md` and run again.
 - Files in `{config}` that are not in `opencode/` (for example `opencode.jsonc`) are never touched.
@@ -40,8 +42,9 @@ sh install.sh
 sh uninstall.sh
 ```
 
-- Deletes every installed file that still equals its repository copy and prints `removed {path}`; removes the skill folders once empty. `agents/` and `{config}` itself stay.
-- A file edited after the install is kept and named on stderr, and the script exits 1.
+- Deletes every file listed in `{config}/.agent-harness-installed` that still equals its repository copy (or is no longer in the repository), any leftover `{path}.harness-tmp`, and the skill folders once empty, printing `removed {path}`; then deletes the list. `skills/`, `agents/` and `{config}` itself stay, so nothing the install did not create is removed.
+- A file edited after the install is kept and named on stderr, the list is kept, and the script exits 1.
+- Without the list (never installed), it prints that and exits 0.
 - Without `agents/plan.md` and `agents/build.md`, OpenCode falls back to its built-in plan and build agents.
 
 ## Test
@@ -50,7 +53,7 @@ sh uninstall.sh
 sh tests/test.sh
 ```
 
-Prints one `ok - …` line per check (19) and exits 0, or prints `FAIL - …` and exits 1. It sets `XDG_CONFIG_HOME` to a temporary directory and deletes it at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
+Prints one `ok - …` line per check (28) and exits 0, or prints `FAIL - …` and exits 1. It sets `XDG_CONFIG_HOME` to a temporary directory and deletes it at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
 
 ## Not included
 
