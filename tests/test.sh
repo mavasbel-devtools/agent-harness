@@ -99,6 +99,20 @@ chmod 755 "$cfg/skills/obsidian-docs"
 check "  every repository file is already listed" test "$(printf '%s\n' $files | grep -cvxF -f "$(cut -c67- "$list" > "$work/paths" && echo "$work/paths")")" = 0
 quiet install
 
+# An interrupted reinstall after a repository change: files not yet copied
+# still hold the earlier copy, and uninstall still treats them as installed.
+quiet install
+echo "newer line" >> "$copy/opencode/agents/build.md"
+chmod 500 "$cfg/agents"
+check "reinstall exits 1 when it cannot copy into agents/" fails install
+chmod 755 "$cfg/agents"
+echo partial > "$cfg/agents/build.md.harness-tmp"
+check "uninstall after the interrupted reinstall succeeds" quiet uninstall
+check "  every installed file is gone" none_installed
+check "  the leftover temporary file is gone" test ! -e "$cfg/agents/build.md.harness-tmp"
+check "  the list is gone" test ! -e "$list"
+quiet install
+
 # Negative: the tool-managed block changed outside the repository.
 echo "changed by a tool" >> "$cfg/AGENTS.md"
 before=$(cat "$cfg/AGENTS.md")

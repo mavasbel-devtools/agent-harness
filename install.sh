@@ -57,8 +57,12 @@ if [ -f "$list" ]; then
 fi
 
 # Record the new files before copying, so an aborted install leaves every
-# copied file listed for uninstall.sh.
-printf '%s\n' "$new" "$stale" | grep -v '^$' > "$list.harness-tmp" || :
+# copied file listed for uninstall.sh. The earlier entries stay too: a file the
+# aborted run had not copied yet still holds the earlier installed copy.
+{
+	printf '%s\n' "$new"
+	[ -f "$list" ] && cat "$list"
+} | grep -v '^$' | LC_ALL=C sort -u > "$list.harness-tmp" || :
 mv -f "$list.harness-tmp" "$list"
 
 echo "$new" | while read -r sum f; do
@@ -78,7 +82,7 @@ if [ -n "$stale" ]; then
 	kept=$(echo "$stale" | while read -r sum f; do
 		if [ ! -e "$dst/$f" ]; then
 			:
-		elif [ "$(sha "$dst/$f")" != "$sum" ]; then
+		elif ! printf '%s\n' "$stale" | grep -qxF "$(sha "$dst/$f")  $f"; then
 			echo "install: kept $dst/$f: no longer in the repository, but edited after the install" >&2
 			printf '%s  %s\n' "$sum" "$f"
 			continue
