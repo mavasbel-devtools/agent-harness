@@ -24,6 +24,9 @@ if [ ! -d "$dst" ]; then
 	echo "install: $dst does not exist; install and start OpenCode first" >&2
 	exit 1
 fi
+# Physical, absolute path: the script changes directory below.
+dst=$(cd "$dst" && pwd -P)
+list=$dst/.agent-harness-installed
 
 # The block below the marker in AGENTS.md belongs to other tools (for example
 # Context7). If they changed it since the repository copy was taken, stop, so

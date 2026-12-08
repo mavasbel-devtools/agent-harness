@@ -30,7 +30,7 @@ sh install.sh
 
 - Prints `installed {path}` per file. Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file in place; it may leave a `{path}.harness-tmp`, which the next install replaces and `uninstall.sh` deletes.
 - Writes `{sha256}  {path}` per installed file to `{config}/.agent-harness-installed`, the digest of the installed copy. A file an earlier install copied that the repository no longer has (for example a renamed skill) is deleted, with its empty folders, and printed as `removed {path} (no longer in the repository)`; if it was edited after that install it is kept, stays listed, and the script exits 1.
-- The list is updated before copying, keeping the earlier entries, so after an aborted install every file is listed with the digest of whichever copy it holds; the next complete install writes the exact list.
+- The list is updated before copying, keeping the earlier entries, so after an aborted install every file is listed with the digest of whichever copy it holds; the next complete install writes the exact list. A file that existed before the first install and that the aborted run had not reached yet keeps its own content; `uninstall.sh` then keeps it as edited and exits 1 until a complete install has run.
 - Exits 1 with a message if a copy does not equal its source afterwards.
 - A list entry that is empty, absolute or has a `..` path component is skipped with a message: neither script ever deletes outside `{config}`.
 - Exits 1, changing nothing, when `{config}` is missing.
@@ -56,7 +56,7 @@ sh tests/test.sh
 TEST_SHELL=dash sh tests/test.sh   # both scripts under dash
 ```
 
-Prints one `ok - …` line per check (54) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
+Prints one `ok - …` line per check (58) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
 
 ## Not included
 

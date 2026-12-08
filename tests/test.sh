@@ -157,6 +157,13 @@ echo partial > "$work/fresh/opencode/.agent-harness-installed.harness-tmp"
 check "uninstall without a list removes a leftover temporary list" quiet env XDG_CONFIG_HOME="$work/fresh" "$run" "$copy/uninstall.sh"
 check "  the temporary list is gone" test ! -e "$work/fresh/opencode/.agent-harness-installed.harness-tmp"
 
+# A relative XDG_CONFIG_HOME (OpenCode accepts one).
+mkdir -p "$work/rel/cfg/opencode"
+check "install succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/rel' && XDG_CONFIG_HOME=cfg $run '$copy/install.sh'"
+check "  the files land in that directory" test -f "$work/rel/cfg/opencode/AGENTS.md"
+check "uninstall succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/rel' && XDG_CONFIG_HOME=cfg $run '$copy/uninstall.sh'"
+check "  the files are gone" test ! -e "$work/rel/cfg/opencode/AGENTS.md"
+
 # Uninstall after a clean install, with temporary files left by an interrupted install.
 quiet install
 echo partial > "$cfg/agents/plan.md.harness-tmp"
