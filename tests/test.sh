@@ -76,6 +76,14 @@ rm -r "$cfg/skills/edited"
 check "install succeeds once it is gone" quiet install
 check "  the list names exactly the repository files" list_matches
 
+# A leftover temporary file of a file dropped from the repository.
+mkdir -p "$cfg/skills/gone"
+echo stale > "$cfg/skills/gone/SKILL.md"
+echo partial > "$cfg/skills/gone/SKILL.md.harness-tmp"
+printf '%s  %s\n' "$(sha "$cfg/skills/gone/SKILL.md")" skills/gone/SKILL.md >> "$list"
+check "install removes a dropped file with a leftover temporary file" quiet install
+check "  its folder is gone" test ! -e "$cfg/skills/gone"
+
 # Negative: unsafe or glob entries in the list never delete anything else.
 echo keep > "$XDG_CONFIG_HOME/outside"
 echo "0  ../outside" >> "$list"
@@ -134,6 +142,12 @@ check "  and keeps the edited file" test -e "$cfg/agents/build.md"
 check "  and removes the unedited ones" test ! -e "$cfg/agents/plan.md"
 check "  and keeps the list" test -e "$list"
 rm "$cfg/agents/build.md"
+
+# A first install interrupted before its list was renamed.
+mkdir -p "$work/fresh/opencode"
+echo partial > "$work/fresh/opencode/.agent-harness-installed.harness-tmp"
+check "uninstall without a list removes a leftover temporary list" quiet env XDG_CONFIG_HOME="$work/fresh" "$run" "$copy/uninstall.sh"
+check "  the temporary list is gone" test ! -e "$work/fresh/opencode/.agent-harness-installed.harness-tmp"
 
 # Uninstall after a clean install, with temporary files left by an interrupted install.
 quiet install

@@ -13,6 +13,7 @@ sha() {
 	if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1
 }
 
+rm -f "$list.harness-tmp"
 if [ ! -f "$list" ]; then
 	echo "uninstall: $list is missing; nothing to remove"
 	exit 0
@@ -47,7 +48,6 @@ while read -r sum f; do
 	done
 done < "$list"
 
-rm -f "$list.harness-tmp"
 if [ "$status" -eq 0 ]; then
 	rm "$list"
 	echo "removed $list"

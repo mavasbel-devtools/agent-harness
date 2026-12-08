@@ -80,6 +80,7 @@ done
 kept=''
 if [ -n "$stale" ]; then
 	kept=$(echo "$stale" | while read -r sum f; do
+		rm -f "$dst/$f.harness-tmp"
 		if [ ! -e "$dst/$f" ]; then
 			:
 		elif ! printf '%s\n' "$stale" | grep -qxF "$(sha "$dst/$f")  $f"; then
