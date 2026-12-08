@@ -63,3 +63,5 @@ Prints one `ok - …` line per check (60) and exits 0, or prints `FAIL - …` an
 
 - `opencode.jsonc` (holds credentials and machine-specific MCP entries).
 - The `obs` zsh function used by skill `obsidian-docs`; the skill also covers registering a vault without it.
+- The OpenCode plugin that provides the `session-id` tool required by `AGENTS.md` 9.1; it is not part of OpenCode.
+- The drawio MCP server (an `opencode.jsonc` entry) and the draw.io desktop CLI used by skill `drawio-design`, and the Obsidian app used by skill `obsidian-docs`.
