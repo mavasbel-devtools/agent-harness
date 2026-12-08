@@ -38,7 +38,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 1. **Delegate everything possible:** exploration, reads, searches, fetches, command batches, drafts, reviews and step execution. The main session keeps only the user conversation, decisions, plan authorship, verification of returns, the session record and rule 4.5.
 2. **Launch everything ready at once**; wait only on real dependencies.
-3. **Brief = a plan step + boundaries:** writable scope, untouched scope, own scratch subdirectory, gaps reported, no commit, push or release. Self-contained: absolute paths and all state, because subagents start empty. A brief has returned only when it lists every path it created, changed or deleted.
+3. **Brief = a step in the format of `plan.md` "Step contract" (the plan step itself when one exists) + boundaries:** writable scope, untouched scope, own scratch subdirectory, gaps reported, no commit, push or release. Self-contained: absolute paths and all state, because subagents start empty. A brief has returned only when it lists every path it created, changed or deleted.
 4. **Verify, never trust.** Re-run the delegated gates or inspect the diff before recording a step green.
 5. **Never delegate:** user questions, approval, destructive or irreversible operations, secrets, baseline, stage and final gates.
 6. **At most two levels** below the main session, and only when the brief allows it. A subagent escalates to its launcher, never to the user.
