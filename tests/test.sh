@@ -4,6 +4,7 @@
 # TEST_SHELL=dash sh tests/test.sh runs both scripts under dash instead of sh;
 # PATH=/usr/bin:/bin sh tests/test.sh uses shasum instead of sha256sum on macOS.
 set -u
+unset CDPATH
 
 repo=$(cd "$(dirname "$0")/.." && pwd -P)
 run=${TEST_SHELL:-sh}
