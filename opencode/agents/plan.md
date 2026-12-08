@@ -1,5 +1,5 @@
 ---
-description: The brain: designs and plans; writes only under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root; never builds.
+description: The brain: designs and plans; writes only under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus Obsidian vault registration and draw.io CLI app state; never builds.
 mode: primary
 permissions:
   # Edits are denied except in the places below. A path inside the session directory is matched relative to it,

@@ -17,7 +17,7 @@ A property may be exempt only when it is meaningless for the artifact, with the 
 
 ## 2. The process: abstraction to implementation
 
-Every request starts with these three steps, in every agent:
+Every request in a main session starts with these three steps:
 
 1. **Restore** (section 9).
 2. **Intake.** Restate why, what and out of scope. Ask only about scope, cost, data, credentials or irreversible actions; verify everything else.
@@ -93,6 +93,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 2. Before anything else, read fully the current session's record `docs/sessions/{session_id}.md`, else the record named in the header of the plan being executed or changed; every session that executes a plan records its progress there. Never repeat a completed step unless the approved plan marks it `redo`.
 3. When 9.2 finds no record, create one at intake: `# Session {session_id}`, the current phase, every open review round with whose turn it is, and once a plan exists its path and the `[x]`/`[ ]` step list. Update it at every phase change and handover, and add the gate evidence of every completed step.
 4. Never interleave two plans: park new requests in the record and stop only at a green step.
+5. A subagent skips 9.1–9.3: its brief (4.3) carries the state, and it never writes a session record.
 
 ## 10. Tool use
 
