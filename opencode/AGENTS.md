@@ -73,7 +73,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 ## 7. Git
 
-1. **Never work on the default branch.** Work only in the plan's worktree `{repo}/worktrees/{branch}`, `{branch}` = `{type}-{descriptive-name}` with `{type}` one of `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. `{docs}` (8.1) is never part of a worktree.
+1. **Never work on the default branch.** Work only in the plan's worktree `{repo}/worktrees/{branch}`, `{branch}` = `{type}-{descriptive-name}` with `{type}` one of `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. `{docs}` (8.1) is outside this rule: it stays in the session working directory and is never part of a worktree.
 2. **Credentials** live only in gitignored `.env` files, described by a tracked `.env.example`.
 3. **Only the main session commits**; integration happens only after the user chooses merge or pull request.
 

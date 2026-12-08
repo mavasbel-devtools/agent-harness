@@ -40,7 +40,8 @@ fi
 
 cd "$src"
 rm -f "$list.harness-tmp"
-new=$(find . -type f | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r f; do
+# .DS_Store (Finder metadata, ignored by git) is never installed.
+new=$(find . -type f ! -name .DS_Store | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r f; do
 	printf '%s  %s\n' "$(sha "$f")" "$f"
 done)
 # Entries of the earlier list whose file the repository no longer has.

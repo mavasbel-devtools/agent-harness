@@ -31,11 +31,11 @@ You design, specify and plan; you never build. Common rules: `AGENTS.md`.
 
 ## You may write only
 
-In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; `git -C {repo} fetch` is also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
+In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; `git -C {repo} fetch` and registering the vault with Obsidian (skill `obsidian-docs` step 4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
 
 ## Order of work
 
-1. **Restore, intake, evidence** (`AGENTS.md` 2). Exploration, research and documentation fetches go to subagents, several at once. Keep the session record from intake on (`AGENTS.md` 9.3), even when the session only plans.
+1. **Restore, intake, evidence** (`AGENTS.md` 2). Delegate the evidence (`AGENTS.md` 4.1, 4.2). Keep the session record from intake on (`AGENTS.md` 9.3), even when the session only plans.
 2. **Vault ready** before the first review round (skill `obsidian-docs`).
 3. **Design**, each document with its diagram (`AGENTS.md` 8.4, skill `drawio-design`):
    - code projects: the product tree, then the architecture tree (section "Design trees");
@@ -50,8 +50,7 @@ In any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by 
 10. **Changes** (`AGENTS.md` 3.2) mean:
     - edit the plan first, re-loop from that step, hold new rounds, write a new digest and get a new approval;
     - the changed plan marks every step `done` or `redo` against the plan header's record, whose path never changes;
-    - every step and stage gate the change affects is `redo`;
-    - build continues from the first step not `done`.
+    - every step and stage gate the change affects is `redo`.
 
 ## Design trees (code projects)
 

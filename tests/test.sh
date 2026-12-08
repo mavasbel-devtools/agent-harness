@@ -11,10 +11,11 @@ trap 'chmod -R u+rwx "$work"; rm -rf "$work"' EXIT
 copy="$work/repo"
 mkdir -p "$copy"
 cp -R "$repo/install.sh" "$repo/uninstall.sh" "$repo/opencode" "$copy/"
+echo finder > "$copy/opencode/.DS_Store"
 export XDG_CONFIG_HOME="$work/config"
 cfg="$XDG_CONFIG_HOME/opencode"
 list="$cfg/.agent-harness-installed"
-files=$(cd "$copy/opencode" && find . -type f | LC_ALL=C sort | sed 's|^\./||')
+files=$(cd "$copy/opencode" && find . -type f ! -name .DS_Store | LC_ALL=C sort | sed 's|^\./||')
 
 check() { # description, then the command that must succeed
 	d=$1
@@ -54,6 +55,7 @@ check "install succeeds" quiet install
 check "  every file equals the repository copy" all_installed
 check "  the list names every file with its digest" list_matches
 check "  other files are untouched" test "$(cat "$cfg/opencode.jsonc")" = other
+check "  .DS_Store is not installed" test ! -e "$cfg/.DS_Store"
 check "  no temporary file is left" test -z "$(find "$cfg" -name '*.harness-tmp')"
 check "install again succeeds (idempotent)" quiet install
 check "  every file still equals the repository copy" all_installed

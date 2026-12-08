@@ -11,7 +11,7 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 | `opencode/agents/build.md` | `{config}/agents/build.md` | The build agent: executes an approved plan |
 | `opencode/skills/drawio-design/SKILL.md` | `{config}/skills/drawio-design/SKILL.md` | Skill: draw.io diagrams through the drawio MCP and CLI |
 | `opencode/skills/obsidian-docs/SKILL.md` | `{config}/skills/obsidian-docs/SKILL.md` | Skill: the `docs/` Obsidian vault and review rounds |
-| `install.sh` | — | Copies every file under `opencode/` into `{config}`, replacing what is there, and records them in `{config}/.agent-harness-installed` |
+| `install.sh` | — | Copies every file under `opencode/` except `.DS_Store` into `{config}`, replacing what is there, and records them in `{config}/.agent-harness-installed` |
 | `uninstall.sh` | — | Deletes those files from `{config}` again |
 | `tests/test.sh` | — | Tests both scripts against a throw-away config directory |
 
@@ -56,7 +56,7 @@ sh tests/test.sh
 TEST_SHELL=dash sh tests/test.sh   # both scripts under dash
 ```
 
-Prints one `ok - …` line per check (42) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
+Prints one `ok - …` line per check (43) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
 
 ## Not included
 
