@@ -16,6 +16,12 @@ if [ ! -f "$list" ]; then
 fi
 
 for f in $(cat "$list"); do
+	case $f in /* | .. | ../* | */.. | */../*)
+		echo "uninstall: skipped unsafe entry $f in $list" >&2
+		status=1
+		continue
+		;;
+	esac
 	if [ ! -e "$dst/$f" ]; then
 		:
 	elif [ -f "$src/$f" ] && ! cmp -s "$src/$f" "$dst/$f"; then

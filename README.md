@@ -30,7 +30,9 @@ sh install.sh
 
 - Prints `installed {path}` per file. Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file in place; it may leave a `{path}.harness-tmp`, which the next install replaces and `uninstall.sh` deletes.
 - Writes the installed paths to `{config}/.agent-harness-installed`. A file an earlier install copied that the repository no longer has (for example a renamed skill) is deleted, with its empty folders, and printed as `removed {path} (no longer in the repository)`.
+- The list is updated before copying, so an aborted install still lists every file it copied.
 - Exits 1 with a message if a copy does not equal its source afterwards.
+- A list entry that is absolute or contains `..` is skipped with a message: neither script ever deletes outside `{config}`.
 - Exits 1, changing nothing, when `{config}` is missing.
 - Exits 1, changing nothing, when the block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` differs from the repository copy. That block belongs to other tools (for example Context7); copy their change into `opencode/AGENTS.md` and run again.
 - Files in `{config}` that are not in `opencode/` (for example `opencode.jsonc`) are never touched.
@@ -42,7 +44,7 @@ sh install.sh
 sh uninstall.sh
 ```
 
-- Deletes every file listed in `{config}/.agent-harness-installed` that still equals its repository copy (or is no longer in the repository), any leftover `{path}.harness-tmp`, and the skill folders once empty, printing `removed {path}`; then deletes the list. `skills/`, `agents/` and `{config}` itself stay, so nothing the install did not create is removed.
+- Deletes every file listed in `{config}/.agent-harness-installed` that still equals its repository copy (or is no longer in the repository), any leftover `{path}.harness-tmp`, and the skill folders once empty, printing `removed {path}`; then deletes the list. `skills/`, `agents/` and `{config}` itself stay, so nothing the install did not create is removed. An unsafe list entry (absolute or with `..`) is skipped and makes the script exit 1.
 - A file edited after the install is kept and named on stderr, the list is kept, and the script exits 1.
 - Without the list (never installed), it prints that and exits 0.
 - Without `agents/plan.md` and `agents/build.md`, OpenCode falls back to its built-in plan and build agents.
@@ -53,7 +55,7 @@ sh uninstall.sh
 sh tests/test.sh
 ```
 
-Prints one `ok - …` line per check (28) and exits 0, or prints `FAIL - …` and exits 1. It sets `XDG_CONFIG_HOME` to a temporary directory and deletes it at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
+Prints one `ok - …` line per check (35) and exits 0, or prints `FAIL - …` and exits 1. It sets `XDG_CONFIG_HOME` to a temporary directory and deletes it at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
 
 ## Not included
 

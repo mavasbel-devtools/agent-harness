@@ -32,6 +32,14 @@ fi
 cd "$src"
 files=$(find . -type f | LC_ALL=C sort | sed 's|^\./||')
 
+# Record the new files before copying, so an aborted install leaves every
+# copied file listed for uninstall.sh; the exact list is written at the end.
+{
+	[ -f "$list" ] && cat "$list"
+	printf '%s\n' $files
+} | LC_ALL=C sort -u > "$list.harness-tmp"
+mv -f "$list.harness-tmp" "$list"
+
 for f in $files; do
 	mkdir -p "$dst/$(dirname "$f")"
 	cp "$f" "$dst/$f.harness-tmp"
@@ -46,13 +54,18 @@ done
 # Files an earlier install copied that the repository no longer has.
 if [ -f "$list" ]; then
 	for f in $(cat "$list"); do
+		case $f in /* | .. | ../* | */.. | */../*)
+			echo "install: skipped unsafe entry $f in $list" >&2
+			continue
+			;;
+		esac
 		[ -f "$src/$f" ] && continue
 		if [ -e "$dst/$f" ]; then
 			rm "$dst/$f"
 			echo "removed $dst/$f (no longer in the repository)"
 		fi
 		d=$(dirname "$f")
-		while [ "$d" != . ] && [ "$d" != skills ] && rmdir "$dst/$d" 2>/dev/null; do
+		while [ "$d" != . ] && [ "$d" != skills ] && [ "$d" != agents ] && rmdir "$dst/$d" 2>/dev/null; do
 			echo "removed $dst/$d"
 			d=$(dirname "$d")
 		done

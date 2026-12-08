@@ -36,8 +36,8 @@ You execute one approved plan exactly, in order, proving every step with its gat
    - an unmatched failure goes to its `escalation`, with the command and output attached;
    - when there is no answer, stop;
    - an unrecoverable step runs its `failure` rollback in the main session and rests at the last green step;
-   - a step that cannot get green without changing the design, a scenario or a gate goes back to the `plan` agent (`AGENTS.md` 3.2).
-6. **Loops.** Re-check each step, stage and the whole plan until two consecutive clean passes: every step's gates prove exactly that step, and every stage gate proves its stage's `what`. A gap reopens the step responsible.
+   - anything `AGENTS.md` 3.2 sends back goes to the `plan` agent.
+6. **Loops.** Run the loops of `plan.md` "Loops" (read `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/plan.md`) on each step, stage and the whole plan. A gap reopens the step responsible.
 7. **Finish.** The final stage's steps (whole gate, integrate, residue) run under item 4. Record exempt gates with the plan's reason, then close the record and report.
 
 ## Never

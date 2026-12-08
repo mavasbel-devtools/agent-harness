@@ -139,7 +139,7 @@ Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run 
 
 - `{default}` = `git -C {repo} symbolic-ref --short refs/remotes/origin/HEAD`, else the `HEAD branch` of `git -C {repo} remote show origin`, else local `main`. Fetch first when a remote exists.
 - **Create:** add `/worktrees/` to the file that `git -C {repo} rev-parse --path-format=absolute --git-path info/exclude` prints. Then run `git -C {repo} worktree add --no-track -b {branch} {repo}/worktrees/{branch} {base}`.
-- **Prepare:** install locked dependencies inside the worktree with the project's setup command. Otherwise use the ecosystem's locked install (for example `uv sync --frozen`, `npm ci`, `pnpm install --frozen-lockfile`, `bun install --frozen-lockfile`, `cargo fetch --locked`). A failing locked install is drift to report, never a reason to drop the flag. Copy the needed `.env` files from the main checkout: mode `600`, `test ! -L`, checked with `cmp -s`.
+- **Prepare:** install locked dependencies inside the worktree with the project's setup command. Otherwise use the ecosystem's locked install (for example `uv sync --frozen`, `npm ci`, `pnpm install --frozen-lockfile`, `bun install --frozen-lockfile`, `cargo fetch --locked`). A failing locked install is drift to report, never a reason to drop the flag. Copy the needed `.env` files from the main checkout: mode `600`, `test ! -L`, checked with `cmp -s`, never printed and never committed.
 - **Integrate:** the main session commits in the worktree, then asks with `question`: merge or pull request. Then run `git -C {repo} worktree remove {repo}/worktrees/{branch}` and `git -C {repo} worktree prune`, and after a merge `git -C {repo} branch -d {branch}`. A pull-request branch goes in `Retained`.
 
 ### Residue steps (`AGENTS.md` 3.3)
@@ -156,4 +156,3 @@ Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run 
   1. Delete `{scratch}`.
   2. For this session and the session named in the plan header's session record path, delete every other file under `$(cd "$TMPDIR" && pwd -P)/opencode/{session_id}`, then that directory.
   3. Delete the draft plans the session wrote in `~/.opencode/plan/` unless they are listed in `Retained`.
-  4. Prove each deletion with `test ! -e`.

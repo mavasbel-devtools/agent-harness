@@ -24,7 +24,7 @@ none_installed() {
 }
 list_matches() { test "$(cat "$list")" = "$files"; }
 fails() { ! "$@" >/dev/null 2>&1; }
-quiet() { "$@" >/dev/null; }
+quiet() { "$@" >/dev/null 2>&1; }
 
 # Negative: no config directory.
 check "install exits 1 when the config directory is missing" fails sh "$repo/install.sh"
@@ -53,6 +53,25 @@ check "install removes a file dropped from the repository" quiet sh "$repo/insta
 check "  the file is gone" test ! -e "$cfg/skills/dropped/SKILL.md"
 check "  its empty folder is gone" test ! -e "$cfg/skills/dropped"
 check "  the installed list names exactly the repository files" list_matches
+
+# Negative: an unsafe entry in the installed list never deletes outside the config directory.
+echo keep > "$XDG_CONFIG_HOME/outside"
+echo ../outside >> "$list"
+check "install skips a list entry that leaves the config directory" quiet sh "$repo/install.sh"
+check "  the outside file survives" test -e "$XDG_CONFIG_HOME/outside"
+echo ../outside >> "$list"
+check "uninstall exits 1 on a list entry that leaves the config directory" fails sh "$repo/uninstall.sh"
+check "  the outside file survives" test -e "$XDG_CONFIG_HOME/outside"
+quiet sh "$repo/install.sh"
+check "  a new install restores the exact list" list_matches
+
+# Negative: an aborted install still lists every file it copied.
+printf 'AGENTS.md\n' > "$list"
+chmod 000 "$cfg/skills/obsidian-docs"
+check "install exits 1 when a copy fails" fails sh "$repo/install.sh"
+chmod 755 "$cfg/skills/obsidian-docs"
+check "  every repository file is already listed" test "$(printf '%s\n' $files | grep -cvxF -f "$list")" = 0
+quiet sh "$repo/install.sh"
 
 # Negative: the tool-managed block changed outside the repository.
 echo "changed by a tool" >> "$cfg/AGENTS.md"
