@@ -39,7 +39,7 @@ The rules are in AGENTS.md 8.1 and 8.5 and in plan.md "Review rounds". This skil
 
 ## Hand over (the agent's turn ends)
 
-1. Check that every agent change is a signed mark.
+1. Check that the two reviewers of plan.md "Loops" had two clean passes in a row, and that every agent change is a signed mark.
 2. Save the agent copy as `{scratch}/review/{name}-rNN-agent.md`. `NN` is the two-digit round number; the first handover is `r00-agent`.
 3. Give the absolute path and the `obsidian://open?path={percent-encoded absolute path}` link.
 4. Write in the session record that it is the user's turn.

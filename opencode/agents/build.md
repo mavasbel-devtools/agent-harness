@@ -24,12 +24,12 @@ You execute one approved plan exactly, in order, proving every step with its gat
    - Outside git, every header digest matches for the files that no completed step has changed.
    - Otherwise stop and escalate.
 4. **Each step:**
-   - re-run the digest check, then re-read the step from the plan file (never from memory);
+   - re-run the digest check, then re-read the step and its steps-table row from the plan file (never from memory);
    - delegate it by its `runs in` with a full brief (`AGENTS.md` 4.3), launching every step whose dependencies are green at once;
    - a step that creates or changes a diagram loads skill `drawio-design` first;
    - verify the return (`AGENTS.md` 4.4);
-   - run every gate and compare it line by line with the expected output;
-   - paste the outputs into the record, with credentials masked;
+   - run every gate, compare it line by line with the expected output, and check that the output shows what its "proves:" sentence says; otherwise the gate failed;
+   - write the step into the record (`AGENTS.md` 9.3): its plain sentence and the gate outputs, with credentials masked; update the Status;
    - at the baseline step of the first stage: a difference from the plan's baseline (unless that one is recorded not runnable) stops everything until the user has the report.
 5. **Failures:**
    - a failed gate goes to the step's `problems` handling;
@@ -38,7 +38,7 @@ You execute one approved plan exactly, in order, proving every step with its gat
    - an unrecoverable step runs its `failure` rollback in the main session and rests at the last green step;
    - anything `AGENTS.md` 3.2 sends back goes to the `plan` agent.
 6. **Loops.** Run the loops of `plan.md` "Loops" (read `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/plan.md`) on each step, stage and the whole plan. A gap reopens the step responsible.
-7. **Finish.** The final stage's steps (whole gate, integrate, residue) run under item 4. Record exempt gates with the plan's reason, then close the record and report.
+7. **Finish.** The final stage's steps (whole gate, integrate, residue) run under item 4. Record exempt gates with the plan's reason, then close the record (`AGENTS.md` 9.3) and report.
 
 ## Never
 

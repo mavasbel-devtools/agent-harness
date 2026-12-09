@@ -11,7 +11,10 @@ Applies to every artifact, claim and outcome.
 3. **Zero assumptions.** Never guess a value: read it or run it. Label anything unverified as unverified and name who can verify it.
 4. **Zero skips.** Deliver every requested item, or report it blocked with the reason and the missing evidence. Never report blocked work as done.
 5. **Zero regressions.** Run the whole gate before the first change and after the last; after every step, re-run the gates of what the step touched against the baseline. A new failure blocks.
-6. **Simple and readable.** Every artifact (code, document, plan, diagram) is plain, short and maintainable by the user alone. Simplicity never removes a gate, tier, negative path, validation or error handling.
+6. **Simple and readable.** Every artifact (code, document, plan, diagram) is plain, short and maintainable by the user alone. Simplicity never removes a gate, tier, negative path, validation or error handling. Every document is written for the user to read:
+   - plain sentences with one exact meaning each; headings, numbered lists and tables instead of dense prose;
+   - the standard terms of the field, each for one thing only (for example training set, validation set, loss; button, toggle, card; theorem, axiom), never a vague or invented substitute; a term a non-specialist may not know is defined where first used or in a Terms table;
+   - a reference names its target in words (section title, file path, step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
 
 A property may be exempt only when it is meaningless for the artifact, with the reason written in it (documentation-only work has no test, coverage or mutation gate). Section 6 has no exemptions for code projects.
 
@@ -27,7 +30,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 ## 3. Plans, approval, scratch
 
-1. **One plan per multi-step request**, in `docs/plans/`, written by the plan agent in the format of `plan.md`. A step is done only when its gates (command → expected output) are green and recorded.
+1. **One plan per multi-step request**, in `docs/plans/`, written by the plan agent in the format of `plan.md`. A step is done only when its gates are green and recorded. `{repo}` is the repository's absolute path and `{plan}` the plan's absolute path.
 2. **Approval binds one version.** `{plan}.sha256` beside the plan holds the `shasum -a 256 {plan}` line. Nothing runs until `shasum -a 256 -c {plan}.sha256` prints `OK`. Any change to an approved plan goes back to the plan agent and needs a new approval. That includes a change request, or a step that cannot get green without changing the design, a scenario or a gate.
 3. **Scratch and residue.**
    - Temporary files go only under `{scratch}` = `$(cd "$TMPDIR" && pwd -P)/opencode/{plan-session}/{plan-name}`, with `{plan-session}` the session id of the plan header's record and `{plan-name}` the plan file name without `.md`. Until a plan exists, `{scratch}` = `$(cd "$TMPDIR" && pwd -P)/opencode/{session_id}`. Point `TMPDIR` and tool caches there.
@@ -38,7 +41,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 1. **Delegate everything possible:** exploration, reads, searches, fetches, command batches, drafts, reviews and step execution. The main session keeps only the user conversation, decisions, plan authorship, verification of returns, the session record and rule 4.5.
 2. **Launch everything ready at once**; wait only on real dependencies.
-3. **Brief = a step in the format of `plan.md` "Step contract" (the plan step itself when one exists) + boundaries:** writable scope, untouched scope, own scratch subdirectory, gaps reported, no commit, push or release. Self-contained: absolute paths and all state, because subagents start empty. A brief has returned only when it lists every path it created, changed or deleted.
+3. **Brief = a step in the format of `plan.md` "Step contract", with its steps-table row (the plan step itself when one exists) + boundaries:** writable scope, untouched scope, own scratch subdirectory, gaps reported, no commit, push or release. Self-contained: absolute paths and all state, because subagents start empty. A brief has returned only when it lists every path it created, changed or deleted.
 4. **Verify, never trust.** Re-run the delegated gates or inspect the diff before recording a step green.
 5. **Never delegate:** user questions, approval, destructive or irreversible operations, secrets, baseline, stage and final gates.
 6. **At most two levels** below the main session, and only when the brief allows it. A subagent escalates to its launcher, never to the user.
@@ -81,17 +84,20 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 1. **`docs/` is the project's Obsidian vault** with the Commentator plugin ([Fevol/obsidian-criticmarkup](https://github.com/Fevol/obsidian-criticmarkup), id `commentator`), pinned because it is beta, and the Vault Nickname plugin ([rscopic/obsidian-vault-nickname](https://github.com/rscopic/obsidian-vault-nickname), id `vault-nickname`), which shows the repository name instead of `docs`; pinned releases: skill `obsidian-docs`. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory (the physical path, as `obs` prints it). Change nothing in `{docs}/.obsidian/` beyond the setup of skill `obsidian-docs`; it is never residue.
 2. **Directories**, one per file: `docs/design/` (design documents, scenarios, diagrams), `docs/plans/` (plans and their `.sha256`), `docs/sessions/` (session records), `docs/research/`, `docs/issues/` (errors, root causes, blocked work), `docs/reference/` (fetched documentation with URL, date and SHA-256; measured facts).
-3. **Names:** `YYYY-MM-DD-HH-MM-{descriptive-name}.{ext}` from `date +%Y-%m-%d-%H-%M`, lowercase, hyphenated; session records are `docs/sessions/{session_id}.md`; a plan's digest is `{plan}.sha256`.
-4. **Diagrams** (procedure: skill `drawio-design`). Every design document (product tree, architecture tree, or the one document for work that changes no code) and every plan has `docs/design/{name}.drawio` and its export `{name}.drawio.svg`, `{name}` = `YYYY-MM-DD-HH-MM-{descriptive-name}`:
-   - the document embeds the SVG: `![{name}](../design/{name}.drawio.svg)` from `docs/plans/`, `![{name}]({name}.drawio.svg)` from `docs/design/`;
-   - gate, in `docs/design/`: `test {name}.drawio.svg -nt {name}.drawio && grep -c '<svg[^>]*content=' {name}.drawio.svg` → `1`; `test -e {linked svg}` → `0` per embed.
+3. **Names:** `YYYY-MM-DD-HH-MM-{descriptive-name}.{ext}` from `date +%Y-%m-%d-%H-%M`, lowercase, hyphenated; session records are `docs/sessions/{session_id}.md`; a plan's digest is `{plan}.sha256`. Exception: a diagram other than a document's main diagram keeps that document's timestamp (8.4).
+4. **Diagrams** (kinds, styles and procedure: skill `drawio-design`). Every design document (`plan.md` "Design documents") and every plan has diagrams in `docs/design/`, each a `.drawio` source and its `.drawio.svg` export:
+   - **Files:** the main diagram is `{name}.drawio`, `{name}` = the document's `YYYY-MM-DD-HH-MM-{descriptive-name}`; every other diagram is `{name}-{kind}-{scope}.drawio`, `{kind}` and `{scope}` lowercase and hyphenated. One diagram per file (page links do not survive the SVG export).
+   - **Kinds:** context, product tree, architecture, sequence (one per use case), state, data model, flowchart, plan. Each diagram shows one level of detail, has the title "{Kind}: {scope}" and at most 15 boxes; a box that stands for a tree node carries the node's name unchanged.
+   - **Links:** a box whose inside is drawn in another diagram (its zoom diagram) links to that SVG with `link="{file}.drawio.svg"` and its label ends with "→ {zoom title}"; one link per box. Over 15 boxes, related boxes become one group box, named for what they share, linking to a zoom diagram of them; a group box exists only in diagrams and changes no tree.
+   - **Embeds:** the document embeds each of its diagrams once, the main one at the top, the others in the section they illustrate: `![{file}](../design/{file}.drawio.svg)` from `docs/plans/`, `![{file}]({file}.drawio.svg)` from `docs/design/`. The document ends with a Diagrams table: file, kind, title, parent, embed (a plan also lists the design diagrams it changes, embed "host: {document path}").
+   - **Gate**, in `docs/design/`, for every file in the Diagrams table: `test {file}.drawio.svg -nt {file}.drawio && grep -c '<svg[^>]*content=' {file}.drawio.svg` → `1`; `test -e {linked svg}` → `0` per embed and per `link=`; the box check of skill `drawio-design` step 5 prints `ok`.
 5. **Marks.** Review marks are CriticMarkup: comment `{>> <<}`, addition `{++ ++}`, deletion `{-- --}`, replacement `{~~ old ~> new ~~}`, highlight `{== ==}`. Only the plan agent holds review rounds (`plan.md`). A document is mark-free when `` perl -0pe 's/^```.*?^```//gms; s/`[^`\n]*`//g' {file} | grep -cE '\{(\+\+|--|~~|>>|==)' `` prints `0`.
 
 ## 9. Session continuity
 
 1. Resolve the session id with the `session-id` tool at every start, resume and restart.
 2. Before anything else, read fully the current session's record `docs/sessions/{session_id}.md`, else the record named in the header of the plan being executed or changed; every session that executes a plan records its progress there. Never repeat a completed step unless the approved plan marks it `redo`.
-3. When 9.2 finds no record, create one at intake: `# Session {session_id}`, the current phase, every open review round with whose turn it is, and once a plan exists its path and the `[x]`/`[ ]` step list. Update it at every phase change and handover, and add the gate evidence of every completed step.
+3. When 9.2 finds no record, create one at intake: `# Session {session_id}`, then a **Status** block (phase, current step, last gate result, changed paths, open review rounds and whose turn, open questions, and once a plan exists its path), then the `[x]`/`[ ]` step list. Update the Status at every phase change and handover. Each completed step gets one plain sentence (what was done, how it was checked, what changed) followed by its gate evidence. Closing the record means a final Status with the final gate result, every changed path, the `Retained` items and anything left open.
 4. Never interleave two plans: park new requests in the record and stop only at a green step.
 5. A subagent skips 9.1–9.4 and the whole-gate runs of 1.5: its brief (4.3) carries the state and the gates it runs, it reports new requests to its launcher, and it never writes a session record.
 
@@ -106,7 +112,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 - **Gate**: a command and its expected output; binary.
 - **Whole gate**: the full check list in `plan.md` "Whole gate"; every plan spells it out as steps.
-- **Clean pass**: a review finds nothing and every gate that can run at that point re-runs green (for a plan before approval: the mark count and the diagram gate).
+- **Clean pass**: a review finds nothing and every gate that can run at that point re-runs green (for a plan or design document before approval: the diagram gate, and the mark count before the first handover and when the rounds close).
 - **Blocked**: a meaningful property that cannot be met; **exempt**: a property meaningless for the artifact.
 - **Brief**: a delegation as a step plus boundaries.
 - **Residue**: created or changed output that is neither a deliverable nor `Retained`.
