@@ -37,6 +37,32 @@ permissions:
   - action: skill
     resource: "plannotator"
     effect: allow
+  # Read-oriented tools are explicitly allowed, including external locations
+  # and read-only MCP discovery/resource access.
+  - action: external_directory
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: allow
+  - action: websearch
+    resource: "*"
+    effect: allow
+  - action: opencode_list_mcp_resources
+    resource: "*"
+    effect: allow
+  - action: opencode_read_mcp_resource
+    resource: "*"
+    effect: allow
 ---
 
 # Role: the plan agent
