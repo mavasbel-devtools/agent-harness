@@ -41,7 +41,12 @@ The rules are in AGENTS.md 8.1 and 8.5 and in plan.md "Review rounds". This skil
 
 1. Check that the reviewers of plan.md "Loops" stopped there (a clean pass, or the open findings recorded and named to the user), and that every agent change is a signed mark.
 2. Save the agent copy as `{scratch}/review/{name}-rNN-agent.md`. `NN` is the two-digit round number; the first handover is `r00-agent`.
-3. Give the absolute path and the `obsidian://open?path={percent-encoded absolute path}` link.
+3. Open the document in Obsidian yourself; the user clicks nothing, because OpenCode's terminal app does not open `obsidian://` links. `{absolute path}` is the document's absolute path and `{relative path}` its path inside `{docs}`. These are macOS commands; on Linux use `xdg-open` and `${XDG_CONFIG_HOME:-$HOME/.config}/obsidian/obsidian.json`.
+   - Find the vault id `{id}`, the key Obsidian gives each vault (vault names are not unique: every vault here is named `docs`): `python3 -c 'import json,sys;print(*[k for k,v in json.load(open(sys.argv[1]))["vaults"].items() if v["path"]==sys.argv[2]])' "$HOME/Library/Application Support/obsidian/obsidian.json" "{docs}"`. If it prints nothing, register the vault ("Vault ready", step 4) and look again.
+   - Run `test -e "{absolute path}"; echo $?`. Anything but `0`: stop and report the wrong path.
+   - Run `open "obsidian://open?path=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "{absolute path}")"`. It starts Obsidian if needed.
+   - Check with the Obsidian CLI (`obsidian`, shipped with Obsidian) that the document is the active file: `obsidian vault={id} file | awk -F'\t' '$1=="path"{print $2}'` must print `{relative path}`. Repeat it once a second until it prints `{relative path}`, for at most 10 seconds; any other output in between, empty or an error, means try again. The CLI prints errors such as `Vault not found.` with exit status 0, so check the text, never only the exit status. If it has not printed `{relative path}` after 10 seconds: stop and report the last output.
+   - Give the absolute path in the chat.
 4. Write in the session record that it is the user's turn.
 
 ## Take back (the user ended the turn in the chat)
