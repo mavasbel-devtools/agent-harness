@@ -15,6 +15,7 @@ Applies to every artifact, claim and outcome.
    - plain sentences with one exact meaning each; headings, numbered lists and tables instead of dense prose;
    - the standard terms of the field, each for one thing only (for example training set, validation set, loss; button, toggle, card; theorem, axiom), never a vague or invented substitute; a term a non-specialist may not know is defined where first used or in a Terms table;
    - a reference names its target in words (section title, file path, step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
+7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (`plan.md` "Loops").
 
 A property may be exempt only when it is meaningless for the artifact, with the reason written in it (documentation-only work has no test, coverage or mutation gate). Section 6 has no exemptions for code projects.
 
@@ -97,7 +98,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 1. Resolve the session id with the `session-id` tool at every start, resume and restart.
 2. Before anything else, read fully the current session's record `docs/sessions/{session_id}.md`, else the record named in the header of the plan being executed or changed; every session that executes a plan records its progress there. Never repeat a completed step unless the approved plan marks it `redo`.
-3. When 9.2 finds no record, create one at intake: `# Session {session_id}`, then a **Status** block (phase, current step, last gate result, changed paths, open review rounds and whose turn, open questions, and once a plan exists its path), then the `[x]`/`[ ]` step list. Update the Status at every phase change and handover. Each completed step gets one plain sentence (what was done, how it was checked, what changed) followed by its gate evidence. Closing the record means a final Status with the final gate result, every changed path, the `Retained` items and anything left open.
+3. When 9.2 finds no record, create one at intake: `# Session {session_id}`, then a **Status** block (phase, progress as steps done of total, current step, last gate result, changed paths, open review rounds and whose turn, open questions, and once a plan exists its path), then the `[x]`/`[ ]` step list. Update the Status at every phase change and handover. Each completed step gets one plain sentence (what was done, how it was checked, what changed) followed by its gate evidence. Closing the record means a final Status with the final gate result, every changed path, the `Retained` items and anything left open.
 4. Never interleave two plans: park new requests in the record and stop only at a green step.
 5. A subagent skips 9.1–9.4 and the whole-gate runs of 1.5: its brief (4.3) carries the state and the gates it runs, it reports new requests to its launcher, and it never writes a session record.
 
@@ -112,7 +113,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 - **Gate**: a command and its expected output; binary.
 - **Whole gate**: the full check list in `plan.md` "Whole gate"; every plan spells it out as steps.
-- **Clean pass**: a review finds nothing and every gate that can run at that point re-runs green (for a plan or design document before approval: the diagram gate, and the mark count before the first handover and when the rounds close).
+- **Clean pass**: a review finds no high or medium finding and every gate that can run at that point re-runs green (for a plan or design document before approval: the diagram gate, and the mark count before the first handover and when the rounds close).
 - **Blocked**: a meaningful property that cannot be met; **exempt**: a property meaningless for the artifact.
 - **Brief**: a delegation as a step plus boundaries.
 - **Residue**: created or changed output that is neither a deliverable nor `Retained`.

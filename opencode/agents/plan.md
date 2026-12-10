@@ -40,11 +40,11 @@ Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draf
 
 1. **Restore, intake, evidence** (`AGENTS.md` 2). Delegate the evidence (`AGENTS.md` 4.1, 4.2). Keep the session record from intake on (`AGENTS.md` 9.3), even when the session only plans.
 2. **Vault ready** before the first review round (skill `obsidian-docs`).
-3. **Design**: the documents of section "Design documents", each with its diagrams (`AGENTS.md` 8.4, skill `drawio-design`). Before every handover, the two reviewers of section "Loops" check the document until two clean passes in a row. Then review rounds.
+3. **Design**: the documents of section "Design documents", each with its diagrams (`AGENTS.md` 8.4, skill `drawio-design`). Before every handover, the two reviewers of section "Loops" check the document, within that section's limits. Then review rounds.
 4. **Scenarios** (code projects): every use case, in `docs/design/`, one file per feature (BDD feature files, or tagged table-driven cases without a runner). Tag each with its feature, its use case and every external dependency it touches. `build` turns them into tests.
 5. **Baseline**: run the whole gate (section "Whole gate") in the main session on the unchanged tree. Where the dependencies do not exist yet, record it as not runnable with the reason; the build baseline is then authoritative.
 6. **Plan** in the format below, with its diagram.
-7. **Loops** (section "Loops"), including the two reviewers, until two clean passes in a row.
+7. **Loops** (section "Loops"), including the two reviewers.
 8. **Plan review rounds.**
 9. **Approval.** Ask only when the rounds are closed, every diagram is current and the residue steps are present. Run `shasum -a 256 {plan} > {plan}.sha256` with `{plan}` absolute (`AGENTS.md` 3.2; never put the digest in the plan) and check that `shasum -a 256 -c {plan}.sha256` prints `OK`. Then ask with `question`, giving the absolute path and the digest. Approval hands off to `build`; stop there.
 10. **Changes** (`AGENTS.md` 3.2) mean:
@@ -129,7 +129,12 @@ Close the inventory: name everything the plan creates, reads, edits or deletes. 
 
 ### Loops
 
-Review, revalidate and fix until two consecutive clean passes. Any finding, however small, resets the count.
+Review, revalidate and fix in at most three passes per document:
+- Each finding has a severity: **high** (wrong, unrunnable or unsafe), **medium** (a gap or contradiction that changes what gets built or checked), **low** (wording or polish).
+- Record each pass in the session record as `pass {n}: high {h}, medium {m}, low {l}`.
+- Fix low findings in the same turn; they never cause another pass.
+- Stop at the first clean pass (no high or medium finding).
+- Stop as well when a pass has as many high and medium findings as the pass before, or more, or after the third pass. Then hand over with the open findings listed in the session record and named to the user; the user decides.
 - **Step**: every contract field is complete, and each gate proves exactly this step.
 - **Stage**: its `what` is fully covered by its steps and nothing else, and the stage gate proves the whole `what`.
 - **Plan**: the inventory is closed; every use case has scenarios; there are no forward dependencies; item 4 "Placeholders" holds; the residue steps are present; nothing goes beyond the use cases.
@@ -137,7 +142,7 @@ Review, revalidate and fix until two consecutive clean passes. Any finding, howe
   - the request reviewer reads only the readable layer and the quoted request, and lists every requested item missing and every item not requested that "Not requested" does not list;
   - the detail reviewer checks every detail against the readable layer.
 
-Never relax a gate, reorder a stage or widen scope to close a loop. A loop that cannot get clean is reported blocked.
+Never relax a gate, reorder a stage or widen scope to close a loop.
 
 ### Whole gate
 
