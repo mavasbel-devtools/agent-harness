@@ -81,18 +81,18 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 2. **Credentials** live only in gitignored `.env` files, described by a tracked `.env.example`.
 3. **Only the main session commits**; integration happens only after the user chooses merge or pull request.
 
-## 8. Documents: `docs/` is the Obsidian vault
+## 8. Documents: `docs/` is the project directory
 
-1. **`docs/` is the project's Obsidian vault** with the Commentator plugin ([Fevol/obsidian-criticmarkup](https://github.com/Fevol/obsidian-criticmarkup), id `commentator`), pinned because it is beta, and the Vault Nickname plugin ([rscopic/obsidian-vault-nickname](https://github.com/rscopic/obsidian-vault-nickname), id `vault-nickname`), which shows the repository name instead of `docs`; pinned releases: skill `obsidian-docs`. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory (the physical path, as `obs` prints it). Change nothing in `{docs}/.obsidian/` beyond the setup of skill `obsidian-docs`; it is never residue.
+1. **`docs/` holds the project's documents**: design documents, plans, session records, research, issues and reference. Review rounds run in plannotator, never in an editor plugin. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory.
 2. **Directories**, one per file: `docs/design/` (design documents, scenarios, diagrams), `docs/plans/` (plans and their `.sha256`), `docs/sessions/` (session records), `docs/research/`, `docs/issues/` (errors, root causes, blocked work), `docs/reference/` (fetched documentation with URL, date and SHA-256; measured facts).
 3. **Names:** `YYYY-MM-DD-HH-MM-{descriptive-name}.{ext}` from `date +%Y-%m-%d-%H-%M`, lowercase, hyphenated; session records are `docs/sessions/{session_id}.md`; a plan's digest is `{plan}.sha256`. Exception: a diagram other than a document's main diagram keeps that document's timestamp (8.4).
-4. **Diagrams** (kinds, styles and procedure: skill `drawio-design`). Every design document (`plan.md` "Design documents") and every plan has diagrams in `docs/design/`, each a `.drawio` source and its `.drawio.svg` export:
+4. **Diagrams** (kinds, styles and procedure: skill `drawio-design`). Diagram sources of any extension may be created where the work needs them, with the export beside the source. Document diagrams keep `docs/design/` as home. Every design document (`plan.md` "Design documents") and every plan has diagrams, each a source and its export:
    - **Files:** the main diagram is `{name}.drawio`, `{name}` = the document's `YYYY-MM-DD-HH-MM-{descriptive-name}`; every other diagram is `{name}-{kind}-{scope}.drawio`, `{kind}` and `{scope}` lowercase and hyphenated. One diagram per file (page links do not survive the SVG export).
    - **Kinds:** context, product tree, architecture, sequence (one per use case), state, data model, flowchart, plan. Each diagram shows one level of detail, has the title "{Kind}: {scope}" and at most 15 boxes; a box that stands for a tree node carries the node's name unchanged.
    - **Links:** a box whose inside is drawn in another diagram (its zoom diagram) links to that SVG with `link="{file}.drawio.svg"` and its label ends with "→ {zoom title}"; one link per box. Over 15 boxes, related boxes become one group box, named for what they share, linking to a zoom diagram of them; a group box exists only in diagrams and changes no tree.
    - **Embeds:** the document embeds each of its diagrams once, the main one at the top, the others in the section they illustrate: `![{file}](../design/{file}.drawio.svg)` from `docs/plans/`, `![{file}]({file}.drawio.svg)` from `docs/design/`. The document ends with a Diagrams table: file, kind, title, parent, embed (a plan also lists the design diagrams it changes, embed "host: {document path}").
    - **Gate**, in `docs/design/`, for every file in the Diagrams table: `test {file}.drawio.svg -nt {file}.drawio && grep -c '<svg[^>]*content=' {file}.drawio.svg` → `1`; `test -e {linked svg}` → `0` per embed and per `link=`; the box check of skill `drawio-design` step 5 prints `ok`.
-5. **Marks.** Review marks are CriticMarkup: comment `{>> <<}`, addition `{++ ++}`, deletion `{-- --}`, replacement `{~~ old ~> new ~~}`, highlight `{== ==}`. Only the plan agent holds review rounds (`plan.md`). A document is mark-free when `` perl -0pe 's/^```.*?^```//gms; s/`[^`\n]*`//g' {file} | grep -cE '\{(\+\+|--|~~|>>|==)' `` prints `0`.
+5. **Review rounds.** Review rounds run in plannotator: `plannotator annotate {file} --gate --json` opens the document, and the session's `decision` field (approved, annotated or dismissed) is the verdict. Only the plan agent holds review rounds (`plan.md`). A document is decided when the last session returned approved.
 
 ## 9. Session continuity
 
@@ -113,12 +113,12 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 - **Gate**: a command and its expected output; binary.
 - **Whole gate**: the full check list in `plan.md` "Whole gate"; every plan spells it out as steps.
-- **Clean pass**: a review finds no high or medium finding and every gate that can run at that point re-runs green (for a plan or design document before approval: the diagram gate, and the mark count before the first handover and when the rounds close).
+- **Clean pass**: a review finds no high or medium finding and every gate that can run at that point re-runs green (for a plan or design document before approval: the diagram gate, and an approved plannotator decision when the rounds close).
 - **Blocked**: a meaningful property that cannot be met; **exempt**: a property meaningless for the artifact.
 - **Brief**: a delegation as a step plus boundaries.
 - **Residue**: created or changed output that is neither a deliverable nor `Retained`.
-- **Review round**: one user turn plus one agent turn on a document.
-- **Diagram**: a `.drawio` source plus its `.drawio.svg` export with the diagram embedded.
+- **Review round**: one plannotator session on a document plus its decision.
+- **Diagram**: a source plus its export with the diagram embedded.
 
 <!-- TOOL-MANAGED BLOCK -->
 The block below this marker is owned by the tooling. Write nothing into it, and never edit or delete

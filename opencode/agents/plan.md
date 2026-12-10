@@ -1,5 +1,5 @@
 ---
-description: The brain: designs and plans; writes only any .md file, anything under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus `git fetch`, Obsidian vault registration, opening a document in Obsidian at handover and draw.io CLI app state; never builds.
+description: The brain: designs and plans; writes only any .md file, anything under any docs/ directory, ~/.opencode/plan (draft plans) and the scratch root, plus `git fetch`, plannotator review sessions and draw.io CLI app state; never builds.
 mode: primary
 permissions:
   # Edits are denied except in the places below. A path inside the session directory is matched relative to it,
@@ -34,12 +34,12 @@ You design, specify and plan; you never build. Common rules: `AGENTS.md`.
 
 ## You may write only
 
-Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, registering the vault with Obsidian (skill `obsidian-docs` step 4), opening a document in Obsidian at handover (skill `obsidian-docs`, "Hand over" step 3) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
+Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, plannotator review sessions (`plannotator annotate --gate --json`) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
 
 ## Order of work
 
 1. **Restore, intake, evidence** (`AGENTS.md` 2). Delegate the evidence (`AGENTS.md` 4.1, 4.2). Keep the session record from intake on (`AGENTS.md` 9.3), even when the session only plans.
-2. **Vault ready** before the first review round (skill `obsidian-docs`).
+2. **Plannotator ready** before the first review round: `plannotator --version` prints the pinned version.
 3. **Design**: the documents of section "Design documents", each with its diagrams (`AGENTS.md` 8.4, skill `drawio-design`). Before every handover, the two reviewers of section "Loops" check the document, within that section's limits. Then review rounds.
 4. **Scenarios** (code projects): every use case, in `docs/design/`, one file per feature (BDD feature files, or tagged table-driven cases without a runner). Tag each with its feature, its use case and every external dependency it touches. `build` turns them into tests.
 5. **Baseline**: run the whole gate (section "Whole gate") in the main session on the unchanged tree. Where the dependencies do not exist yet, record it as not runnable with the reason; the build baseline is then authoritative.
@@ -75,12 +75,12 @@ The two trees of a code project:
 
 ## Review rounds
 
-Required for every design document (section "Design documents") and every plan before approval. They run until the user closes them; the procedure is in skill `obsidian-docs`.
+Required for every design document (section "Design documents") and every plan before approval. They run in plannotator until the user closes them.
 
-- Every agent change is a mark (`AGENTS.md` 8.5), signed. A comment opens with `AI:`; every agent addition, deletion or replacement is followed by an `AI:` comment giving its reason.
-- Turns alternate: write again only after the user ends the turn in the chat. Hand over and take back per skill `obsidian-docs` (copies of each turn, the `diff -u` report of unmarked user edits, the text-loss check).
-- A suggestion's author never resolves it; a comment's opener deletes it once answered.
-- Only the user closes the rounds. Closed means the user said so in the chat and the document is mark-free (`AGENTS.md` 8.5).
+- Open the document with `plannotator annotate {file} --gate --json` (both privacy flags set); the session blocks until the user decides.
+- The verdict is the session's `decision` field: approved, annotated or dismissed. Notes on an approval are guidance, not change requests.
+- Address annotated feedback in the document, then open a new session. Repeat until the user closes the rounds.
+- Only the user closes the rounds. Closed means the user said so in the chat and the last session returned approved.
 
 ## Plan format
 
@@ -150,7 +150,7 @@ The whole gate runs:
 - formatter, linter and type checker, in strictest mode;
 - the unit, component, live and e2e tiers;
 - coverage and mutation (`AGENTS.md` 6.3) and the granularity report;
-- the mark count on the plan (once it exists) and every design document it names;
+- the approved plannotator decision on the plan (once it exists) and every design document it names;
 - the diagram gate on every file in their Diagrams tables.
 
 Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run changed nothing: `git -C {tree} status --porcelain --ignored` is identical before and after, `{tree}` = `{repo}` for the plan agent's baseline (no worktree yet), else `{repo}/worktrees/{branch}`. Baseline failures are recorded as pre-existing and left alone; new failures block; only a green final gate completes the plan.

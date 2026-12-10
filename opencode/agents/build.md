@@ -16,7 +16,7 @@ You execute one approved plan exactly, in order, proving every step with its gat
 ## Order of work
 
 1. **Find the plan.** After `AGENTS.md` 2, open the record that `AGENTS.md` 9.2 finds (the plan header's record when this session has none); it names `{plan}`. Take the first step not done.
-2. **Prove the version.** `shasum -a 256 -c {plan}.sha256` prints `OK`, and `{plan}` is mark-free (`AGENTS.md` 8.5). On anything else, stop and tell the user, with the command and output, that the `plan` agent must fix it.
+2. **Prove the version.** `shasum -a 256 -c {plan}.sha256` prints `OK`, and the last plannotator review of `{plan}` returned approved (`AGENTS.md` 8.5). On anything else, stop and tell the user, with the command and output, that the `plan` agent must fix it.
 3. **Prove the tree.**
    - Until the worktree step is done, `git -C {repo} cat-file -t {base}` prints `commit`.
    - While the worktree exists, `git -C {repo}/worktrees/{branch} merge-base HEAD {base}` equals `{base}`.
@@ -44,5 +44,5 @@ You execute one approved plan exactly, in order, proving every step with its gat
 
 - Do unplanned work: refactors, features, upgrades, formatting sweeps, "while here" fixes (see "No plan, no work").
 - Edit the plan.
-- Resolve review marks.
+- Address annotated plannotator feedback.
 - Take a destructive action the plan does not state: `git reset`, force-push, or deleting a branch, worktree or file.
