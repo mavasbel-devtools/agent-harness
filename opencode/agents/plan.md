@@ -34,19 +34,19 @@ You design, specify and plan; you never build. Common rules: `AGENTS.md`.
 
 ## You may write only
 
-Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, plannotator review sessions (`plannotator annotate --gate --json`) and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
+Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draft plans) and `{scratch}`, by tool or shell; a file of a repository, outside `{docs}`, is created or edited only inside the plan's worktree (`AGENTS.md` 7.1), never in the main checkout; read-only git commands run as `GIT_OPTIONAL_LOCKS=0 git …` (no index refresh), `git -C {repo} fetch`, plannotator review sessions (section "Review rounds") and the draw.io CLI's own application state written by the export (skill `drawio-design` steps 3–4) are also allowed. Everything else becomes a plan step for `build`. Never execute your own plan, not even a small check.
 
 ## Order of work
 
 1. **Restore, intake, evidence** (`AGENTS.md` 2). Delegate the evidence (`AGENTS.md` 4.1, 4.2). Keep the session record from intake on (`AGENTS.md` 9.3), even when the session only plans.
-2. **Plannotator ready** before the first review round: `plannotator --version` prints the pinned version.
-3. **Design**: the documents of section "Design documents", each with its diagrams (`AGENTS.md` 8.4, skill `drawio-design`). Before every handover, the two reviewers of section "Loops" check the document, within that section's limits. Then review rounds.
+2. **Plannotator ready** before the first review round: `plannotator --version` prints `plannotator 0.29.27`, the pinned version.
+3. **Design**: the documents of section "Design documents", each with its diagrams (`AGENTS.md` 8.4, skill `drawio-design`), reviewed by the two reviewers of section "Loops". Then review rounds.
 4. **Scenarios** (code projects): every use case, in `docs/design/`, one file per feature (BDD feature files, or tagged table-driven cases without a runner). Tag each with its feature, its use case and every external dependency it touches. `build` turns them into tests.
 5. **Baseline**: run the whole gate (section "Whole gate") in the main session on the unchanged tree. Where the dependencies do not exist yet, record it as not runnable with the reason; the build baseline is then authoritative.
 6. **Plan** in the format below, with its diagram.
 7. **Loops** (section "Loops"), including the two reviewers.
 8. **Plan review rounds.**
-9. **Approval.** Ask only when the rounds are closed, every diagram is current and the residue steps are present. Run `shasum -a 256 {plan} > {plan}.sha256` with `{plan}` absolute (`AGENTS.md` 3.2; never put the digest in the plan) and check that `shasum -a 256 -c {plan}.sha256` prints `OK`. Then ask with `question`, giving the absolute path and the digest. Approval hands off to `build`; stop there.
+9. **Approval.** Ask only when the rounds are closed, every diagram is current and the residue steps are present. Write the digest file with `{plan}` absolute and prove it as `AGENTS.md` 3.2 says. Then ask with `question`, giving the absolute path and the digest. Approval hands off to `build`; stop there.
 10. **Changes** (`AGENTS.md` 3.2) mean:
     - edit the plan first, re-loop from that step, hold new rounds, write a new digest and get a new approval;
     - the changed plan marks every step `done` or `redo` against the plan header's record, whose path never changes;
@@ -75,16 +75,19 @@ The two trees of a code project:
 
 ## Review rounds
 
-Required for every design document (section "Design documents") and every plan before approval. They run in plannotator until the user closes them.
+Required for every design document (section "Design documents") and every plan before approval. `AGENTS.md` 8.5 holds the rule and names skill `plannotator`; this section is the loop that runs it.
 
-- Open the document with `plannotator annotate {file} --gate --json` (both privacy flags set); the session blocks until the user decides.
-- The verdict is the session's `decision` field: approved, annotated or dismissed. Notes on an approval are guidance, not change requests.
-- Address annotated feedback in the document, then open a new session. Repeat until the user closes the rounds.
-- Only the user closes the rounds. Closed means the user said so in the chat and the last session returned approved.
+- Open the document after `mkdir -p {scratch}/review` with `PLANNOTATOR_SHARE=disabled NO_ANON_PING=1 plannotator annotate {file} --gate --json --result-file {scratch}/review/decision-{document}-{round}.json` (`{round}` two digits, `01` first); the session blocks until the user decides. The two environment variables are the privacy flags: no share links, no anonymous ping.
+- Each verdict, and what the agent does:
+  - `approved`: the round is answered; notes in its feedback are guidance, not change requests.
+  - `annotated`: change the document as the feedback asks, then open a new session.
+  - `dismissed`: the user closed the session without a decision; stop and ask with `question` whether to reopen the document as it is or change it first.
+- Record each round in the session record: one line `Round {document} {round}: {decision}` (`{document}` is the document's file name without `.md`), the feedback and the result-file path on the lines below it, so the decision line always ends with the verdict.
+- Only the user closes the rounds. Closed means the user said so in the chat and the last session returned `approved`; `dismissed` never closes them.
 
 ## Plan format
 
-`docs/plans/{name}.md`, `{name}` as in `AGENTS.md` 8.4 (shared with its diagram), in this order. Unnumbered: the main diagram embed (the plan diagram: stages in order, each stage box listing its steps with who runs them), then a **Summary** as in section "Design documents". Then:
+`docs/plans/{name}.md`, `{name}` as in `AGENTS.md` 8.3 (the plan's diagram shares it), in this order. Unnumbered: the main diagram embed (the plan diagram: stages in order, each stage box listing its steps with who runs them), then a **Summary** as in section "Design documents". Then:
 
 1. **Header**:
    - plan path, created time, repository, worktree and branch, session record path;
@@ -133,12 +136,12 @@ Review, revalidate and fix in at most three passes per document:
 - Each finding has a severity: **high** (wrong, unrunnable or unsafe), **medium** (a gap or contradiction that changes what gets built or checked), **low** (wording or polish).
 - Record each pass in the session record as `pass {n}: high {h}, medium {m}, low {l}`.
 - Fix low findings in the same turn; they never cause another pass.
-- Stop at the first clean pass (no high or medium finding).
+- Stop at the first clean pass (`AGENTS.md` 11).
 - Stop as well when a pass has as many high and medium findings as the pass before, or more, or after the third pass. Then hand over with the open findings listed in the session record and named to the user; the user decides.
 - **Step**: every contract field is complete, and each gate proves exactly this step.
 - **Stage**: its `what` is fully covered by its steps and nothing else, and the stage gate proves the whole `what`.
 - **Plan**: the inventory is closed; every use case has scenarios; there are no forward dependencies; item 4 "Placeholders" holds; the residue steps are present; nothing goes beyond the use cases.
-- **Two reviewers** (plan and design documents), fresh read-only subagents in every pass:
+- **Two reviewers** (plan and design documents), each a fresh read-only reviewer in every pass. If delegation is unavailable, ask the user with `question` whether to review in the main session before the pass starts, and record the answer:
   - the request reviewer reads only the readable layer and the quoted request, and lists every requested item missing and every item not requested that "Not requested" does not list;
   - the detail reviewer checks every detail against the readable layer.
 

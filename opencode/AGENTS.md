@@ -27,12 +27,12 @@ Every request in a main session starts with these three steps:
 2. **Intake.** Restate why, what and out of scope. Ask only about scope, cost, data, credentials or irreversible actions; verify everything else.
 3. **Evidence.** Read project memory, then verify it against reality (`git status`, `git log`, the tree, installed versions, existing designs) and report every disagreement.
 
-Then the plan agent follows `plan.md` "Order of work" and the build agent `build.md` "Order of work"; no phase starts before the previous one is closed. A one-step request that changes no code skips design, scenarios, baseline, plan and approval, and is recorded in the session record. Every code change runs every phase.
+Then the plan agent follows `plan.md` "Order of work" and the build agent `build.md` "Order of work"; no phase starts before the previous one is closed. A one-step request that changes no code skips design, scenarios, plan and approval, is recorded in the session record, and still runs the whole gate before the change and after it. Every code change runs every phase.
 
 ## 3. Plans, approval, scratch
 
 1. **One plan per multi-step request**, in `docs/plans/`, written by the plan agent in the format of `plan.md`. A step is done only when its gates are green and recorded. `{repo}` is the repository's absolute path and `{plan}` the plan's absolute path.
-2. **Approval binds one version.** `{plan}.sha256` beside the plan holds the `shasum -a 256 {plan}` line. Nothing runs until `shasum -a 256 -c {plan}.sha256` prints `OK`. Any change to an approved plan goes back to the plan agent and needs a new approval. That includes a change request, or a step that cannot get green without changing the design, a scenario or a gate.
+2. **Approval binds one version.** Write `{plan}.sha256` beside the plan with `shasum -a 256 {plan} > {plan}.sha256`, `{plan}` absolute; the digest never goes in the plan itself. Nothing runs until `shasum -a 256 -c {plan}.sha256` prints `OK`. Any change to an approved plan goes back to the plan agent and needs a new approval. That includes a change request, or a step that cannot get green without changing the design, a scenario or a gate.
 3. **Scratch and residue.**
    - Temporary files go only under `{scratch}` = `$(cd "$TMPDIR" && pwd -P)/opencode/{plan-session}/{plan-name}`, with `{plan-session}` the session id of the plan header's record and `{plan-name}` the plan file name without `.md`. Until a plan exists, `{scratch}` = `$(cd "$TMPDIR" && pwd -P)/opencode/{session_id}`. Point `TMPDIR` and tool caches there.
    - At the end keep only deliverables and the items in the plan's `Retained` table (path, reason). Delete residue by absolute path, never by glob, and prove each with `test ! -e {path}` → `0`.
@@ -83,7 +83,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 ## 8. Documents: `docs/` is the project directory
 
-1. **`docs/` holds the project's documents**: design documents, plans, session records, research, issues and reference. Review rounds run in plannotator, never in an editor plugin. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory.
+1. **`docs/` holds the project's documents**: design documents, plans, session records, research, issues and reference. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory.
 2. **Directories**, one per file: `docs/design/` (design documents, scenarios, diagrams), `docs/plans/` (plans and their `.sha256`), `docs/sessions/` (session records), `docs/research/`, `docs/issues/` (errors, root causes, blocked work), `docs/reference/` (fetched documentation with URL, date and SHA-256; measured facts).
 3. **Names:** `YYYY-MM-DD-HH-MM-{descriptive-name}.{ext}` from `date +%Y-%m-%d-%H-%M`, lowercase, hyphenated; session records are `docs/sessions/{session_id}.md`; a plan's digest is `{plan}.sha256`. Exception: a diagram other than a document's main diagram keeps that document's timestamp (8.4).
 4. **Diagrams** (kinds, styles and procedure: skill `drawio-design`). Diagram sources of any extension may be created where the work needs them, with the export beside the source. Document diagrams keep `docs/design/` as home. Every design document (`plan.md` "Design documents") and every plan has diagrams, each a source and its export:
@@ -92,7 +92,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
    - **Links:** a box whose inside is drawn in another diagram (its zoom diagram) links to that SVG with `link="{file}.drawio.svg"` and its label ends with "→ {zoom title}"; one link per box. Over 15 boxes, related boxes become one group box, named for what they share, linking to a zoom diagram of them; a group box exists only in diagrams and changes no tree.
    - **Embeds:** the document embeds each of its diagrams once, the main one at the top, the others in the section they illustrate: `![{file}](../design/{file}.drawio.svg)` from `docs/plans/`, `![{file}]({file}.drawio.svg)` from `docs/design/`. The document ends with a Diagrams table: file, kind, title, parent, embed (a plan also lists the design diagrams it changes, embed "host: {document path}").
    - **Gate**, in `docs/design/`, for every file in the Diagrams table: `test {file}.drawio.svg -nt {file}.drawio && grep -c '<svg[^>]*content=' {file}.drawio.svg` → `1`; `test -e {linked svg}` → `0` per embed and per `link=`; the box check of skill `drawio-design` step 5 prints `ok`.
-5. **Review rounds.** Review rounds run in plannotator: `plannotator annotate {file} --gate --json` opens the document, and the session's `decision` field (approved, annotated or dismissed) is the verdict. Only the plan agent holds review rounds (`plan.md`). A document is decided when the last session returned approved.
+5. **Review rounds.** Review rounds run in plannotator, never in an editor plugin. The session's `decision` field (approved, annotated or dismissed) is the verdict. Only the plan agent holds review rounds; `plan.md` "Review rounds" opens each session with the privacy flags and the result file. Load skill `plannotator` before the first session; it is the reference for its commands, gates and questions.
 
 ## 9. Session continuity
 
