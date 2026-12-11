@@ -99,6 +99,10 @@ Code projects have the product tree, then the architecture tree; multi-step work
 
 Its **readable layer** is the Summary, "Not requested" and the parts below marked as such; the rest are details.
 
+### Design clarity
+
+A design is complete when its readable layer lets the user identify the problem, requested change, boundaries, decisions, behaviour, dependencies, risks and acceptance scenarios without inference. Place each of those facts in one authoritative section. The product tree, architecture tree, scenarios and diagrams express different views of that same model: each adds its own contract or evidence and names the section that defines a shared fact. Keep diagrams and tables as compact views; do not copy surrounding prose into them.
+
 The non-code document has, in order: Summary, Your request, Not requested, Terms (when needed), Decisions (each with problem and evidence, decision, and where it applies), topic sections, Alternatives rejected, Failure modes, Out of scope, Diagrams. Its readable layer adds the Decisions and the topic sections.
 
 The two trees of a code project:
@@ -152,6 +156,10 @@ Required for every design document (section "Design documents") and every plan b
 
 Unnumbered, last: the **Diagrams** table (`AGENTS.md` 8.4). The plan's readable layer is the Summary, "Not requested", the steps table and the "proves:" sentences.
 
+### Plan clarity
+
+A plan is complete when its readable layer lets the user identify the objective, scope, sequence, owner, outcome, proof and remaining risk for every step without inference. The steps table is the canonical execution summary. Each step contract adds only the executable detail required by that row. State a command in the step that runs it; later steps cite that step and re-run only the gates they require. Keep one source of truth for each path, placeholder, decision and gate.
+
 ### Step contract
 
 Every step has its steps-table row and, in order:
@@ -178,6 +186,7 @@ Review, revalidate and fix in at most three passes per document:
 - **Step**: every contract field is complete, and each gate proves exactly this step.
 - **Stage**: its `what` is fully covered by its steps and nothing else, and the stage gate proves the whole `what`.
 - **Plan**: the inventory is closed; every use case has scenarios; there are no forward dependencies; item 4 "Placeholders" holds; the residue steps are present; nothing goes beyond the use cases.
+- **Clarity:** the readable layer contains every required outcome and constraint; each detailed section adds information rather than restating it; every required cross-reference names its authoritative section. A duplicated rule that creates a second source of truth is a medium finding.
 - **Two reviewers** (plan and design documents), each a fresh read-only reviewer in every pass. If delegation is unavailable, ask the user with `question` whether to review in the main session before the pass starts, and record the answer:
   - the request reviewer reads only the readable layer and the quoted request, and lists every requested item missing and every item not requested that "Not requested" does not list;
   - the detail reviewer checks every detail against the readable layer.

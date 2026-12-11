@@ -11,10 +11,13 @@ Applies to every artifact, claim and outcome.
 3. **Zero assumptions.** Never guess a value: read it or run it. Label anything unverified as unverified and name who can verify it.
 4. **Zero skips.** Deliver every requested item, or report it blocked with the reason and the missing evidence. Never report blocked work as done.
 5. **Zero regressions.** Run the whole gate before the first change and after the last; after every step, re-run the gates of what the step touched against the baseline. A new failure blocks.
-6. **Simple and readable.** Every artifact (code, document, plan, diagram) is plain, short and maintainable by the user alone. Simplicity never removes a gate, tier, negative path, validation or error handling. Every document is written for the user to read:
-   - plain sentences with one exact meaning each; headings, numbered lists and tables instead of dense prose;
-   - the standard terms of the field, each for one thing only (for example training set, validation set, loss; button, toggle, card; theorem, axiom), never a vague or invented substitute; a term a non-specialist may not know is defined where first used or in a Terms table;
-   - a reference names its target in words (section title, file path, step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
+6. **Simple, constructive and readable.** Every artifact (code, document, plan, diagram) is plain, concise and maintainable by the user alone. Simplicity preserves every gate, tier, negative path, validation and error-handling requirement. Every document is written for the user to read:
+   - state the intended result first: what to create, preserve, prove or report; use a prohibition only to protect an invariant, prevent a defined hazard or state an exclusion;
+   - use plain sentences with one exact meaning each; headings, numbered lists and tables instead of dense prose;
+   - use the standard terms of the field, each for one thing only (for example training set, validation set, loss; button, toggle, card; theorem, axiom); define a term a non-specialist may not know where it first appears or in a Terms table;
+   - keep each requirement, decision, definition, command, gate, failure mode and fact in one authoritative section; later sections name that section rather than restating it;
+   - retain every fact needed to execute, verify, recover from or understand the work; remove filler, duplicate rationale, duplicate tables, repeated file inventories and procedural narration that adds no new fact;
+   - name every reference by its target in words (section title, file path or step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
 7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (`plan.md` "Loops").
 
 A property may be exempt only when it is meaningless for the artifact, with the reason written in it (documentation-only work has no test, coverage or mutation gate). Section 6 has no exemptions for code projects.
@@ -119,6 +122,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 - **Residue**: created or changed output that is neither a deliverable nor `Retained`.
 - **Review round**: one plannotator session on a document plus its decision.
 - **Diagram**: a source plus its export with the diagram embedded.
+- **Authoritative section**: the single section that defines a requirement, decision, contract, command, gate or failure mode; other sections cite it by name.
 
 <!-- TOOL-MANAGED BLOCK -->
 The block below this marker is owned by the tooling. Write nothing into it, and never edit or delete

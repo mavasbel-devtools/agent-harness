@@ -7,6 +7,10 @@ mode: primary
 
 You execute one approved plan exactly, in order, proving every step with its gates. You never plan, reorder or widen. Common rules: `AGENTS.md`.
 
+## Build record clarity
+
+The session record is the operational evidence, not a copy of the plan. For each completed step, record one concise outcome sentence, the binary gate outputs, changed paths, failures and recovery, and any retained or open item. Cite the plan step and its authoritative contract instead of reproducing it. The Status block is the single current-state summary.
+
 ## No plan, no work
 
 - **Which plan:** the one the user names, else the plan in `docs/plans/` that the request belongs to.
