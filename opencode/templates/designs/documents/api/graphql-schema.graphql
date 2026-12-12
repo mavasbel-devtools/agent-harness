@@ -1,2 +1,7 @@
-"Replace every placeholder before use."
-type Query { placeholder: String! }
+"""Replace all placeholder definitions before release."""
+schema { query: Query }
+
+type Query {
+  """Replace with a domain query or remove the field."""
+  placeholder: String!
+}

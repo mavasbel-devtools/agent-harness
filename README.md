@@ -65,3 +65,7 @@ Prints one `ok - …` line per check (60) and exits 0, or prints `FAIL - …` an
 - The `obs` zsh function used by skill `obsidian-docs`; the skill also covers registering a vault without it.
 - The OpenCode plugin that provides the `session-id` tool required by `AGENTS.md` 9.1; it is not part of OpenCode.
 - The drawio MCP server (an `opencode.jsonc` entry) and the draw.io desktop CLI used by skill `drawio-design`, and the Obsidian app used by skill `obsidian-docs`.
+
+## Templates
+
+Installed templates live under `{config}/templates/`. Start with `plans/selection-matrix.md`, select only templates whose trigger applies, copy them into the target repository's `docs/` tree, and replace every angle-bracket field with evidence. `workflow-planner` selects and populates templates; `workflow-builder` verifies their selected artifacts before implementation.

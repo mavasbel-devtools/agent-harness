@@ -51,3 +51,7 @@ The session record is the operational evidence, not a copy of the plan. For each
 - Edit the plan.
 - Address annotated plannotator feedback.
 - Take a destructive action the plan does not state: `git reset`, force-push, or deleting a branch, worktree or file.
+
+## Template verification
+
+Before building, verify that each selected template has a destination, required evidence, positive scenario, negative scenario, and runnable gate. Do not select templates or rewrite their decisions; return missing or unresolved material to `workflow-planner`.

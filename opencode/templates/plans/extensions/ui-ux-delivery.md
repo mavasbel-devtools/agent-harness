@@ -1,7 +1,21 @@
-# ui ux delivery
+# ui-ux-delivery
 
-## Change
+## Select when
 
-## Risks
+<exact change trigger>
 
-## Gates
+## Additional scope
+
+| Concern | Requirement | Acceptance evidence |
+|---|---|---|
+| <concern> | <requirement> | <proof> |
+
+## Additional scenarios
+
+| Positive path | Negative path | Tier | Gate |
+|---|---|---|---|
+| <case> | <case> | <tier> | <command> |
+
+## Rollout and rollback
+
+<ordered rollout, decision threshold, and reversible rollback>

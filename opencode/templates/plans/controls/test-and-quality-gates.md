@@ -1,7 +1,20 @@
-# test and quality gates
+# Test and quality gates
 
-## Procedure
+## Purpose
 
-## Proof
+Prove each selected use case, including its negative behavior, before integration.
 
-## Failure handling
+## Required evidence
+
+| Tier | Scope | Positive and negative scenarios | Gate |
+|---|---|---|---|
+| Unit | deterministic domain behavior | every branch | <command> |
+| Component | use case with ports faked | dependency failure | <command> |
+| Live | real external dependency | authorization, malformed response, timeout | <command> |
+| E2E | composition root | invalid input, cancellation, cleanup | <command> |
+
+## Coverage and mutation
+
+- Unit and E2E line and branch coverage: 100 percent over assigned files.
+- Unit and E2E mutation score: 100 percent, with each survivor killed or proven equivalent inline.
+- Scenario tags generate a report that fails for missing tier, scenario, negative case, or gate.

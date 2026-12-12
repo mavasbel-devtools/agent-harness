@@ -225,3 +225,7 @@ Run it with `TMPDIR` and every cache redirected into `{scratch}`. Prove the run 
   1. Delete `{scratch}`.
   2. For this session and the session named in the plan header's session record path, delete every other file under `$(cd "$TMPDIR" && pwd -P)/opencode/{session_id}`, then that directory.
   3. Delete the draft plans the session wrote in `~/.opencode/plan/` unless they are listed in `Retained`.
+
+## Template selection
+
+Before designing, read `templates/plans/selection-matrix.md`, record every selected template and its destination, and copy only those templates into the project's `docs/` tree. Replace every angle-bracket field with evidence or mark it `none` with the reason. For UI work, select the experience and accessibility templates and load `ui-ux-pro-max`. For GraphQL work, select the schema, contract, and conformance templates.
