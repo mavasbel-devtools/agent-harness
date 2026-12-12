@@ -1,29 +1,47 @@
 # Performance specification
 
-## Workload model
+## Critical workload model
 
-| Journey | Arrival profile | Payload distribution | Duration | Concurrency | Dataset |
-|---|---|---|---|---|---|
-| <journey> | <rate> | <distribution> | <duration> | <count> | <fixture> |
+State `arrival rate` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-## Service objectives
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
-| SLI | Numerator | Denominator | Window | Target | Measurement point |
-|---|---|---|---|---|---|
-| <SLI> | <good events> | <all events> | <window> | <threshold> | <client/server> |
+## SLIs and percentile targets
 
-## Capacity decision
+State `arrival rate` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-Record saturation signal, safe operating limit, autoscaling behavior, and cost constraint.
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Load generation and sample size
+
+State `arrival rate` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Saturation and regression decision
+
+Record `arrival rate` with the chosen result, evidence, alternatives, consequences, and review trigger.
+
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
+|---|---|---|---|---|
+| <decision> | <source> | <options> | <effect> | <trigger> |
 
 ## Required diagrams
 
-Create a workload-flow diagram showing load generator, system boundaries, telemetry, and bottleneck candidates.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
-## Gates
+## Traceability
 
-Run the stated profile against a fixed baseline; report percentiles, throughput, errors, and saturation. Fail on a target breach or statistically material regression.
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
 
-## Negative requirements
+## Completion gate
 
-Exercise overload, large payload, slow dependency, cache cold start, and queue/backpressure behavior.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

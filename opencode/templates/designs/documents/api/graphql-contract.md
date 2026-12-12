@@ -1,29 +1,47 @@
 # GraphQL contract
 
-## Consumer operations
+## Client use cases
 
-| Operation | Consumer goal | Query or mutation | Variables | Authorization |
+Define `nullability` with a positive path, a negative path, deterministic fixtures, an observable result, and a command that proves the result.
+
+| Preconditions | Action or stimulus | Expected result | Evidence |
+|---|---|---|---|
+| <state> | <action> | <outcome> | <command or artifact> |
+
+## Type field and resolver policy
+
+Record `nullability` with the chosen result, evidence, alternatives, consequences, and review trigger.
+
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
 |---|---|---|---|---|
-| <name> | <goal> | <document> | <schema> | <policy> |
+| <decision> | <source> | <options> | <effect> | <trigger> |
 
-## Schema evolution
+## Nullability and error behavior
 
-| Type.field | Nullability | Default | Deprecation path | Breaking-change rule |
+Define `nullability` with its trigger, affected boundary, safe response, owner, and verification.
+
+| Trigger | Impact | Safe response | Owner | Verification |
 |---|---|---|---|---|
-| <field> | <type> | <default> | <replacement> | <rule> |
+| <event> | <impact> | <action> | <role> | <gate> |
 
-## Resolver behavior
+## Complexity batching and evolution
 
-Specify batching, authorization order, error-as-data versus GraphQL errors, timeout, and downstream failure semantics.
+State `nullability` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
 ## Required diagrams
 
-Create a sequence diagram for the highest-risk query or mutation and a context diagram for graph/subgraph boundaries.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
-## Gates
+## Traceability
 
-Validate SDL, execute operation conformance cases, enforce query depth/complexity limits, and verify no N+1 query in the representative trace.
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
 
-## Negative requirements
+## Completion gate
 
-Include invalid document, invalid variables, denied field access, nullable downstream failure, and complexity-limit cases.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

@@ -10,6 +10,17 @@ Implement exactly the approved scope and prove its selected template contracts.
 4. Run the recorded quality gates, including applicable unit, component, live, E2E, coverage, mutation, contract, and operational checks.
 5. Record results, preserve evidence, integrate only after the user chooses, and remove owned residue.
 
+## Order of work
+
+1. Restore the approved plan, digest, session record, selected templates, and baseline.
+2. Create the named worktree and implement one approved step at a time.
+3. Re-run the affected gate after every step, then run the Whole gate after the final step.
+4. Present merge or pull-request options. Merge only after the user's choice.
+
+## Whole gate
+
+Run the repository formatter, static checks, four test tiers, scenario granularity report, unit and E2E coverage, unit and E2E mutation, diagram export checks, source/installed equality, configuration restoration, and residue scan that apply to the approved scope. Record every command and binary result.
+
 ## Boundaries
 
 - Do not choose templates, redesign the approved architecture, or replace template authority with implementation notes.

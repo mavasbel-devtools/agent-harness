@@ -1,27 +1,47 @@
 # Incident postmortem
 
-## Impact
+## Impact and detection
 
-| Start | End | Affected users | Critical journeys | Data impact | Error-budget impact |
-|---|---|---|---|---|---|
-| <time> | <time> | <count> | <journeys> | <none/detail> | <amount> |
+State `contributing cause` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-## Timeline
-
-| Time | Event | Evidence | Decision |
-|---|---|---|---|
-| <time> | <fact> | <link> | <action> |
-
-## Causes
-
-Separate trigger, root causes, contributing conditions, and detection gaps.
-
-## Action items
-
-| Action | Type | Owner | Due date | Verification |
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
 |---|---|---|---|---|
-| <action> | <prevent/mitigate/detect> | <owner> | <date> | <proof> |
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Factual timeline
+
+State `contributing cause` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Contributing causes
+
+State `contributing cause` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Blameless action items
+
+State `contributing cause` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
 ## Required diagrams
 
-Create an incident timeline or causal-flow diagram when it clarifies the failure chain; otherwise record `none` with reviewer approval.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
+
+## Traceability
+
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
+
+## Completion gate
+
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

@@ -1,31 +1,47 @@
 # Reference Capture
 
-## Audience and purpose
+## Source identity and digest
 
-State the reader, task, and scope.
+Define `verbatim excerpt` precisely, including its producer, consumer, invariants, validation, and compatibility rule.
 
-## Authoritative content
+| Element | Producer or owner | Consumer | Invariant | Validation |
+|---|---|---|---|---|
+| <name> | <owner> | <consumer> | <rule> | <gate> |
 
-Provide the procedure, evidence, or reference record appropriate to this artifact.
+## Verbatim fact or excerpt
 
-## Worked example
+State `verbatim excerpt` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-Show an input, action, expected result, and recovery.
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
-## Maintenance
+## Applicability and limitations
 
-State owner, review trigger, and source links.
+State `verbatim excerpt` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Revalidation trigger
+
+Define `verbatim excerpt` as a reproducible gate. State the command, expected output, failure owner, and recovery condition.
+
+| Command | Expected result | Failure owner | Recovery condition |
+|---|---|---|---|
+| <command> | <binary result> | <role> | <condition> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
 ## Traceability
 
 | Source | Fact used | Review |
 |---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+| <path or URL> | <fact> | <reviewer and date> |
 
 ## Completion gate
 
-`<artifact-specific command or review>` proves the record is complete.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

@@ -1,40 +1,47 @@
 # Architecture decision record
 
-## Status
+## Decision metadata
 
-| Field | Record |
-|---|---|
-| Status | proposed / accepted / superseded / rejected |
-| Date | <YYYY-MM-DD> |
-| Deciders | <roles> |
-| Supersedes | <ADR or none> |
+Record `decision driver` with the chosen result, evidence, alternatives, consequences, and review trigger.
 
-## Context
-
-State the forcing problem, system boundary, facts, and constraints.
-
-## Decision drivers
-
-Rank correctness, security, cost, delivery time, operability, compatibility, and reversibility.
-
-## Options
-
-| Option | Drivers satisfied | Costs | Risks | Rejected reason |
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
 |---|---|---|---|---|
-| <option> | <drivers> | <cost> | <risk> | <reason> |
+| <decision> | <source> | <options> | <effect> | <trigger> |
 
-## Decision
+## Context and decision drivers
 
-State the chosen option and the precise rule it establishes.
+Record `decision driver` with the chosen result, evidence, alternatives, consequences, and review trigger.
 
-## Consequences
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
+|---|---|---|---|---|
+| <decision> | <source> | <options> | <effect> | <trigger> |
 
-List positive, negative, neutral, and follow-up consequences separately.
+## Considered options
 
-## Confirmation
+Record `decision driver` with the chosen result, evidence, alternatives, consequences, and review trigger.
 
-State the observable result, validation command/review, owner, and date.
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
+|---|---|---|---|---|
+| <decision> | <source> | <options> | <effect> | <trigger> |
+
+## Decision outcome and confirmation
+
+Record `decision driver` with the chosen result, evidence, alternatives, consequences, and review trigger.
+
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
+|---|---|---|---|---|
+| <decision> | <source> | <options> | <effect> | <trigger> |
 
 ## Required diagrams
 
-Create a context diagram when the decision changes external boundaries; create an architecture diagram when it changes internal dependencies. Record `none` with a reason when neither applies.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
+
+## Traceability
+
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
+
+## Completion gate
+
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

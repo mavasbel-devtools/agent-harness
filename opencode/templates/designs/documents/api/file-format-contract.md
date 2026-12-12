@@ -1,35 +1,47 @@
 # File Format Contract
 
-## Contract source
+## Physical encoding and grammar
 
-Reference the OpenAPI, AsyncAPI, GraphQL SDL, CLI grammar, or file grammar source.
+Define `record grammar` precisely, including its producer, consumer, invariants, validation, and compatibility rule.
 
-## Interaction catalog
+| Element | Producer or owner | Consumer | Invariant | Validation |
+|---|---|---|---|---|
+| <name> | <owner> | <consumer> | <rule> | <gate> |
 
-| Operation | Consumer | Input schema | Success | Error | Compatibility |
-|---|---|---|---|---|---|
-| <operation> | <consumer> | <reference> | <result> | <catalog entry> | <rule> |
+## Version and canonicalization
 
-## Error catalog
+State `record grammar` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-| Code | Condition | Client action | Retry |
-|---|---|---|---|
-| <code> | <condition> | <action> | <yes/no> |
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
-## Conformance
+## Malformed input diagnostics
 
-List contract tests and backwards-compatibility checks.
+State `record grammar` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Partial-write and recovery
+
+Define `record grammar` with its trigger, affected boundary, safe response, owner, and verification.
+
+| Trigger | Impact | Safe response | Owner | Verification |
+|---|---|---|---|---|
+| <event> | <impact> | <action> | <role> | <gate> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
 ## Traceability
 
 | Source | Fact used | Review |
 |---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+| <path or URL> | <fact> | <reviewer and date> |
 
 ## Completion gate
 
-`<artifact-specific command or review>` proves the record is complete.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

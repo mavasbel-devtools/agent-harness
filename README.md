@@ -7,10 +7,11 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 | Repository path | Installed as | Purpose |
 |---|---|---|
 | `opencode/AGENTS.md` | `{config}/AGENTS.md` | Rules every agent and subagent follows |
-| `opencode/agents/plan.md` | `{config}/agents/plan.md` | The plan agent: design, scenarios, review rounds, plans, approval |
-| `opencode/agents/build.md` | `{config}/agents/build.md` | The build agent: executes an approved plan |
+| `opencode/agents/workflow-planner.md` | `{config}/agents/workflow-planner.md` | The planner: template selection, design, scenarios, reviews and approval |
+| `opencode/agents/workflow-builder.md` | `{config}/agents/workflow-builder.md` | The builder: approved-plan execution and gates |
+| `opencode/managed/workflow-agents.jsonc` | managed by `tools/manage_workflow_agents.py` | Makes `workflow-planner` the default and disables built-in plan/build agents |
 | `opencode/skills/drawio-design/SKILL.md` | `{config}/skills/drawio-design/SKILL.md` | Skill: draw.io diagrams through the drawio MCP and CLI |
-| `opencode/skills/obsidian-docs/SKILL.md` | `{config}/skills/obsidian-docs/SKILL.md` | Skill: the `docs/` Obsidian vault and review rounds |
+| `opencode/templates/` | `{config}/templates/` | Reusable design, scenario, plan and draw.io template library |
 | `install.sh` | — | Copies every file under `opencode/` except `.DS_Store` into `{config}`, replacing what is there, and records them in `{config}/.agent-harness-installed` |
 | `uninstall.sh` | — | Deletes those files from `{config}` again |
 | `tests/test.sh` | — | Tests both scripts against a throw-away config directory |
@@ -21,6 +22,7 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 
 - OpenCode installed and started once, so `{config}` exists.
 - A POSIX `sh`, `find`, `cmp`, `sed` and `shasum` or `sha256sum` (macOS and Linux have them; tested with macOS `/bin/sh` and `dash`, see Test).
+- Python 3.9 or newer. The installer uses only its standard library to update JSONC configuration safely.
 
 ## Install
 
@@ -35,7 +37,7 @@ sh install.sh
 - A list entry that is empty, absolute or has a `..` path component is skipped with a message: neither script ever deletes outside `{config}`.
 - Exits 1, changing nothing, when `{config}` is missing.
 - Exits 1, changing nothing, when the block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` differs from the repository copy. That block belongs to other tools (for example Context7); copy their change into `opencode/AGENTS.md` and run again.
-- Files in `{config}` that are not in `opencode/` (for example `opencode.jsonc`) are never touched.
+- Preserves unrelated JSONC fields and comments in `{config}/opencode.jsonc`, sets `default_agent` to `workflow-planner`, and disables built-in `plan` and `build`. It records the exact prior document in mode-600 `{config}/.agent-harness-workflow-state.json`; a changed configuration stops a reinstall rather than being overwritten.
 - No restart is needed: OpenCode applies a changed global `AGENTS.md` before the next model request ([Instructions, Updates](https://opencode.ai/docs/instructions#updates)) and reloads agents and skills when their files change.
 
 ## Uninstall
@@ -47,7 +49,7 @@ sh uninstall.sh
 - Deletes every file listed in `{config}/.agent-harness-installed` whose digest still equals a listed one (so a `git pull` without reinstalling does not matter), any leftover `{config}/.agent-harness-installed.harness-tmp`, any leftover `{path}.harness-tmp`, and the skill folders once empty, printing `removed {path}`; then deletes the list. Files that existed before the first install (for example `AGENTS.md`) were replaced without a backup; uninstall deletes them too, including the tool-managed block of `AGENTS.md`. `skills/`, `agents/` and `{config}` itself stay. An unsafe list entry (empty, absolute or with a `..` path component) is skipped and makes the script exit 1.
 - A file edited after the install is kept and named on stderr, the list is kept, and the script exits 1.
 - Without the list (never installed), it prints that and exits 0.
-- Without `agents/plan.md` and `agents/build.md`, OpenCode falls back to its built-in plan and build agents.
+- Restores the exact prior `opencode.jsonc` when the installed document is unchanged, then removes its mode-600 configuration state. A changed configuration is preserved and makes uninstall exit 1.
 
 ## Test
 
@@ -55,16 +57,16 @@ sh uninstall.sh
 sh tests/test.sh
 TEST_SHELL=dash sh tests/test.sh   # both scripts under dash
 PATH=/usr/bin:/bin sh tests/test.sh   # shasum instead of sha256sum (macOS)
+sh tests/test-tiers.sh                # unit, component, live, E2E and mutation
 ```
 
-Prints one `ok - …` line per check (60) and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts and `opencode/` and sets `XDG_CONFIG_HOME` into a temporary directory, which it deletes at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
+Prints one `ok - …` line per check and exits 0, or prints `FAIL - …` and exits 1. It copies the scripts, tools and `opencode/`, sets `XDG_CONFIG_HOME` into a temporary directory, and deletes it at the end; the real config is never touched. Run it with `sh`: zsh does not split unquoted variables.
 
 ## Not included
 
-- `opencode.jsonc` (holds credentials and machine-specific MCP entries).
-- The `obs` zsh function used by skill `obsidian-docs`; the skill also covers registering a vault without it.
+- Credentials and machine-specific MCP entries. The JSONC lifecycle changes only the workflow-agent values documented above.
 - The OpenCode plugin that provides the `session-id` tool required by `AGENTS.md` 9.1; it is not part of OpenCode.
-- The drawio MCP server (an `opencode.jsonc` entry) and the draw.io desktop CLI used by skill `drawio-design`, and the Obsidian app used by skill `obsidian-docs`.
+- The drawio MCP server and the draw.io desktop CLI used by skill `drawio-design`.
 
 ## Templates
 

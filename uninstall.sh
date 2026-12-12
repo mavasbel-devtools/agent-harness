@@ -7,6 +7,9 @@ set -euf
 
 dst=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
 list=$dst/.agent-harness-installed
+root=$(cd "$(dirname "$0")" && pwd -P)
+config=$dst/opencode.jsonc
+config_state=$dst/.agent-harness-workflow-state.json
 status=0
 
 sha() {
@@ -18,6 +21,22 @@ if [ ! -f "$list" ]; then
 	printf '%s\n' "uninstall: $list is missing; nothing to remove"
 	exit 0
 fi
+
+# Prove every owned file and the managed configuration can be restored before
+# deleting anything. A blocked uninstall preserves one coherent installation.
+while read -r sum f; do
+	case $f in '' | /* | .. | ../* | */.. | */../*)
+		printf '%s\n' "uninstall: skipped unsafe entry '$f' in $list" >&2
+		status=1
+		;;
+	esac
+	if [ -e "$dst/$f" ] && ! grep -qxF "$(sha "$dst/$f")  $f" "$list"; then
+		printf '%s\n' "uninstall: kept $dst/$f: edited after the install" >&2
+		status=1
+	fi
+done < "$list"
+[ "$status" -eq 0 ] || exit "$status"
+python3 "$root/tools/manage_workflow_agents.py" restore --config "$config" --state "$config_state"
 
 while read -r sum f; do
 	case $f in '' | /* | .. | ../* | */.. | */../*)

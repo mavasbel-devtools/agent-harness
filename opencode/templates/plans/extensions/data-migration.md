@@ -1,32 +1,47 @@
 # Data Migration
 
-## Preconditions
+## Data transition
 
-List base revision, required artifacts, and stop conditions.
+Define `scope` precisely, including its producer, consumer, invariants, validation, and compatibility rule.
 
-## Steps
+| Element | Producer or owner | Consumer | Invariant | Validation |
+|---|---|---|---|---|
+| <name> | <owner> | <consumer> | <rule> | <gate> |
 
-1. `<action>`; prove `<gate>`; on failure `<safe action>`.
-2. `<action>`; prove `<gate>`; on failure `<safe action>`.
+## Backfill and validation
 
-## Rollback
+Define `scope` as a reproducible gate. State the command, expected output, failure owner, and recovery condition.
 
-State trigger, authority, exact reversal, and verification.
+| Command | Expected result | Failure owner | Recovery condition |
+|---|---|---|---|
+| <command> | <binary result> | <role> | <condition> |
 
-## Residue
+## Cutover sequence
 
-List retained paths and owned temporary paths with deletion proof.
+State `scope` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Reversal boundary
+
+State `scope` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
 ## Traceability
 
 | Source | Fact used | Review |
 |---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+| <path or URL> | <fact> | <reviewer and date> |
 
 ## Completion gate
 
-`<artifact-specific command or review>` proves the record is complete.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.
