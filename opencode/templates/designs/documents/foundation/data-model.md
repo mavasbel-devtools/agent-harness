@@ -1,34 +1,37 @@
-# Data Model
+# Data model
 
-## Scope
+## Scope and source of truth
 
-State the boundary and exclusions.
+Name the bounded context, authoritative store, readers, and writers.
 
-## Model
+## Entity dictionary
 
-| Node | Parent | Responsibility | Invariant |
+| Entity | Meaning | Primary key | Lifecycle owner |
 |---|---|---|---|
-| <node> | <parent> | <responsibility> | <invariant> |
+| <entity> | <business fact> | <key> | <owner> |
 
-## Dependencies
+## Attribute definitions
 
-`<source> -> <target>`: <reason>.
+| Entity.attribute | Type | Nullability | Domain | Default | Classification |
+|---|---|---|---|---|---|
+| <attribute> | <type> | <yes/no> | <rule> | <value> | <public/internal/PII> |
 
-## Validation
+## Relationships and cardinality
 
-- [ ] Model agrees with scenarios.
-- [ ] Dependency directions are valid.
+| From | Relationship | To | Cardinality | Delete/update rule |
+|---|---|---|---|---|
+| <entity> | <verb> | <entity> | <1:1/1:n/n:m> | <rule> |
+
+## Integrity and normalization
+
+State unique, check, foreign-key, transaction, and normalization constraints.
+
+## Query and index obligations
+
+| Query | Access path | Index | Consistency need | Limit |
+|---|---|---|---|---|
+| <query> | <path> | <index> | <level> | <bound> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
-
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+Create a data-model diagram showing entities, keys, cardinalities, and ownership. Export its SVG beside the document.

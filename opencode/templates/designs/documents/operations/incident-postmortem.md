@@ -1,31 +1,27 @@
-# Incident Postmortem
+# Incident postmortem
 
-## Trigger and ownership
+## Impact
 
-| Trigger | On-call role | Severity | Customer communication |
+| Start | End | Affected users | Critical journeys | Data impact | Error-budget impact |
+|---|---|---|---|---|---|
+| <time> | <time> | <count> | <journeys> | <none/detail> | <amount> |
+
+## Timeline
+
+| Time | Event | Evidence | Decision |
 |---|---|---|---|
-| <signal> | <role> | <level> | <route> |
+| <time> | <fact> | <link> | <action> |
 
-## Procedure
+## Causes
 
-1. Verify `<signal>` with `<command>`, expecting `<result>`.
-2. Mitigate with `<safe action>`. Stop if `<stop condition>`.
-3. Escalate to `<owner>` and record `<evidence>`.
+Separate trigger, root causes, contributing conditions, and detection gaps.
 
-## Closure
+## Action items
 
-State recovery verification, follow-up owner, and due date.
+| Action | Type | Owner | Due date | Verification |
+|---|---|---|---|---|
+| <action> | <prevent/mitigate/detect> | <owner> | <date> | <proof> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
-
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+Create an incident timeline or causal-flow diagram when it clarifies the failure chain; otherwise record `none` with reviewer approval.

@@ -1,35 +1,29 @@
-# Graphql Contract
+# GraphQL contract
 
-## Contract source
+## Consumer operations
 
-Reference the OpenAPI, AsyncAPI, GraphQL SDL, CLI grammar, or file grammar source.
+| Operation | Consumer goal | Query or mutation | Variables | Authorization |
+|---|---|---|---|---|
+| <name> | <goal> | <document> | <schema> | <policy> |
 
-## Interaction catalog
+## Schema evolution
 
-| Operation | Consumer | Input schema | Success | Error | Compatibility |
-|---|---|---|---|---|---|
-| <operation> | <consumer> | <reference> | <result> | <catalog entry> | <rule> |
+| Type.field | Nullability | Default | Deprecation path | Breaking-change rule |
+|---|---|---|---|---|
+| <field> | <type> | <default> | <replacement> | <rule> |
 
-## Error catalog
+## Resolver behavior
 
-| Code | Condition | Client action | Retry |
-|---|---|---|---|
-| <code> | <condition> | <action> | <yes/no> |
-
-## Conformance
-
-List contract tests and backwards-compatibility checks.
+Specify batching, authorization order, error-as-data versus GraphQL errors, timeout, and downstream failure semantics.
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Create a sequence diagram for the highest-risk query or mutation and a context diagram for graph/subgraph boundaries.
 
-## Traceability
+## Gates
 
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+Validate SDL, execute operation conformance cases, enforce query depth/complexity limits, and verify no N+1 query in the representative trace.
 
-## Completion gate
+## Negative requirements
 
-`<artifact-specific command or review>` proves the record is complete.
+Include invalid document, invalid variables, denied field access, nullable downstream failure, and complexity-limit cases.

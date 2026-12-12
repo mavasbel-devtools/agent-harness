@@ -1,33 +1,27 @@
-# Privacy
+# Privacy assessment
 
-## Context
+## Processing summary
 
-State the factual decision context and constraints.
+State controller/owner, data subjects, purpose, and processing location.
 
-## Alternatives
+## Personal-data inventory
 
-| Alternative | Benefits | Costs and risks | Rejected because |
-|---|---|---|---|
-| <option> | <benefits> | <costs> | <reason> |
+| Data element | Source | Purpose | Legal basis | Recipient | Retention |
+|---|---|---|---|---|---|
+| <element> | <source> | <purpose> | <basis> | <recipient> | <period> |
 
-## Record
+## Data-subject rights
 
-State the adopted decision, owner, effective date, and consequences.
+| Right | Request route | Identity check | Response deadline | Deletion/correction propagation |
+|---|---|---|---|---|
+| <right> | <route> | <check> | <deadline> | <mechanism> |
 
-## Review trigger
+## Privacy risks and mitigations
 
-Define the fact that reopens this record.
+| Risk | Individual harm | Mitigation | Residual risk | Owner |
+|---|---|---|---|---|
+| <risk> | <harm> | <control> | <risk> | <owner> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
-
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+Create a personal-data flow diagram naming sources, stores, processors, recipients, and deletion paths.

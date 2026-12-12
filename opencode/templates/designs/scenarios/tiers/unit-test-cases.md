@@ -1,37 +1,32 @@
-# Unit Test Cases
+# Unit test cases
 
-## Example
+## Unit boundary
+
+Name the pure unit, its inputs, outputs, collaborators replaced by fakes, and prohibited I/O.
+
+## Examples
 
 ```gherkin
-Given <precondition>
-When <action>
-Then <observable outcome>
+Scenario: <behavior>
+  Given <minimal valid state>
+  When <pure operation>
+  Then <exact returned value or state transition>
 ```
 
-## Test data
+## Branch ledger
 
-| Fixture | Setup | Isolation | Cleanup proof |
+| Branch or invariant | Input | Expected assertion | Mutation killed |
 |---|---|---|---|
-| <fixture> | <setup> | <boundary> | <command> |
-
-## Negative example
-
-```gherkin
-Given <invalid/boundary/failure state>
-When <action>
-Then <safe failure>
-```
+| <branch> | <input> | <assertion> | <mutant> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+No diagram by default. Create a state diagram when branch behavior is stateful; record why it is needed.
 
-## Traceability
+## Gates
 
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+Run the unit suite with line and branch coverage and mutation scope. Require every branch and valid mutant to be accounted for.
 
-## Completion gate
+## Negative requirements
 
-`<artifact-specific command or review>` proves the record is complete.
+Specify invalid input, boundary input, cancelled operation where applicable, and every thrown/returned domain error.

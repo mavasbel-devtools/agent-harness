@@ -1,33 +1,25 @@
-# Security
+# Security threat model
 
-## Context
+## System boundary
 
-State the factual decision context and constraints.
+List actors, assets, entry points, dependencies, and trust boundaries.
 
-## Alternatives
+## Asset register
 
-| Alternative | Benefits | Costs and risks | Rejected because |
-|---|---|---|---|
-| <option> | <benefits> | <costs> | <reason> |
+| Asset | Owner | Confidentiality | Integrity | Availability |
+|---|---|---|---|---|
+| <asset> | <owner> | <level> | <level> | <level> |
 
-## Record
+## Threat register
 
-State the adopted decision, owner, effective date, and consequences.
+| Threat | Attacker capability | Attack path | Control | Residual risk | Verification |
+|---|---|---|---|---|---|
+| <threat> | <capability> | <path> | <control> | <risk> | <test> |
 
-## Review trigger
+## Security requirements
 
-Define the fact that reopens this record.
+State authentication, authorization, secret handling, audit, input validation, and incident response requirements.
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
-
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+Create a threat-model diagram with assets, trust boundaries, flows, and controls; export SVG beside this document.

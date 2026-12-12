@@ -1,31 +1,29 @@
-# Performance
+# Performance specification
 
-## Measurement design
+## Workload model
 
-| Scenario | Workload or fault | Instrument | Population | Pass threshold |
-|---|---|---|---|---|
-| <scenario> | <profile> | <tool/metric> | <sample> | <threshold> |
+| Journey | Arrival profile | Payload distribution | Duration | Concurrency | Dataset |
+|---|---|---|---|---|---|
+| <journey> | <rate> | <distribution> | <duration> | <count> | <fixture> |
 
-## Result record
+## Service objectives
 
-| Run | Baseline | Observed | Variance | Decision |
-|---|---|---|---|---|
-| <id> | <value> | <value> | <value> | <pass/fail> |
+| SLI | Numerator | Denominator | Window | Target | Measurement point |
+|---|---|---|---|---|---|
+| <SLI> | <good events> | <all events> | <window> | <threshold> | <client/server> |
 
-## Regression response
+## Capacity decision
 
-State owner, corrective test, and retest condition.
+Record saturation signal, safe operating limit, autoscaling behavior, and cost constraint.
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Create a workload-flow diagram showing load generator, system boundaries, telemetry, and bottleneck candidates.
 
-## Traceability
+## Gates
 
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+Run the stated profile against a fixed baseline; report percentiles, throughput, errors, and saturation. Fail on a target breach or statistically material regression.
 
-## Completion gate
+## Negative requirements
 
-`<artifact-specific command or review>` proves the record is complete.
+Exercise overload, large payload, slow dependency, cache cold start, and queue/backpressure behavior.
