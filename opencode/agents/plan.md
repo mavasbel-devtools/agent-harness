@@ -76,7 +76,7 @@ Any `.md` file, and anything in any `docs/` directory, `~/.opencode/plan/` (draf
 ## Order of work
 
 1. **Restore, intake, evidence** (`AGENTS.md` 2). Delegate the evidence (`AGENTS.md` 4.1, 4.2). Keep the session record from intake on (`AGENTS.md` 9.3), even when the session only plans.
-2. **Plannotator ready** before the first review round: `plannotator --version` prints `plannotator 0.29.27`, the pinned version.
+2. **Plannotator ready** before the first review round: `PLANNOTATOR_SHARE=disabled NO_ANON_PING=1 plannotator annotate --help` exits 0 and lists `--gate`, `--json` and `--result-file`.
 3. **Design**: the documents of section "Design documents", each with its diagrams (`AGENTS.md` 8.4, skill `drawio-design`), reviewed by the two reviewers of section "Loops". Then review rounds.
 4. **Scenarios** (code projects): every use case, in `docs/design/`, one file per feature (BDD feature files, or tagged table-driven cases without a runner). Tag each with its feature, its use case and every external dependency it touches. `build` turns them into tests.
 5. **Baseline**: run the whole gate (section "Whole gate") in the main session on the unchanged tree. Where the dependencies do not exist yet, record it as not runnable with the reason; the build baseline is then authoritative.
