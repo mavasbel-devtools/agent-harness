@@ -1,57 +1,33 @@
 # Rfc
 
-Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
+## Context
 
-## Selection trigger
+State the factual decision context and constraints.
 
-Complete this section with a table that covers: **problem;goal;non-goal;proposal;alternative;compatibility effect;rollout stage;open question**.
+## Alternatives
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+| Alternative | Benefits | Costs and risks | Rejected because |
+|---|---|---|---|
+| <option> | <benefits> | <costs> | <reason> |
 
-## Problem and non-goals
+## Record
 
-Complete this section with a table that covers: **problem;goal;non-goal;proposal;alternative;compatibility effect;rollout stage;open question**.
+State the adopted decision, owner, effective date, and consequences.
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+## Review trigger
 
-## Detailed proposal
-
-Complete this section with a table that covers: **problem;goal;non-goal;proposal;alternative;compatibility effect;rollout stage;open question**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Alternatives and compatibility
-
-Complete this section with a table that covers: **problem;goal;non-goal;proposal;alternative;compatibility effect;rollout stage;open question**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Rollout and open questions
-
-Complete this section with a table that covers: **problem;goal;non-goal;proposal;alternative;compatibility effect;rollout stage;open question**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+Define the fact that reopens this record.
 
 ## Required diagrams
 
-Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
+Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
 
 ## Traceability
 
-| Source | Fact used | Artifact field | Reviewer |
-|---|---|---|---|
-| <URL, command, or path> | <fact> | <field> | <name> |
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer> |
 
 ## Completion gate
 
-`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.
+`<artifact-specific command or review>` proves the record is complete.

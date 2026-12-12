@@ -1,57 +1,35 @@
 # File Format Contract
 
-Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
+## Contract source
 
-## Selection trigger
+Reference the OpenAPI, AsyncAPI, GraphQL SDL, CLI grammar, or file grammar source.
 
-Complete this section with a table that covers: **magic/version;encoding;record grammar;canonical form;checksum;invalid-input diagnostic**.
+## Interaction catalog
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+| Operation | Consumer | Input schema | Success | Error | Compatibility |
+|---|---|---|---|---|---|
+| <operation> | <consumer> | <reference> | <result> | <catalog entry> | <rule> |
 
-## Physical encoding and grammar
+## Error catalog
 
-Complete this section with a table that covers: **magic/version;encoding;record grammar;canonical form;checksum;invalid-input diagnostic**.
+| Code | Condition | Client action | Retry |
+|---|---|---|---|
+| <code> | <condition> | <action> | <yes/no> |
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+## Conformance
 
-## Version and canonicalization
-
-Complete this section with a table that covers: **magic/version;encoding;record grammar;canonical form;checksum;invalid-input diagnostic**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Malformed input diagnostics
-
-Complete this section with a table that covers: **magic/version;encoding;record grammar;canonical form;checksum;invalid-input diagnostic**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Partial-write and recovery
-
-Complete this section with a table that covers: **magic/version;encoding;record grammar;canonical form;checksum;invalid-input diagnostic**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+List contract tests and backwards-compatibility checks.
 
 ## Required diagrams
 
-Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
+Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
 
 ## Traceability
 
-| Source | Fact used | Artifact field | Reviewer |
-|---|---|---|---|
-| <URL, command, or path> | <fact> | <field> | <name> |
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer> |
 
 ## Completion gate
 
-`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.
+`<artifact-specific command or review>` proves the record is complete.

@@ -1,57 +1,33 @@
 # Screen Spec
 
-Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
+## User flow
 
-## Selection trigger
+`<entry> → <action> → <feedback> → <success or recovery>`
 
-Complete this section with a table that covers: **screen region;content priority;breakpoint;focus order;empty state;loading state;error state**.
+## States
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+| State | Visible content | Keyboard behavior | Assistive behavior | Exit |
+|---|---|---|---|---|
+| <state> | <content> | <keys> | <announcement> | <transition> |
 
-## Information hierarchy
+## Responsive and inclusive behavior
 
-Complete this section with a table that covers: **screen region;content priority;breakpoint;focus order;empty state;loading state;error state**.
+Define breakpoint, zoom, contrast, motion, and localization behavior.
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+## Evaluation
 
-## Layout and responsive breakpoints
-
-Complete this section with a table that covers: **screen region;content priority;breakpoint;focus order;empty state;loading state;error state**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Navigation and focus order
-
-Complete this section with a table that covers: **screen region;content priority;breakpoint;focus order;empty state;loading state;error state**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Empty loading and error states
-
-Complete this section with a table that covers: **screen region;content priority;breakpoint;focus order;empty state;loading state;error state**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+State the task, participants or test method, success measure, and findings.
 
 ## Required diagrams
 
-Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
+Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
 
 ## Traceability
 
-| Source | Fact used | Artifact field | Reviewer |
-|---|---|---|---|
-| <URL, command, or path> | <fact> | <field> | <name> |
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer> |
 
 ## Completion gate
 
-`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.
+`<artifact-specific command or review>` proves the record is complete.

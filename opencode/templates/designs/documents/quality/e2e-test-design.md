@@ -1,57 +1,31 @@
 # E2E Test Design
 
-Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
+## Measurement design
 
-## Selection trigger
+| Scenario | Workload or fault | Instrument | Population | Pass threshold |
+|---|---|---|---|---|
+| <scenario> | <profile> | <tool/metric> | <sample> | <threshold> |
 
-Complete this section with a table that covers: **journey;composition root;environment;identity;external dependency;assertion;teardown**.
+## Result record
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+| Run | Baseline | Observed | Variance | Decision |
+|---|---|---|---|---|
+| <id> | <value> | <value> | <value> | <pass/fail> |
 
-## Composition-root boundary
+## Regression response
 
-Complete this section with a table that covers: **journey;composition root;environment;identity;external dependency;assertion;teardown**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Journey environment and identity
-
-Complete this section with a table that covers: **journey;composition root;environment;identity;external dependency;assertion;teardown**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Real-dependency isolation
-
-Complete this section with a table that covers: **journey;composition root;environment;identity;external dependency;assertion;teardown**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Teardown and residue proof
-
-Complete this section with a table that covers: **journey;composition root;environment;identity;external dependency;assertion;teardown**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+State owner, corrective test, and retest condition.
 
 ## Required diagrams
 
-Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
+Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
 
 ## Traceability
 
-| Source | Fact used | Artifact field | Reviewer |
-|---|---|---|---|
-| <URL, command, or path> | <fact> | <field> | <name> |
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer> |
 
 ## Completion gate
 
-`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.
+`<artifact-specific command or review>` proves the record is complete.

@@ -1,57 +1,34 @@
 # Product Tree
 
-Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
+## Scope
 
-## Selection trigger
+State the boundary and exclusions.
 
-Complete this section with a table that covers: **actor;job;capability;parent capability;outcome metric;exclusion**.
+## Model
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+| Node | Parent | Responsibility | Invariant |
+|---|---|---|---|
+| <node> | <parent> | <responsibility> | <invariant> |
 
-## Actors and jobs
+## Dependencies
 
-Complete this section with a table that covers: **actor;job;capability;parent capability;outcome metric;exclusion**.
+`<source> -> <target>`: <reason>.
 
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+## Validation
 
-## Capability hierarchy
-
-Complete this section with a table that covers: **actor;job;capability;parent capability;outcome metric;exclusion**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Outcome measures
-
-Complete this section with a table that covers: **actor;job;capability;parent capability;outcome metric;exclusion**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
-
-## Explicit exclusions
-
-Complete this section with a table that covers: **actor;job;capability;parent capability;outcome metric;exclusion**.
-
-| Field | Value | Constraint or example |
-|---|---|---|
-| <one of the required fields> | <specific value> | <case-specific rule> |
+- [ ] Model agrees with scenarios.
+- [ ] Dependency directions are valid.
 
 ## Required diagrams
 
-Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
+Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
 
 ## Traceability
 
-| Source | Fact used | Artifact field | Reviewer |
-|---|---|---|---|
-| <URL, command, or path> | <fact> | <field> | <name> |
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer> |
 
 ## Completion gate
 
-`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.
+`<artifact-specific command or review>` proves the record is complete.
