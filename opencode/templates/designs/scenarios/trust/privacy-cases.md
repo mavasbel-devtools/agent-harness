@@ -22,3 +22,7 @@ Then <safe failure and evidence>
 ## Gate
 
 <command> → <expected binary result>
+
+## Exclusive scenario purpose: privacy-cases
+
+Use this scenario template to prove the specific **privacy-cases** risk class. Record the fixture, oracle, isolation boundary, and cleanup evidence.

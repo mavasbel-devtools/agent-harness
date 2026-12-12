@@ -19,3 +19,11 @@
 ## Rollout and rollback
 
 <ordered rollout, decision threshold, and reversible rollback>
+
+## Exclusive authority: feature-delivery
+
+This extension adds only the change-specific constraints for **feature-delivery**; the delivery plan remains the single approval document.
+
+| feature-delivery control | Required proof | Stop condition |
+|---|---|---|
+| <control> | <evidence> | <failure> |

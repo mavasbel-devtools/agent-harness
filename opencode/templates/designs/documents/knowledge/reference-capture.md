@@ -31,3 +31,11 @@
 | Failure mode | Detection | Safe behavior | Recovery owner | Verification |
 |---|---|---|---|---|
 | <failure> | <signal> | <behavior> | <owner> | <gate> |
+
+## Exclusive authority: reference-capture
+
+This template owns the decisions and evidence specific to **reference-capture**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
+
+| reference-capture question | Required answer | Evidence |
+|---|---|---|
+| <case-specific question> | <decision or measured result> | <source or gate> |

@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: data-lifecycle
+
+Defines creation, mutation, retention, archival, deletion, recovery, and legal/privacy obligations for data.
+
+| State | Entry event | Allowed transition | Retention | Deletion proof |\n|---|---|---|---|---|\n| <state> | <event> | <transition> | <period> | <evidence> |

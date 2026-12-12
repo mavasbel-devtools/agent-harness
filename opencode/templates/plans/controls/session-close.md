@@ -19,3 +19,7 @@
 ## Evidence
 
 <session record path and command output>
+
+## Exclusive authority: session-close
+
+This control protects the **session-close** lifecycle invariant and must be cited by the delivery plan rather than copied into another control.

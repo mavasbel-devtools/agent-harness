@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: code-change
+
+Defines a bounded implementation change, affected paths, compatibility obligations, and exact code-level proof.
+
+| Path | Change | Preserved behavior | Test evidence | Rollback |\n|---|---|---|---|---|\n| <path> | <change> | <invariant> | <test> | <action> |

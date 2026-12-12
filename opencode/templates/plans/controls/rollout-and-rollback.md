@@ -19,3 +19,7 @@
 ## Evidence
 
 <session record path and command output>
+
+## Exclusive authority: rollout-and-rollback
+
+This control protects the **rollout-and-rollback** lifecycle invariant and must be cited by the delivery plan rather than copied into another control.

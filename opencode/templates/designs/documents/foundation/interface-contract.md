@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: interface-contract
+
+Defines a technology-neutral boundary shared by providers and consumers, including messages and compatibility.
+
+| Interaction | Provider | Consumer | Request contract | Response contract | Compatibility rule |\n|---|---|---|---|---|---|\n| <interaction> | <provider> | <consumer> | <schema> | <schema> | <rule> |

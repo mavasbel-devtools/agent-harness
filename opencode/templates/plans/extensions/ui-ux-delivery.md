@@ -19,3 +19,11 @@
 ## Rollout and rollback
 
 <ordered rollout, decision threshold, and reversible rollback>
+
+## Exclusive authority: ui-ux-delivery
+
+This extension adds only the change-specific constraints for **ui-ux-delivery**; the delivery plan remains the single approval document.
+
+| ui-ux-delivery control | Required proof | Stop condition |
+|---|---|---|
+| <control> | <evidence> | <failure> |

@@ -19,3 +19,7 @@
 ## Evidence
 
 <session record path and command output>
+
+## Exclusive authority: plan-change
+
+This control protects the **plan-change** lifecycle invariant and must be cited by the delivery plan rather than copied into another control.

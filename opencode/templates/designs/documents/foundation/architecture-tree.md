@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: architecture-tree
+
+Defines implementation modules, ports, adapters, dependencies, and composition-root wiring. It must not restate product capabilities.
+
+| Module | Served feature | Public interface | Dependencies | Test directory |\n|---|---|---|---|---|\n| <module> | <feature> | <port> | <dependencies> | <path> |

@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: data-model
+
+Defines entities, attributes, identity, relationships, integrity constraints, and ownership of each data fact.
+
+| Entity | Identity | Attributes | Relationship | Integrity rule |\n|---|---|---|---|---|\n| <entity> | <key> | <fields> | <relationship> | <constraint> |

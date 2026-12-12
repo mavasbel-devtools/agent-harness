@@ -31,3 +31,11 @@
 | Failure mode | Detection | Safe behavior | Recovery owner | Verification |
 |---|---|---|---|---|
 | <failure> | <signal> | <behavior> | <owner> | <gate> |
+
+## Exclusive authority: performance
+
+This template owns the decisions and evidence specific to **performance**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
+
+| performance question | Required answer | Evidence |
+|---|---|---|
+| <case-specific question> | <decision or measured result> | <source or gate> |

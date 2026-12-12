@@ -31,3 +31,11 @@
 | Failure mode | Detection | Safe behavior | Recovery owner | Verification |
 |---|---|---|---|---|
 | <failure> | <signal> | <behavior> | <owner> | <gate> |
+
+## Exclusive authority: user-guide
+
+This template owns the decisions and evidence specific to **user-guide**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
+
+| user-guide question | Required answer | Evidence |
+|---|---|---|
+| <case-specific question> | <decision or measured result> | <source or gate> |

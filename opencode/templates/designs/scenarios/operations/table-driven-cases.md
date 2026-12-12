@@ -22,3 +22,7 @@ Then <safe failure and evidence>
 ## Gate
 
 <command> → <expected binary result>
+
+## Exclusive scenario purpose: table-driven-cases
+
+Use this scenario template to prove the specific **table-driven-cases** risk class. Record the fixture, oracle, isolation boundary, and cleanup evidence.

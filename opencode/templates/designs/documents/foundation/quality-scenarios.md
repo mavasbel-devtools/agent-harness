@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: quality-scenarios
+
+Defines measurable quality attributes, workload or fault model, threshold, and validation evidence.
+
+| Attribute | Stimulus | Environment | Measure | Threshold |\n|---|---|---|---|---|\n| <attribute> | <stimulus> | <environment> | <measure> | <threshold> |

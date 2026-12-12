@@ -19,3 +19,7 @@
 ## Evidence
 
 <session record path and command output>
+
+## Exclusive authority: mutation-gate
+
+This control protects the **mutation-gate** lifecycle invariant and must be cited by the delivery plan rather than copied into another control.

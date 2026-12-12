@@ -50,7 +50,7 @@ check "  and creates nothing" test ! -e "$cfg"
 # empty skills/ folder that predates the install.
 mkdir -p "$cfg/agents" "$cfg/skills"
 echo other > "$cfg/opencode.jsonc"
-echo old > "$cfg/agents/plan.md"
+echo old > "$cfg/agents/workflow-planner.md"
 sed -n '/^<!-- TOOL-MANAGED BLOCK -->$/,$p' "$copy/opencode/AGENTS.md" | sed '1i\
 old rules' > "$cfg/AGENTS.md"
 check "install succeeds" quiet install
@@ -120,14 +120,14 @@ quiet install
 # An interrupted reinstall after a repository change: files not yet copied
 # still hold the earlier copy, and uninstall still treats them as installed.
 quiet install
-echo "newer line" >> "$copy/opencode/agents/build.md"
+echo "newer line" >> "$copy/opencode/agents/workflow-builder.md"
 chmod 500 "$cfg/agents"
 check "reinstall exits 1 when it cannot copy into agents/" fails install
 chmod 755 "$cfg/agents"
-echo partial > "$cfg/agents/build.md.harness-tmp"
+echo partial > "$cfg/agents/workflow-builder.md.harness-tmp"
 check "uninstall after the interrupted reinstall succeeds" quiet uninstall
 check "  every installed file is gone" none_installed
-check "  the leftover temporary file is gone" test ! -e "$cfg/agents/build.md.harness-tmp"
+check "  the leftover temporary file is gone" test ! -e "$cfg/agents/workflow-builder.md.harness-tmp"
 check "  the list is gone" test ! -e "$list"
 quiet install
 
@@ -140,18 +140,18 @@ cp "$copy/opencode/AGENTS.md" "$cfg/AGENTS.md"
 
 # The repository changed after the install (git pull without reinstall):
 # uninstall compares with the installed digest, not with the repository.
-echo "newer line" >> "$copy/opencode/agents/plan.md"
+echo "newer line" >> "$copy/opencode/agents/workflow-planner.md"
 check "uninstall succeeds when the repository changed after the install" quiet uninstall
 check "  every installed file is gone" none_installed
 quiet install
 
 # Negative: an installed file was edited; uninstall keeps it.
-echo edited >> "$cfg/agents/build.md"
+echo edited >> "$cfg/agents/workflow-builder.md"
 check "uninstall exits 1 when an installed file was edited" fails uninstall
-check "  and keeps the edited file" test -e "$cfg/agents/build.md"
-check "  and removes the unedited ones" test ! -e "$cfg/agents/plan.md"
+check "  and keeps the edited file" test -e "$cfg/agents/workflow-builder.md"
+check "  and removes the unedited ones" test ! -e "$cfg/agents/workflow-planner.md"
 check "  and keeps the list" test -e "$list"
-rm "$cfg/agents/build.md"
+rm "$cfg/agents/workflow-builder.md"
 
 # A first install interrupted before its list was renamed.
 mkdir -p "$work/fresh/opencode"
@@ -173,7 +173,7 @@ check "  the files land in the intended directory" test -f "$work/cd/cfg/opencod
 
 # Uninstall after a clean install, with temporary files left by an interrupted install.
 quiet install
-echo partial > "$cfg/agents/plan.md.harness-tmp"
+echo partial > "$cfg/agents/workflow-planner.md.harness-tmp"
 echo partial > "$list.harness-tmp"
 check "uninstall succeeds" quiet uninstall
 check "  every installed file is gone" none_installed
@@ -184,3 +184,4 @@ check "  agents/ stays" test -d "$cfg/agents"
 check "  the list is gone" test ! -e "$list"
 check "  other files are untouched" test "$(cat "$cfg/opencode.jsonc")" = other
 check "uninstall again succeeds (nothing to do)" quiet uninstall
+"$repo/tests/test-templates.sh"

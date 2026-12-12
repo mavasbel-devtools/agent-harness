@@ -5,3 +5,5 @@ type Query {
   """Replace with a domain query or remove the field."""
   placeholder: String!
 }
+
+"""Exclusive authority: schema type system and executable graph surface."""

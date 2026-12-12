@@ -18,3 +18,7 @@ Prove each selected use case, including its negative behavior, before integratio
 - Unit and E2E line and branch coverage: 100 percent over assigned files.
 - Unit and E2E mutation score: 100 percent, with each survivor killed or proven equivalent inline.
 - Scenario tags generate a report that fails for missing tier, scenario, negative case, or gate.
+
+## Exclusive authority: test-and-quality-gates
+
+This control protects the **test-and-quality-gates** lifecycle invariant and must be cited by the delivery plan rather than copied into another control.

@@ -31,3 +31,7 @@
 | Scenario | Query or mutation | Expected data | Expected errors | Tier |
 |---|---|---|---|---|
 | <name> | <document> | <shape> | <shape> | <tier> |
+
+## Exclusive authority: graphql-contract
+
+This template owns graph-specific field authorization, resolver behavior, query complexity, partial errors, and schema evolution.

@@ -36,3 +36,11 @@
 | Scenario | Valid input | Invalid input | Expected result | Tier |
 |---|---|---|---|---|
 | <operation> | <case> | <case> | <response> | <contract/live/e2e> |
+
+## Exclusive authority: file-format-contract
+
+Defines format grammar, encoding, canonicalization, validation, compatibility, and malformed-file recovery.
+
+| Protocol concern | Rule | Conformance proof |
+|---|---|---|
+| <concern> | <normative requirement> | <fixture or test> |

@@ -36,3 +36,11 @@
 | Scenario | Valid input | Invalid input | Expected result | Tier |
 |---|---|---|---|---|
 | <operation> | <case> | <case> | <response> | <contract/live/e2e> |
+
+## Exclusive authority: cli-contract
+
+Defines command grammar, flags, exit statuses, streams, shell-safety constraints, and scripting compatibility.
+
+| Protocol concern | Rule | Conformance proof |
+|---|---|---|
+| <concern> | <normative requirement> | <fixture or test> |

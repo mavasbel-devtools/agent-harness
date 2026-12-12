@@ -31,3 +31,11 @@
 | Failure mode | Detection | Safe behavior | Recovery owner | Verification |
 |---|---|---|---|---|
 | <failure> | <signal> | <behavior> | <owner> | <gate> |
+
+## Exclusive authority: e2e-test-design
+
+This template owns the decisions and evidence specific to **e2e-test-design**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
+
+| e2e-test-design question | Required answer | Evidence |
+|---|---|---|
+| <case-specific question> | <decision or measured result> | <source or gate> |

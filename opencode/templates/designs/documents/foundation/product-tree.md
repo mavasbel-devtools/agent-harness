@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: product-tree
+
+Defines customer-visible capabilities, their decomposition, boundaries, and acceptance value. It must not describe code modules.
+
+| Capability | User outcome | Parent capability | Exclusions | Acceptance measure |\n|---|---|---|---|---|\n| <capability> | <outcome> | <parent> | <exclusion> | <measure> |

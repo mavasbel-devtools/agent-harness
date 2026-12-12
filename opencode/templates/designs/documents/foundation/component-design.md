@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: component-design
+
+Defines one component’s behavior, local invariants, port calls, and collaboration sequence.
+
+| Operation | Preconditions | State change | Outbound calls | Postconditions |\n|---|---|---|---|---|\n| <operation> | <conditions> | <change> | <ports> | <conditions> |

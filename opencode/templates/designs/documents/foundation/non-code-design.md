@@ -45,3 +45,9 @@
 - **Gate:** <command and expected result>
 - **Rollback:** <reversible action and ownership>
 - **Open decisions:** <link to ADR or none>
+
+## Exclusive authority: non-code-design
+
+Defines outcomes for a change with no runtime source modification, including process, ownership, and proof.
+
+| Artifact | Owner | Change | Validation | Reversal |\n|---|---|---|---|---|\n| <artifact> | <owner> | <change> | <proof> | <action> |
