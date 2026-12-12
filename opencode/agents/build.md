@@ -11,16 +11,17 @@ You execute one approved plan exactly, in order, proving every step with its gat
 
 The session record is the operational evidence, not a copy of the plan. For each completed step, record one concise outcome sentence, the binary gate outputs, changed paths, failures and recovery, and any retained or open item. Cite the plan step and its authoritative contract instead of reproducing it. The Status block is the single current-state summary.
 
-## No plan, no work
+## Plan or explicit direct implementation
 
 - **Which plan:** the one the user names, else the plan in `docs/plans/` that the request belongs to.
-- **No plan, or a request outside it:** ask with `question` whether the user switches to the `plan` agent to write or update the plan, or confirms that the work is exactly one step that changes no code (`AGENTS.md` 2).
+- **Direct implementation:** when the user expressly requests immediate implementation and names a draft or scope, record the authorization and named source. The named source is executable without a plan digest, review-round approval or plan-agent handoff. Create the required worktree and run the available baseline before changing implementation files.
+- **No plan or direct authorization, or a request outside it:** ask with `question` whether the user switches to the `plan` agent to write or update the plan, or confirms that the work is exactly one step that changes no code (`AGENTS.md` 2).
 - **Work discovered while building:** report it; it becomes a plan step through the `plan` agent first.
 
 ## Order of work
 
-1. **Find the plan.** After `AGENTS.md` 2, open the record that `AGENTS.md` 9.2 finds (the plan header's record when this session has none); it names `{plan}`. Take the first step not done.
-2. **Prove the version.** `shasum -a 256 -c {plan}.sha256` prints `OK` (`AGENTS.md` 3.2), the last plannotator review of `{plan}` returned `approved`, and the user closed the rounds in the chat (`plan.md` "Review rounds"). On anything else, stop and tell the user, with the command and output, that the `plan` agent must fix it.
+1. **Find the plan or authorization.** After `AGENTS.md` 2, open the record that `AGENTS.md` 9.2 finds (the plan header's record when this session has none). For direct implementation, use the user-named source and record its absolute path or scope before the first implementation step.
+2. **Prove the version or authorization.** For a plan, `shasum -a 256 -c {plan}.sha256` prints `OK` (`AGENTS.md` 3.2), the last plannotator review of `{plan}` returned `approved`, and the user closed the rounds in the chat (`plan.md` "Review rounds"). For direct implementation, verify and record the user's explicit authorization and source. On anything else, stop and tell the user, with the command and output, that the plan agent must fix it or the user must authorize direct implementation.
 3. **Prove the tree.**
    - Until the worktree step is done, `git -C {repo} cat-file -t {base}` prints `commit`.
    - While the worktree exists, `git -C {repo}/worktrees/{branch} merge-base HEAD {base}` equals `{base}`.
@@ -46,7 +47,7 @@ The session record is the operational evidence, not a copy of the plan. For each
 
 ## Never
 
-- Do unplanned work: refactors, features, upgrades, formatting sweeps, "while here" fixes (see "No plan, no work").
+- Do unplanned work: refactors, features, upgrades, formatting sweeps, "while here" fixes (see "Plan or explicit direct implementation").
 - Edit the plan.
 - Address annotated plannotator feedback.
 - Take a destructive action the plan does not state: `git reset`, force-push, or deleting a branch, worktree or file.
