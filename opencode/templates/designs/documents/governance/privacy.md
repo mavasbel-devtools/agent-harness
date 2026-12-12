@@ -1,23 +1,45 @@
 # Privacy
 
-Privacy assessment: data inventory, purposes, authority, sharing, retention, rights, risk, and mitigations.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Processing and privacy-risk register
+## Selection trigger
 
-| Item | Evidence | Owner | Status |
-|---|---|---|---|
-| <item> | <link or command> | <owner> | <state> |
+Select for a change that requires **privacy**. Record the reason, owner, and target destination before copying.
 
-## Review and follow-up
+## Processing inventory
 
-Record reviewer, decision, due date, and any remaining risk.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Purpose authority and consent
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Sharing retention and individual rights
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Privacy-risk treatment
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **data-model: personal-data flow and recipients**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

@@ -1,33 +1,45 @@
-# Delivery plan
+# Delivery Plan
 
-One authoritative implementation plan from approval to integration.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Scope and exclusions
+## Selection trigger
 
-State requested outcome, non-goals, base commit, and affected paths.
+Select for a change that requires **delivery plan**. Record the reason, owner, and target destination before copying.
 
-## Selected templates
+## Request and bounded outcome
 
-| Source template | Destination | Owner | Completion check |
-|---|---|---|---|
-| <template> | <path> | <owner> | <gate> |
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
 
-## Step contracts
+## Selected design artifacts
 
-| Step | Writes | Depends on | Gate | Failure action |
-|---|---|---|---|---|
-| <step> | <paths> | <step> | <command> | <rollback> |
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
 
-## Integration and residue
+## Executable step contracts
 
-State user choice, merge/PR route, retained artifacts, and zero-residue proof.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Integration rollback and residue
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **plan: step dependencies, gates, and rollback branches**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

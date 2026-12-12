@@ -1,19 +1,23 @@
 #!/bin/sh
-# Validates every template has traceability and a binary completion gate.
+# Validates every Markdown template against its unique schema and diagram contract.
 set -eu
 repo=$(cd "$(dirname "$0")/.." && pwd -P)
 templates="$repo/opencode/templates"
+schemas="$repo/tests/template-schemas.tsv"
 work=$(mktemp -d "${TMPDIR:-/tmp}/agent-harness-templates.XXXXXX")
 trap 'rm -rf "$work"' EXIT
-find "$templates" -type f \( -name '*.md' -o -name '*.yaml' -o -name '*.graphql' \) | LC_ALL=C sort > "$work/files"
-[ "$(wc -l < "$work/files" | tr -d ' ')" -ge 92 ]
-sed "s|$templates/||" "$work/files" > "$work/relative"
-grep -qx 'designs/documents/api/http-api.openapi.yaml' "$work/relative"
-grep -qx 'designs/documents/api/event-api.asyncapi.yaml' "$work/relative"
-while IFS= read -r file; do
-  case "$file" in
-    *.md) grep -q '^## Completion gate$' "$file" || exit 1; grep -q '^## Traceability$' "$file" || exit 1 ;;
-  esac
-done < "$work/files"
-while IFS= read -r file; do shasum -a 256 "$file" | awk -v f="$file" '{print $1, f}'; done < "$work/files" | awk '{ if (++seen[$1] > 1) exit 1 }'
-printf '%s\n' 'ok - template library has traceability, gates, API coverage, and no exact duplicates'
+[ "$(wc -l < "$schemas" | tr -d ' ')" -eq 90 ]
+tab=$(printf '\t')
+tail -n +2 "$schemas" | while IFS="$tab" read -r rel headings; do
+  file="$templates/$rel"
+  [ -f "$file" ] || exit 1
+  oldifs=$IFS; IFS=';'; set -- $headings; IFS=$oldifs
+  for heading; do grep -qx "## $heading" "$file" || exit 1; done
+  grep -qx '## Required diagrams' "$file"
+  grep -q 'Store each source and SVG export' "$file"
+done
+duplicates=$(cut -f2 "$schemas" | tail -n +2 | sort | uniq -d || true)
+[ -z "$duplicates" ]
+test -f "$templates/designs/documents/api/http-api.openapi.yaml"
+test -f "$templates/designs/documents/api/event-api.asyncapi.yaml"
+printf '%s\n' 'ok - 89 Markdown schemas have unique required sections and diagram contracts'

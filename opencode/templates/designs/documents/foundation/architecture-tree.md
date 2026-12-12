@@ -1,23 +1,45 @@
-# Architecture tree
+# Architecture Tree
 
-Model deployable and logical modules, ports, adapters, and composition roots.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Module contracts
+## Selection trigger
 
-| Module | Responsibility | Public port | Dependencies | Assigned tests |
-|---|---|---|---|---|
-| <module> | <one sentence> | <interface> | <ports> | <path> |
+Select for a change that requires **architecture tree**. Record the reason, owner, and target destination before copying.
 
-## Dependency direction
+## Architecture nodes
 
-State every dependency direction. Domain code depends on no external adapter.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Port and adapter map
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Dependency rules
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Composition root
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **architecture: modules, ports, adapters, and composition root; context: external boundaries**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

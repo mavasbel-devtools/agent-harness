@@ -1,23 +1,45 @@
 # Operations
 
-Steady-state service ownership, SLOs, alerts, dependencies, capacity, and maintenance.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Service operational model
+## Selection trigger
 
-| Item | Evidence | Owner | Status |
-|---|---|---|---|
-| <item> | <link or command> | <owner> | <state> |
+Select for a change that requires **operations**. Record the reason, owner, and target destination before copying.
 
-## Review and follow-up
+## Service ownership and dependencies
 
-Record reviewer, decision, due date, and any remaining risk.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## SLI SLO and error budget
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Alert policy and escalation
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Capacity and maintenance
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **flowchart: operator or incident response; context: service dependencies**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

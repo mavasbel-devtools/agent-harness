@@ -1,0 +1,90 @@
+path	required-headings
+designs/documents/api/cli-contract.md	Command grammar;Arguments flags and precedence;Output streams and exit statuses;Scripting and shell safety;Required diagrams
+designs/documents/api/file-format-contract.md	Physical encoding and grammar;Version and canonicalization;Malformed input diagnostics;Partial-write and recovery;Required diagrams
+designs/documents/api/graphql-contract.md	Client use cases;Type field and resolver policy;Nullability and error behavior;Complexity batching and evolution;Required diagrams
+designs/documents/experience/accessibility.md	Conformance target and scope;WCAG success-criterion evidence;Assistive-technology matrix;Exceptions and remediation;Required diagrams
+designs/documents/experience/component-spec.md	Public props and slots;Visual interaction states;Keyboard and assistive semantics;Composition constraints;Required diagrams
+designs/documents/experience/content-design.md	Audience and intent;Terminology and voice;Localization and inclusive language;Empty error and recovery copy;Required diagrams
+designs/documents/experience/design-system.md	Token taxonomy;Semantic roles and themes;Component variants and states;Contribution and deprecation;Required diagrams
+designs/documents/experience/screen-spec.md	Information hierarchy;Layout and responsive breakpoints;Navigation and focus order;Empty loading and error states;Required diagrams
+designs/documents/experience/ui-ux-design.md	Users and jobs to be done;User flows and state transitions;Interaction and error recovery;Usability evaluation;Required diagrams
+designs/documents/foundation/architecture-tree.md	Architecture nodes;Port and adapter map;Dependency rules;Composition root;Required diagrams
+designs/documents/foundation/code-change.md	Change surface;Compatibility obligations;Regression controls;Reversal procedure;Required diagrams
+designs/documents/foundation/component-design.md	Operation contracts;State invariants;Collaboration sequence;Failure semantics;Required diagrams
+designs/documents/foundation/data-lifecycle.md	Collection and generation;Permitted use and sharing;Retention and disposal;Restore and erasure proof;Required diagrams
+designs/documents/foundation/data-model.md	Entity dictionary;Identity and relationships;Integrity constraints;Ownership and write rules;Required diagrams
+designs/documents/foundation/interface-contract.md	Producer and consumer roles;Message or request schema;Error and retry semantics;Compatibility policy;Required diagrams
+designs/documents/foundation/non-code-design.md	Affected artifacts;Process or policy change;No-runtime-change proof;Reversal and communication;Required diagrams
+designs/documents/foundation/product-tree.md	Actors and jobs;Capability hierarchy;Outcome measures;Explicit exclusions;Required diagrams
+designs/documents/foundation/quality-scenarios.md	Quality attribute scenario;Stimulus and environment;Measured response;Threshold and observation method;Required diagrams
+designs/documents/governance/adr.md	Decision metadata;Context and decision drivers;Considered options;Decision outcome and confirmation;Required diagrams
+designs/documents/governance/migration.md	Starting and target states;Compatibility window;Backfill and cutover;Rollback and reconciliation;Required diagrams
+designs/documents/governance/privacy.md	Processing inventory;Purpose authority and consent;Sharing retention and individual rights;Privacy-risk treatment;Required diagrams
+designs/documents/governance/rfc.md	Problem and non-goals;Detailed proposal;Alternatives and compatibility;Rollout and open questions;Required diagrams
+designs/documents/governance/security.md	Assets and trust boundaries;Threat and abuse analysis;Controls and residual risk;Security verification;Required diagrams
+designs/documents/knowledge/contributing.md	Contribution prerequisites;Local development workflow;Quality gates and review;Issue and security reporting;Required diagrams
+designs/documents/knowledge/readme.md	Purpose and supported use;Prerequisites and quick start;Commands and architecture map;Troubleshooting and support;Required diagrams
+designs/documents/knowledge/reference-capture.md	Source identity and digest;Verbatim fact or excerpt;Applicability and limitations;Revalidation trigger;Required diagrams
+designs/documents/knowledge/research.md	Research question and scope;Source selection and provenance;Method and findings;Limitations and recommendation;Required diagrams
+designs/documents/knowledge/session-record.md	Objective and scope;Current state and evidence;Decisions and changed paths;Open work and handover;Required diagrams
+designs/documents/knowledge/user-guide.md	User goal and prerequisites;Task procedure;Expected result and validation;Recovery and support;Required diagrams
+designs/documents/operations/incident-postmortem.md	Impact and detection;Factual timeline;Contributing causes;Blameless action items;Required diagrams
+designs/documents/operations/issue-root-cause.md	Observed failure;Causal chain and evidence;Correction and regression test;Preventive control;Required diagrams
+designs/documents/operations/operations.md	Service ownership and dependencies;SLI SLO and error budget;Alert policy and escalation;Capacity and maintenance;Required diagrams
+designs/documents/operations/operator-runbook.md	Preconditions and access;Safe command procedure;Expected signals and stop conditions;Escalation and recovery;Required diagrams
+designs/documents/operations/release-notes.md	Audience-facing changes;Upgrade and compatibility action;Known limitations;Support and rollback route;Required diagrams
+designs/documents/quality/e2e-test-design.md	Composition-root boundary;Journey environment and identity;Real-dependency isolation;Teardown and residue proof;Required diagrams
+designs/documents/quality/mutation-testing.md	Mutation scope;Score calculation;Survivor triage;Killing-test record;Required diagrams
+designs/documents/quality/performance.md	Critical workload model;SLIs and percentile targets;Load generation and sample size;Saturation and regression decision;Required diagrams
+designs/documents/quality/resilience.md	Failure hypothesis;Fault injection and blast radius;Degraded-mode behavior;Recovery objectives and exercise;Required diagrams
+designs/documents/quality/test-matrix.md	Use-case to suite map;Positive and negative coverage;Port and dependency matrix;Gap ownership;Required diagrams
+designs/documents/quality/test-strategy.md	Risk model;Test-level responsibilities;Fixture and oracle strategy;Exit criteria;Required diagrams
+designs/scenarios/contracts/api-conformance-cases.md	Protocol request matrix;Authentication and authorization;Status error and pagination;Specification conformance;Required diagrams
+designs/scenarios/contracts/contract-test-cases.md	Provider assumptions;Consumer expectations;Schema compatibility;Breaking-change rejection;Required diagrams
+designs/scenarios/contracts/graphql-conformance-cases.md	Document and variable validation;Field authorization;Null and partial-error behavior;Complexity and deprecation;Required diagrams
+designs/scenarios/data/data-integrity-cases.md	Constraint preservation;Concurrent update behavior;Corruption detection;Restore and reconciliation;Required diagrams
+designs/scenarios/data/migration-cases.md	Pre-migration baseline;Forward transition;Rollback transition;Post-cutover validation;Required diagrams
+designs/scenarios/experience/accessibility-cases.md	User and assistive technology;Success criterion;Interaction path;Conformance evidence;Required diagrams
+designs/scenarios/experience/ui-interaction-cases.md	Input modality;State transition;Feedback and recovery;Responsive behavior;Required diagrams
+designs/scenarios/experience/visual-regression-cases.md	Reference viewport;Visual invariant;Capture comparison;Intentional-change approval;Required diagrams
+designs/scenarios/functional/feature.md	Business rule;Example mapping;Boundary examples;Acceptance evidence;Required diagrams
+designs/scenarios/functional/scenario-outline.md	Scenario parameters;Examples table;Rule variants;Concrete instance;Required diagrams
+designs/scenarios/operations/incident-drill-cases.md	Incident hypothesis;Roles and communications;Detection mitigation recovery;Learning action;Required diagrams
+designs/scenarios/operations/table-driven-cases.md	Input dimensions;Equivalence partitions;Boundary matrix;Expected oracle;Required diagrams
+designs/scenarios/quality/mutation-killing-cases.md	Mutant hypothesis;Distinguishing input;Killing assertion;Survivor disposition;Required diagrams
+designs/scenarios/quality/performance-cases.md	Workload profile;Latency and throughput oracle;Resource saturation;Regression comparison;Required diagrams
+designs/scenarios/quality/resilience-cases.md	Injected fault;Expected containment;Recovery observation;Drill cleanup;Required diagrams
+designs/scenarios/tiers/component-test-cases.md	Use-case orchestration;Port fake behavior;Dependency failure handling;Observable result;Required diagrams
+designs/scenarios/tiers/e2e-negative-cases.md	Invalid user action;Denied or missing access;Timeout cancellation and retry;Safe observable failure;Required diagrams
+designs/scenarios/tiers/e2e-use-case.md	User journey;Composition-root setup;Cross-boundary assertions;Environment restoration;Required diagrams
+designs/scenarios/tiers/live-test-cases.md	Real dependency contract;Credential and environment isolation;Timeout and malformed response;Cleanup confirmation;Required diagrams
+designs/scenarios/tiers/unit-test-cases.md	Pure behavior;Branch and invariant cases;Invalid and boundary inputs;Mutation-killing evidence;Required diagrams
+designs/scenarios/trust/privacy-cases.md	Data-subject event;Processing constraint;Expected minimization;Disclosure or deletion proof;Required diagrams
+designs/scenarios/trust/security-abuse-cases.md	Attacker capability;Abuse path;Expected control;Residual-abuse evidence;Required diagrams
+plans/controls/baseline.md	Starting-state inventory;Whole-gate command;Unchanged-state proof;Baseline failure stop;Required diagrams
+plans/controls/e2e-gate.md	Real composition-root scope;Journey and negative-case matrix;Coverage and mutation requirement;Environment cleanup proof;Required diagrams
+plans/controls/integration.md	Integration choice;Merge or pull-request procedure;Post-integration verification;Rollback boundary;Required diagrams
+plans/controls/mutation-gate.md	Mutation scope hash;Score calculation and threshold;Survivor resolution;Report retention;Required diagrams
+plans/controls/plan-change.md	Change classification;Affected decisions and scenarios;Reapproval procedure;Digest replacement;Required diagrams
+plans/controls/residue.md	Owned temporary artifacts;Retained deliverables;Deletion ownership proof;Unclassified-residue gate;Required diagrams
+plans/controls/review-rounds.md	Review scope and privacy;Finding classification;Clean-review criteria;Approval record;Required diagrams
+plans/controls/rollout-and-rollback.md	Rollout stages;Health decision thresholds;Rollback trigger and authority;Post-rollback verification;Required diagrams
+plans/controls/session-close.md	Final status;Gate evidence;Changed retained and deleted paths;Open-work handover;Required diagrams
+plans/controls/test-and-quality-gates.md	Tier obligations;Coverage scope;Mutation obligations;Scenario-granularity report;Required diagrams
+plans/controls/worktree.md	Branch and base;Writable and protected scope;Worktree verification;Removal ownership proof;Required diagrams
+plans/delivery-plan.md	Request and bounded outcome;Selected design artifacts;Executable step contracts;Integration rollback and residue;Required diagrams
+plans/extensions/api-change.md	Contract delta;Compatibility classification;Consumer migration;Deprecation removal gate;Required diagrams
+plans/extensions/data-migration.md	Data transition;Backfill and validation;Cutover sequence;Reversal boundary;Required diagrams
+plans/extensions/dependency-upgrade.md	Version delta;Compatibility and security review;Upgrade test matrix;Rollback version;Required diagrams
+plans/extensions/deprecation-removal.md	Deprecation notice;Usage inventory;Removal criteria;Consumer verification;Required diagrams
+plans/extensions/documentation-only.md	Documentation outcome;Accuracy sources;Link and example validation;No-runtime-change proof;Required diagrams
+plans/extensions/feature-delivery.md	User outcome;Capability and architecture impact;Scenario completion;Release evidence;Required diagrams
+plans/extensions/incident-remediation.md	Incident learning;Corrective scope;Regression drill;Action closure;Required diagrams
+plans/extensions/performance-change.md	Performance hypothesis;Benchmark delta;Threshold decision;Capacity consequence;Required diagrams
+plans/extensions/privacy-change.md	Processing delta;Notice and consent effect;Privacy-risk review;Data-subject verification;Required diagrams
+plans/extensions/release-deployment.md	Release artifact;Environment sequence;Health checks;Rollback rehearsal;Required diagrams
+plans/extensions/research-prototype.md	Research hypothesis;Prototype boundary;Measurement result;Adoption or disposal decision;Required diagrams
+plans/extensions/resilience-change.md	Failure model;Degraded-mode change;Recovery exercise;Residual-risk acceptance;Required diagrams
+plans/extensions/security-remediation.md	Vulnerability or threat;Control change;Exploit-regression proof;Residual exposure;Required diagrams
+plans/extensions/ui-ux-delivery.md	User-flow delta;Design and accessibility review;Interaction validation;Visual release evidence;Required diagrams
+plans/selection-matrix.md	Change evidence;Mandatory and conditional artifacts;Destination rules;Selection completeness check;Required diagrams

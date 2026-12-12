@@ -1,27 +1,45 @@
 # Performance Cases
 
-Prove the non-functional risk case represented by this scenario.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Fixture and oracle
+## Selection trigger
 
-| Given | When | Then | Observable oracle |
-|---|---|---|---|
-| <state> | <action> | <outcome> | <measurement> |
+Select for a change that requires **performance cases**. Record the reason, owner, and target destination before copying.
 
-## Required negative path
+## Workload profile
 
-State invalid input, boundary, denied access, dependency failure, timeout, or cancellation as applicable.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
 
-## Isolation and cleanup
+## Latency and throughput oracle
 
-State data isolation, external dependency ownership, and cleanup proof.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Resource saturation
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Regression comparison
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **flowchart: test or fault-injection flow; context: system under measurement**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

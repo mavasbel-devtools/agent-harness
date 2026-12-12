@@ -1,23 +1,45 @@
-# CLI contract
+# Cli Contract
 
-Specify a stable command-line interface for humans and scripts.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
+
+## Selection trigger
+
+Select for a change that requires **cli contract**. Record the reason, owner, and target destination before copying.
 
 ## Command grammar
 
-| Command | Arguments and flags | Stdout | Stderr | Exit status |
-|---|---|---|---|---|
-| <command> | <grammar> | <machine/human output> | <diagnostic> | <code> |
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
 
-## Shell behavior
+## Arguments flags and precedence
 
-Define quoting, stdin, TTY/non-TTY behavior, environment variables, config precedence, and completion.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Output streams and exit statuses
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Scripting and shell safety
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **sequence: representative request/message flow; context: consumer, provider, and trust boundary**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

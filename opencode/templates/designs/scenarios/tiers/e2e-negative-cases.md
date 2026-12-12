@@ -1,27 +1,45 @@
 # E2E Negative Cases
 
-Prove the test tier behavior case represented by this scenario.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Fixture and oracle
+## Selection trigger
 
-| Given | When | Then | Observable oracle |
-|---|---|---|---|
-| <state> | <action> | <outcome> | <measurement> |
+Select for a change that requires **e2e negative cases**. Record the reason, owner, and target destination before copying.
 
-## Required negative path
+## Invalid user action
 
-State invalid input, boundary, denied access, dependency failure, timeout, or cancellation as applicable.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
 
-## Isolation and cleanup
+## Denied or missing access
 
-State data isolation, external dependency ownership, and cleanup proof.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Timeout cancellation and retry
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Safe observable failure
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **sequence: scenario stimulus, system response, and observable oracle**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

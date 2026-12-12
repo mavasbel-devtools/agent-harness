@@ -1,25 +1,45 @@
-# Product tree
+# Product Tree
 
-Model the user-visible capabilities, not implementation modules.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Users and outcomes
+## Selection trigger
 
-| User or actor | Goal | Value measure | Exclusion |
-|---|---|---|---|
-| <actor> | <goal> | <measure> | <not included> |
+Select for a change that requires **product tree**. Record the reason, owner, and target destination before copying.
 
-## Capability decomposition
+## Actors and jobs
 
-| Capability | Parent | Acceptance result | Priority |
-|---|---|---|---|
-| <capability> | <parent> | <observable result> | <priority> |
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Capability hierarchy
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Outcome measures
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Explicit exclusions
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **product-tree: capabilities and ownership; context: actors and external systems**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.

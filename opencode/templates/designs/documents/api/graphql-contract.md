@@ -1,23 +1,45 @@
-# GraphQL contract
+# Graphql Contract
 
-Design a client-use-case-driven graph with explicit field-level policy.
+Use this template only when its selection trigger applies. It owns the decisions below; link to adjacent artifacts instead of duplicating them.
 
-## Graph operations
+## Selection trigger
 
-| Type or field | Consumer need | Authorization | Nullability rationale | Resolver |
-|---|---|---|---|---|
-| <field> | <need> | <policy> | <reason> | <dependency> |
+Select for a change that requires **graphql contract**. Record the reason, owner, and target destination before copying.
 
-## Graph safety
+## Client use cases
 
-Define depth/complexity limits, batching and N+1 prevention, partial errors, persisted queries, and deprecation.
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Type field and resolver policy
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Nullability and error behavior
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Complexity batching and evolution
+
+- **Decision:** <state the case-specific decision or model>.
+- **Required evidence:** <source, fixture, measurement, or review>.
+- **Failure handling:** <safe outcome when the requirement is not met>.
+
+## Required diagrams
+
+Create the following diagrams when this template is selected: **sequence: representative request/message flow; context: consumer, provider, and trust boundary**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
 
 ## Traceability
 
-| Source | Requirement or evidence | Owner | Review date |
+| Source | Requirement | Owner | Review date |
 |---|---|---|---|
 | <source> | <fact> | <owner> | <date> |
 
 ## Completion gate
 
-`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
+`<command or review>` must prove every required section is complete and internally consistent.
