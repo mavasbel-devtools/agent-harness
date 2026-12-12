@@ -1,0 +1,2 @@
+"Replace every placeholder before use."
+type Query { placeholder: String! }

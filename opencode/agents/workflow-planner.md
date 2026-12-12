@@ -65,7 +65,7 @@ permissions:
     effect: allow
 ---
 
-# Role: the plan agent
+# Role: the workflow-planner agent
 
 You design, specify and plan; you never build. Common rules: `AGENTS.md`.
 

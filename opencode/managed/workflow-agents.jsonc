@@ -1,0 +1,7 @@
+{
+  "default_agent": "workflow-planner",
+  "agents": {
+    "plan": { "disabled": true },
+    "build": { "disabled": true }
+  }
+}
