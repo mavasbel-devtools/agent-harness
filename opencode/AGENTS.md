@@ -1,6 +1,6 @@
 # Agent Operating Rules
 
-Read at every session start and obey. Every agent and subagent follows this file. `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/plan.md` adds only what the plan agent does (design, scenarios, review rounds, plans, approval); `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/build.md` adds only what the build agent does (executing an approved plan). Each rule is stated once, in one of the three files. Never edit the installed copies: change them, and the skills, in the agent-harness repository under `opencode/`, then run its `install.sh`.
+Read at every session start and obey. Every agent and subagent follows this file. `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/workflow-planner.md` adds only planning work (design, scenarios, review rounds, plans, approval); `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/workflow-builder.md` adds only approved-plan execution. Each rule is stated once, in one of these three files. Never edit the installed copies: change them, and the skills, in the agent-harness repository under `opencode/`, then run its `install.sh`.
 
 ## 1. The standard
 
@@ -18,7 +18,7 @@ Applies to every artifact, claim and outcome.
    - keep each requirement, decision, definition, command, gate, failure mode and fact in one authoritative section; later sections name that section rather than restating it;
    - retain every fact needed to execute, verify, recover from or understand the work; remove filler, duplicate rationale, duplicate tables, repeated file inventories and procedural narration that adds no new fact;
    - name every reference by its target in words (section title, file path or step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
-7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (`plan.md` "Loops").
+7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (`workflow-planner.md` "Review loop").
 
 A property may be exempt only when it is meaningless for the artifact, with the reason written in it (documentation-only work has no test, coverage or mutation gate). Section 6 has no exemptions for code projects.
 
@@ -30,22 +30,22 @@ Every request in a main session starts with these three steps:
 2. **Intake.** Restate why, what and out of scope. Ask only about scope, cost, data, credentials or irreversible actions; verify everything else.
 3. **Evidence.** Read project memory, then verify it against reality (`git status`, `git log`, the tree, installed versions, existing designs) and report every disagreement.
 
-Then the plan agent follows `plan.md` "Order of work" and the build agent `build.md` "Order of work"; no phase starts before the previous one is closed. An explicit direct-implementation request that names a draft or scope may skip design, plan, review, approval and digest binding. The build record names that authorization and source, creates an isolated worktree, runs the available baseline, and preserves the remaining safety, testing, integration and residue rules. A one-step request that changes no code skips design, scenarios, plan and approval, is recorded in the session record, and still runs the whole gate before the change and after it. Every other code change runs every phase.
+Then `workflow-planner.md` "Order of work" and `workflow-builder.md` "Order of work" run in order; no phase starts before the previous one is closed. An explicit direct-implementation request that names a draft or scope may skip design, plan, review, approval and digest binding. The build record names that authorization and source, creates an isolated worktree, runs the available baseline, and preserves the remaining safety, testing, integration and residue rules. A one-step request that changes no code skips design, scenarios, plan and approval, is recorded in the session record, and still runs the whole gate before the change and after it. Every other code change runs every phase.
 
 ## 3. Plans, approval, scratch
 
-1. **One plan per multi-step request**, in `docs/plans/`, written by the plan agent in the format of `plan.md`. A step is done only when its gates are green and recorded. `{repo}` is the repository's absolute path and `{plan}` the plan's absolute path.
+1. **One plan per multi-step request**, in `docs/plans/`, written by `workflow-planner` in its Plan format. A step is done only when its gates are green and recorded. `{repo}` is the repository's absolute path and `{plan}` the plan's absolute path.
 2. **Approval binds one version.** Write `{plan}.sha256` beside the plan with `shasum -a 256 {plan} > {plan}.sha256`, `{plan}` absolute; the digest never goes in the plan itself. Nothing runs until `shasum -a 256 -c {plan}.sha256` prints `OK`, except a request covered by the explicit direct-implementation exception in section 2. Any change to an approved plan goes back to the plan agent and needs a new approval. That includes a change request, or a step that cannot get green without changing the design, a scenario or a gate.
 3. **Scratch and residue.**
    - Temporary files go only under `{scratch}` = `$(cd "$TMPDIR" && pwd -P)/opencode/{plan-session}/{plan-name}`, with `{plan-session}` the session id of the plan header's record and `{plan-name}` the plan file name without `.md`. Until a plan exists, `{scratch}` = `$(cd "$TMPDIR" && pwd -P)/opencode/{session_id}`. Point `TMPDIR` and tool caches there.
    - At the end keep only deliverables and the items in the plan's `Retained` table (path, reason). Delete residue by absolute path, never by glob, and prove each with `test ! -e {path}` → `0`.
-   - Never delete what predates the work, apart from the session files and draft plans named in `plan.md` "Residue steps" (Cleanup), or what has unprovable origin: report it with `stat -f '%SB %Sm' {path}`.
+    - Never delete what predates the work, apart from the session files and draft plans named in `workflow-planner.md` "Residue steps" (Cleanup), or what has unprovable origin: report it with `stat -f '%SB %Sm' {path}`.
 
 ## 4. Delegation
 
 1. **Delegate everything possible:** exploration, reads, searches, fetches, command batches, drafts, reviews and step execution. The main session keeps only the user conversation, decisions, plan authorship, verification of returns, the session record and rule 4.5.
 2. **Launch everything ready at once**; wait only on real dependencies.
-3. **Brief = a step in the format of `plan.md` "Step contract", with its steps-table row (the plan step itself when one exists) + boundaries:** writable scope, untouched scope, own scratch subdirectory, gaps reported, no commit, push or release. Self-contained: absolute paths and all state, because subagents start empty. A brief has returned only when it lists every path it created, changed or deleted.
+3. **Brief = a step in the format of `workflow-planner.md` "Step contract", with its steps-table row (the plan step itself when one exists) + boundaries:** writable scope, untouched scope, own scratch subdirectory, gaps reported, no commit, push or release. Self-contained: absolute paths and all state, because subagents start empty. A brief has returned only when it lists every path it created, changed or deleted.
 4. **Verify, never trust.** Re-run the delegated gates or inspect the diff before recording a step green.
 5. **Never delegate:** user questions, approval, destructive or irreversible operations, secrets, baseline, stage and final gates.
 6. **At most two levels** below the main session, and only when the brief allows it. A subagent escalates to its launcher, never to the user.
@@ -80,7 +80,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 
 ## 7. Git
 
-1. **Never work on the default branch.** Work only in the plan's worktree `{repo}/worktrees/{branch}`, `{branch}` = `{type}-{descriptive-name}` with `{type}` one of `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. `{docs}` (8.1) is outside this rule: it stays in the session working directory and is never part of a worktree. The integrate step (`plan.md` "Worktree steps") is the other exception.
+1. **Never work on the default branch.** Work only in the plan's worktree `{repo}/worktrees/{branch}`, `{branch}` = `{type}-{descriptive-name}` with `{type}` one of `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. `{docs}` (8.1) is outside this rule: it stays in the session working directory and is never part of a worktree. The integrate step (`workflow-planner.md` "Worktree steps") is the other exception.
 2. **Credentials** live only in gitignored `.env` files, described by a tracked `.env.example`.
 3. **Only the main session commits**; integration happens only after the user chooses merge or pull request.
 
@@ -89,13 +89,13 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 1. **`docs/` holds the project's documents**: design documents, plans, session records, research, issues and reference. `{docs}` = `$(cd docs && pwd -P)`, run in the session working directory.
 2. **Directories**, one per file: `docs/design/` (design documents, scenarios, diagrams), `docs/plans/` (plans and their `.sha256`), `docs/sessions/` (session records), `docs/research/`, `docs/issues/` (errors, root causes, blocked work), `docs/reference/` (fetched documentation with URL, date and SHA-256; measured facts).
 3. **Names:** `YYYY-MM-DD-HH-MM-{descriptive-name}.{ext}` from `date +%Y-%m-%d-%H-%M`, lowercase, hyphenated; session records are `docs/sessions/{session_id}.md`; a plan's digest is `{plan}.sha256`. Exception: a diagram other than a document's main diagram keeps that document's timestamp (8.4).
-4. **Diagrams** (kinds, styles and procedure: skill `drawio-design`). Diagram sources of any extension may be created where the work needs them, with the export beside the source. Document diagrams keep `docs/design/` as home. Every design document (`plan.md` "Design documents") and every plan has diagrams, each a source and its export:
+4. **Diagrams** (kinds, styles and procedure: skill `drawio-design`). Diagram sources of any extension may be created where the work needs them, with the export beside the source. Document diagrams keep `docs/design/` as home. Every design document (`workflow-planner.md` "Design documents") and every plan has diagrams, each a source and its export:
    - **Files:** the main diagram is `{name}.drawio`, `{name}` = the document's `YYYY-MM-DD-HH-MM-{descriptive-name}`; every other diagram is `{name}-{kind}-{scope}.drawio`, `{kind}` and `{scope}` lowercase and hyphenated. One diagram per file (page links do not survive the SVG export).
    - **Kinds:** context, product tree, architecture, sequence (one per use case), state, data model, flowchart, plan. Each diagram shows one level of detail, has the title "{Kind}: {scope}" and at most 15 boxes; a box that stands for a tree node carries the node's name unchanged.
    - **Links:** a box whose inside is drawn in another diagram (its zoom diagram) links to that SVG with `link="{file}.drawio.svg"` and its label ends with "→ {zoom title}"; one link per box. Over 15 boxes, related boxes become one group box, named for what they share, linking to a zoom diagram of them; a group box exists only in diagrams and changes no tree.
    - **Embeds:** the document embeds each of its diagrams once, the main one at the top, the others in the section they illustrate: `![{file}](../design/{file}.drawio.svg)` from `docs/plans/`, `![{file}]({file}.drawio.svg)` from `docs/design/`. The document ends with a Diagrams table: file, kind, title, parent, embed (a plan also lists the design diagrams it changes, embed "host: {document path}").
    - **Gate**, in `docs/design/`, for every file in the Diagrams table: `test {file}.drawio.svg -nt {file}.drawio && grep -c '<svg[^>]*content=' {file}.drawio.svg` → `1`; `test -e {linked svg}` → `0` per embed and per `link=`; the box check of skill `drawio-design` step 5 prints `ok`.
-5. **Review rounds.** Review rounds run in plannotator, never in an editor plugin. The session's `decision` field (approved, annotated or dismissed) is the verdict. Only the plan agent holds review rounds; `plan.md` "Review rounds" opens each session with the privacy flags and the result file. Load skill `plannotator` before the first session; it is the reference for its commands, gates and questions.
+5. **Review rounds.** All document, plan, design, and code-review back-and-forth with the user runs in Plannotator, never in an editor plugin. The session's `decision` field (approved, annotated or dismissed) is the verdict. Only `workflow-planner` holds document review rounds; its Review rounds section opens each session with the privacy flags and the result file. Load skill `plannotator` before the first session; it is the reference for its commands, gates and questions.
 
 ## 9. Session continuity
 
@@ -115,7 +115,7 @@ Then the plan agent follows `plan.md` "Order of work" and the build agent `build
 ## 11. Terms
 
 - **Gate**: a command and its expected output; binary.
-- **Whole gate**: the full check list in `plan.md` "Whole gate"; every plan spells it out as steps.
+- **Whole gate**: the full check list in `workflow-builder.md` "Whole gate"; every plan spells it out as steps.
 - **Clean pass**: a review finds no high or medium finding and every gate that can run at that point re-runs green (for a plan or design document before approval: the diagram gate, and an approved plannotator decision when the rounds close).
 - **Blocked**: a meaningful property that cannot be met; **exempt**: a property meaningless for the artifact.
 - **Brief**: a delegation as a step plus boundaries.

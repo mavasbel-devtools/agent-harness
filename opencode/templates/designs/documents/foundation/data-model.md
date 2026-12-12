@@ -1,37 +1,47 @@
 # Data model
 
-## Scope and source of truth
-
-Name the bounded context, authoritative store, readers, and writers.
-
 ## Entity dictionary
 
-| Entity | Meaning | Primary key | Lifecycle owner |
-|---|---|---|---|
-| <entity> | <business fact> | <key> | <owner> |
+Define `cardinality` precisely, including its producer, consumer, invariants, validation, and compatibility rule.
 
-## Attribute definitions
-
-| Entity.attribute | Type | Nullability | Domain | Default | Classification |
-|---|---|---|---|---|---|
-| <attribute> | <type> | <yes/no> | <rule> | <value> | <public/internal/PII> |
-
-## Relationships and cardinality
-
-| From | Relationship | To | Cardinality | Delete/update rule |
+| Element | Producer or owner | Consumer | Invariant | Validation |
 |---|---|---|---|---|
-| <entity> | <verb> | <entity> | <1:1/1:n/n:m> | <rule> |
+| <name> | <owner> | <consumer> | <rule> | <gate> |
 
-## Integrity and normalization
+## Identity and relationships
 
-State unique, check, foreign-key, transaction, and normalization constraints.
+Define `cardinality` precisely, including its producer, consumer, invariants, validation, and compatibility rule.
 
-## Query and index obligations
-
-| Query | Access path | Index | Consistency need | Limit |
+| Element | Producer or owner | Consumer | Invariant | Validation |
 |---|---|---|---|---|
-| <query> | <path> | <index> | <level> | <bound> |
+| <name> | <owner> | <consumer> | <rule> | <gate> |
+
+## Integrity constraints
+
+State `cardinality` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Ownership and write rules
+
+State `cardinality` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
 ## Required diagrams
 
-Create a data-model diagram showing entities, keys, cardinalities, and ownership. Export its SVG beside the document.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
+
+## Traceability
+
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
+
+## Completion gate
+
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

@@ -8,9 +8,12 @@
 set -euf
 unset CDPATH
 
-src=$(cd "$(dirname "$0")" && pwd -P)/opencode
+root=$(cd "$(dirname "$0")" && pwd -P)
+src=$root/opencode
 dst=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
 list=$dst/.agent-harness-installed
+config=$dst/opencode.jsonc
+config_state=$dst/.agent-harness-workflow-state.json
 marker='<!-- TOOL-MANAGED BLOCK -->'
 status=0
 
@@ -28,6 +31,8 @@ fi
 # Physical, absolute path: the script changes directory below.
 dst=$(cd "$dst" && pwd -P)
 list=$dst/.agent-harness-installed
+config=$dst/opencode.jsonc
+config_state=$dst/.agent-harness-workflow-state.json
 
 # The block below the marker in AGENTS.md belongs to other tools (for example
 # Context7). If they changed it since the repository copy was taken, stop, so
@@ -106,4 +111,7 @@ fi
 
 printf '%s\n' "$new" "$kept" | grep -v '^$' > "$list.harness-tmp" || :
 mv -f "$list.harness-tmp" "$list"
+[ "$status" -eq 0 ] || exit "$status"
+
+python3 "$root/tools/manage_workflow_agents.py" apply --config "$config" --state "$config_state"
 exit "$status"

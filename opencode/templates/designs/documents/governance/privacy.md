@@ -1,27 +1,47 @@
 # Privacy assessment
 
-## Processing summary
+## Processing inventory
 
-State controller/owner, data subjects, purpose, and processing location.
+List `data element` completely and assign an owner, evidence, decision, and review date.
 
-## Personal-data inventory
-
-| Data element | Source | Purpose | Legal basis | Recipient | Retention |
-|---|---|---|---|---|---|
-| <element> | <source> | <purpose> | <basis> | <recipient> | <period> |
-
-## Data-subject rights
-
-| Right | Request route | Identity check | Response deadline | Deletion/correction propagation |
+| Item | Requirement or relationship | Evidence | Owner | Decision |
 |---|---|---|---|---|
-| <right> | <route> | <check> | <deadline> | <mechanism> |
+| <item> | <fact> | <source> | <owner> | <accept/change> |
 
-## Privacy risks and mitigations
+## Purpose authority and consent
 
-| Risk | Individual harm | Mitigation | Residual risk | Owner |
+State `data element` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
 |---|---|---|---|---|
-| <risk> | <harm> | <control> | <risk> | <owner> |
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Sharing retention and individual rights
+
+State `data element` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Privacy-risk treatment
+
+Define `data element` with its trigger, affected boundary, safe response, owner, and verification.
+
+| Trigger | Impact | Safe response | Owner | Verification |
+|---|---|---|---|---|
+| <event> | <impact> | <action> | <role> | <gate> |
 
 ## Required diagrams
 
-Create a personal-data flow diagram naming sources, stores, processors, recipients, and deletion paths.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
+
+## Traceability
+
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
+
+## Completion gate
+
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

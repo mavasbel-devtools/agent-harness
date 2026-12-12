@@ -1,32 +1,47 @@
 # Unit test cases
 
-## Unit boundary
+## Pure behavior
 
-Name the pure unit, its inputs, outputs, collaborators replaced by fakes, and prohibited I/O.
+State `pure function` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-## Examples
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
-```gherkin
-Scenario: <behavior>
-  Given <minimal valid state>
-  When <pure operation>
-  Then <exact returned value or state transition>
-```
+## Branch and invariant cases
 
-## Branch ledger
+Define `pure function` with a positive path, a negative path, deterministic fixtures, an observable result, and a command that proves the result.
 
-| Branch or invariant | Input | Expected assertion | Mutation killed |
+| Preconditions | Action or stimulus | Expected result | Evidence |
 |---|---|---|---|
-| <branch> | <input> | <assertion> | <mutant> |
+| <state> | <action> | <outcome> | <command or artifact> |
+
+## Invalid and boundary inputs
+
+State `pure function` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
+
+## Mutation-killing evidence
+
+State `pure function` with evidence, a measurable acceptance condition, the owner, and the review trigger.
+
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
 ## Required diagrams
 
-No diagram by default. Create a state diagram when branch behavior is stateful; record why it is needed.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
-## Gates
+## Traceability
 
-Run the unit suite with line and branch coverage and mutation scope. Require every branch and valid mutant to be accounted for.
+| Source | Fact used | Review |
+|---|---|---|
+| <path or URL> | <fact> | <reviewer and date> |
 
-## Negative requirements
+## Completion gate
 
-Specify invalid input, boundary input, cancelled operation where applicable, and every thrown/returned domain error.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.

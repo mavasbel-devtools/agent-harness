@@ -1,34 +1,47 @@
 # Interface Contract
 
-## Scope
+## Producer and consumer roles
 
-State the boundary and exclusions.
+State `producer` with evidence, a measurable acceptance condition, the owner, and the review trigger.
 
-## Model
+| Statement | Evidence | Acceptance condition | Owner | Review trigger |
+|---|---|---|---|---|
+| <fact> | <source> | <gate> | <role> | <event> |
 
-| Node | Parent | Responsibility | Invariant |
-|---|---|---|---|
-| <node> | <parent> | <responsibility> | <invariant> |
+## Message or request schema
 
-## Dependencies
+Define `producer` precisely, including its producer, consumer, invariants, validation, and compatibility rule.
 
-`<source> -> <target>`: <reason>.
+| Element | Producer or owner | Consumer | Invariant | Validation |
+|---|---|---|---|---|
+| <name> | <owner> | <consumer> | <rule> | <gate> |
 
-## Validation
+## Error and retry semantics
 
-- [ ] Model agrees with scenarios.
-- [ ] Dependency directions are valid.
+Define `producer` with its trigger, affected boundary, safe response, owner, and verification.
+
+| Trigger | Impact | Safe response | Owner | Verification |
+|---|---|---|---|---|
+| <event> | <impact> | <action> | <role> | <gate> |
+
+## Compatibility policy
+
+Record `producer` with the chosen result, evidence, alternatives, consequences, and review trigger.
+
+| Choice | Evidence | Alternatives | Consequence | Revisit when |
+|---|---|---|---|---|
+| <decision> | <source> | <options> | <effect> | <trigger> |
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Store each source and SVG export beside the completed artifact. State the diagram kind, its question, and the gate that proves the export and geometry are current. Record `none` with a reason when no diagram adds information.
 
 ## Traceability
 
 | Source | Fact used | Review |
 |---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+| <path or URL> | <fact> | <reviewer and date> |
 
 ## Completion gate
 
-`<artifact-specific command or review>` proves the record is complete.
+`<artifact-specific command or review>` proves this completed artifact has evidence for every selected field and no unresolved placeholder.
