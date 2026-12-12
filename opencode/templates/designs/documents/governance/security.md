@@ -1,41 +1,23 @@
-# security
+# Security
 
-## Template contract
+Threat model: assets, trust boundaries, threats, mitigations, residual risk, and verification.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Threat and mitigation register
 
-## Objective and boundaries
+| Item | Evidence | Owner | Status |
+|---|---|---|---|
+| <item> | <link or command> | <owner> | <state> |
 
-- **Objective:** <measurable result>
-- **Applies to:** <components, users, or release>
-- **Does not apply to:** <explicit exclusions>
+## Review and follow-up
 
-## Requirements
+Record reviewer, decision, due date, and any remaining risk.
 
-| Requirement | Rationale | Measure | Owner | Acceptance evidence |
-|---|---|---|---|---|
-| <requirement> | <risk or opportunity> | <threshold> | <owner> | <artifact> |
+## Traceability
 
-## Decisions and alternatives
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
 
-| Decision | Evidence | Alternative rejected | Consequence | Review date |
-|---|---|---|---|---|
-| <choice> | <source> | <alternative> | <effect> | <date> |
+## Completion gate
 
-## Failure, recovery, and verification
-
-| Failure mode | Detection | Safe behavior | Recovery owner | Verification |
-|---|---|---|---|---|
-| <failure> | <signal> | <behavior> | <owner> | <gate> |
-
-## Exclusive authority: security
-
-This template owns the decisions and evidence specific to **security**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
-
-| security question | Required answer | Evidence |
-|---|---|---|
-| <case-specific question> | <decision or measured result> | <source or gate> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

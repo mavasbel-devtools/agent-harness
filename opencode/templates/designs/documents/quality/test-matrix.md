@@ -1,41 +1,23 @@
-# test-matrix
+# Test Matrix
 
-## Template contract
+Map every use case to tests and binary gates.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Required matrix
 
-## Objective and boundaries
-
-- **Objective:** <measurable result>
-- **Applies to:** <components, users, or release>
-- **Does not apply to:** <explicit exclusions>
-
-## Requirements
-
-| Requirement | Rationale | Measure | Owner | Acceptance evidence |
+| Use case | Unit | Component | Live | E2E |
 |---|---|---|---|---|
-| <requirement> | <risk or opportunity> | <threshold> | <owner> | <artifact> |
+| <item> | <value> | <value> | <value> | <value> |
 
-## Decisions and alternatives
+## Failure analysis
 
-| Decision | Evidence | Alternative rejected | Consequence | Review date |
-|---|---|---|---|---|
-| <choice> | <source> | <alternative> | <effect> | <date> |
+State the failure oracle, diagnostics retained, and remediation owner.
 
-## Failure, recovery, and verification
+## Traceability
 
-| Failure mode | Detection | Safe behavior | Recovery owner | Verification |
-|---|---|---|---|---|
-| <failure> | <signal> | <behavior> | <owner> | <gate> |
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
 
-## Exclusive authority: test-matrix
+## Completion gate
 
-This template owns the decisions and evidence specific to **test-matrix**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
-
-| test-matrix question | Required answer | Evidence |
-|---|---|---|
-| <case-specific question> | <decision or measured result> | <source or gate> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

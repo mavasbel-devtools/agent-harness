@@ -1,53 +1,25 @@
-# product-tree
+# Product tree
 
-## Template contract
+Model the user-visible capabilities, not implementation modules.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Users and outcomes
 
-## Problem and outcome
-
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
-
-## Constraints and assumptions
-
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+| User or actor | Goal | Value measure | Exclusion |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <actor> | <goal> | <measure> | <not included> |
 
-## Design
+## Capability decomposition
 
-### Responsibilities and interfaces
+| Capability | Parent | Acceptance result | Priority |
+|---|---|---|---|
+| <capability> | <parent> | <observable result> | <priority> |
 
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
+## Traceability
 
-### Data, state, and dependencies
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
 
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
+## Completion gate
 
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: product-tree
-
-Defines customer-visible capabilities, their decomposition, boundaries, and acceptance value. It must not describe code modules.
-
-| Capability | User outcome | Parent capability | Exclusions | Acceptance measure |\n|---|---|---|---|---|\n| <capability> | <outcome> | <parent> | <exclusion> | <measure> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

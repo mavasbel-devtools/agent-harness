@@ -1,53 +1,23 @@
-# quality-scenarios
+# Quality scenarios
 
-## Template contract
+Turn quality attributes into measurable stimulus-response requirements.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Scenario table
 
-## Problem and outcome
+| Attribute | Stimulus | Environment | Response measure | Threshold |
+|---|---|---|---|---|
+| <attribute> | <event> | <context> | <measurement> | <threshold> |
 
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
+## Measurement method
 
-## Constraints and assumptions
+State instrumentation, population, statistical method, and test duration.
 
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <source> | <fact> | <owner> | <date> |
 
-## Design
+## Completion gate
 
-### Responsibilities and interfaces
-
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
-
-### Data, state, and dependencies
-
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
-
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: quality-scenarios
-
-Defines measurable quality attributes, workload or fault model, threshold, and validation evidence.
-
-| Attribute | Stimulus | Environment | Measure | Threshold |\n|---|---|---|---|---|\n| <attribute> | <stimulus> | <environment> | <measure> | <threshold> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

@@ -1,30 +1,33 @@
 # Delivery plan
 
-## Objective
+One authoritative implementation plan from approval to integration.
 
-- **Request:** <quote the request>
-- **Outcome:** <observable outcome>
-- **Out of scope:** <explicit exclusions>
-- **Repository and base:** <absolute path and commit>
+## Scope and exclusions
 
-## Use cases and scenarios
+State requested outcome, non-goals, base commit, and affected paths.
 
-| Use case | Positive scenario | Negative scenario | Tiers | Evidence |
+## Selected templates
+
+| Source template | Destination | Owner | Completion check |
+|---|---|---|---|
+| <template> | <path> | <owner> | <gate> |
+
+## Step contracts
+
+| Step | Writes | Depends on | Gate | Failure action |
 |---|---|---|---|---|
-| <use case> | <case> | <case> | <tiers> | <result> |
+| <step> | <paths> | <step> | <command> | <rollback> |
 
-## Steps
+## Integration and residue
 
-| Step | Owner | Writes | Depends on | Outcome | Gate |
-|---|---|---|---|---|---|
-| <step> | <owner> | <absolute paths> | <prior step> | <observable state> | <command/result> |
+State user choice, merge/PR route, retained artifacts, and zero-residue proof.
 
-## Risks, rollback, and residue
+## Traceability
 
-| Risk | Prevention | Detection | Rollback | Owner |
-|---|---|---|---|---|
-| <risk> | <control> | <signal> | <reversible action> | <owner> |
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
 
-## Final gate
+## Completion gate
 
-- Format, lint, types, applicable test tiers, coverage, mutation, scenario granularity, integration, and residue: <commands and expected output>.
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

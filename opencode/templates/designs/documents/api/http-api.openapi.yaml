@@ -1,0 +1,48 @@
+openapi: 3.1.1
+info:
+  title: <replace-with-api-title>
+  version: <replace-with-semver>
+  description: <replace-with-consumer-oriented-purpose>
+servers:
+  - url: <replace-with-base-url>
+paths:
+  /<resource>:
+    get:
+      operationId: <replace-with-stable-operation-id>
+      summary: <replace-with-user-outcome>
+      security:
+        - <replace-with-security-scheme>: []
+      parameters: []
+      responses:
+        '200':
+          description: <replace-with-success-condition>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/<replace-with-response-schema>'
+        '4XX':
+          $ref: '#/components/responses/Error'
+components:
+  schemas:
+    <replace-with-response-schema>:
+      type: object
+      additionalProperties: false
+      required: []
+      properties: {}
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+  responses:
+    Error:
+      description: <replace-with-error-condition>
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  securitySchemes:
+    <replace-with-security-scheme>:
+      type: http
+      scheme: bearer

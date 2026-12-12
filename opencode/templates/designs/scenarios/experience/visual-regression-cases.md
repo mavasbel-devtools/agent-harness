@@ -1,28 +1,27 @@
-# visual regression cases
+# Visual Regression Cases
 
-## Scenario identity
+Prove the inclusive interaction case represented by this scenario.
 
-- **Feature:** <feature>
-- **Use case:** <use case>
-- **Dependencies:** <ports or external systems>
-- **Tier:** <unit/component/live/e2e>
+## Fixture and oracle
 
-## Positive path
+| Given | When | Then | Observable oracle |
+|---|---|---|---|
+| <state> | <action> | <outcome> | <measurement> |
 
-Given <initial state>
-When <action>
-Then <observable outcome>
+## Required negative path
 
-## Negative path
+State invalid input, boundary, denied access, dependency failure, timeout, or cancellation as applicable.
 
-Given <invalid, unavailable, boundary, timeout, or cancellation state>
-When <action>
-Then <safe failure and evidence>
+## Isolation and cleanup
 
-## Gate
+State data isolation, external dependency ownership, and cleanup proof.
 
-<command> → <expected binary result>
+## Traceability
 
-## Exclusive scenario purpose: visual-regression-cases
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
 
-Use this scenario template to prove the specific **visual-regression-cases** risk class. Record the fixture, oracle, isolation boundary, and cleanup evidence.
+## Completion gate
+
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

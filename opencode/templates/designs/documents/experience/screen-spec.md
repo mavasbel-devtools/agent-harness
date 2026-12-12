@@ -1,41 +1,23 @@
-# screen-spec
+# Screen Spec
 
-## Template contract
+One screen’s layout, responsive behavior, content priority, and navigation.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Design inventory
 
-## Objective and boundaries
-
-- **Objective:** <measurable result>
-- **Applies to:** <components, users, or release>
-- **Does not apply to:** <explicit exclusions>
-
-## Requirements
-
-| Requirement | Rationale | Measure | Owner | Acceptance evidence |
+| Region | Content | Responsive rule | Keyboard behavior |
 |---|---|---|---|---|
-| <requirement> | <risk or opportunity> | <threshold> | <owner> | <artifact> |
+| <item> | <value> | <rule> | <behavior> |
 
-## Decisions and alternatives
+## Validation
 
-| Decision | Evidence | Alternative rejected | Consequence | Review date |
-|---|---|---|---|---|
-| <choice> | <source> | <alternative> | <effect> | <date> |
+Use representative users, devices, modes, and assistive technology where applicable.
 
-## Failure, recovery, and verification
+## Traceability
 
-| Failure mode | Detection | Safe behavior | Recovery owner | Verification |
-|---|---|---|---|---|
-| <failure> | <signal> | <behavior> | <owner> | <gate> |
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
 
-## Exclusive authority: screen-spec
+## Completion gate
 
-This template owns the decisions and evidence specific to **screen-spec**. It must link to, rather than duplicate, decisions owned by product, architecture, interface, test, security, privacy, or operations templates.
-
-| screen-spec question | Required answer | Evidence |
-|---|---|---|
-| <case-specific question> | <decision or measured result> | <source or gate> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

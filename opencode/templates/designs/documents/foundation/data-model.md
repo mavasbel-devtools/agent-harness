@@ -1,53 +1,23 @@
-# data-model
+# Data model
 
-## Template contract
+Define the system’s facts, identity, relations, and integrity rules.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Entities
 
-## Problem and outcome
+| Entity | Identifier | Attributes | Relationships | Integrity constraint |
+|---|---|---|---|---|
+| <entity> | <key> | <fields> | <links> | <rule> |
 
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
+## Ownership
 
-## Constraints and assumptions
+Identify the source of truth and allowed writers for every fact.
 
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <source> | <fact> | <owner> | <date> |
 
-## Design
+## Completion gate
 
-### Responsibilities and interfaces
-
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
-
-### Data, state, and dependencies
-
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
-
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: data-model
-
-Defines entities, attributes, identity, relationships, integrity constraints, and ownership of each data fact.
-
-| Entity | Identity | Attributes | Relationship | Integrity rule |\n|---|---|---|---|---|\n| <entity> | <key> | <fields> | <relationship> | <constraint> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

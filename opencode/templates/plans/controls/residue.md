@@ -1,25 +1,27 @@
-# residue
+# Residue
 
-## Purpose
+Define one lifecycle invariant and its measurable proof.
 
-<state the protected invariant>
+## Applicability
 
-## Procedure
+State exact trigger, exclusion, and owner.
 
-1. <precondition>
-2. <action>
-3. <binary verification>
+## Required evidence
 
-## Failure handling
+| Requirement | Gate | Evidence location |
+|---|---|---|
+| <requirement> | <binary check> | <path> |
 
-| Symptom | Cause | Safe action | Escalation |
+## Failure path
+
+State safe stop, rollback authority, and resumption condition.
+
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <symptom> | <cause> | <reversible action> | <owner and question> |
+| <source> | <fact> | <owner> | <date> |
 
-## Evidence
+## Completion gate
 
-<session record path and command output>
-
-## Exclusive authority: residue
-
-This control protects the **residue** lifecycle invariant and must be cited by the delivery plan rather than copied into another control.
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

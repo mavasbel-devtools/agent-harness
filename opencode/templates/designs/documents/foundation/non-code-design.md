@@ -1,53 +1,23 @@
-# non-code-design
+# Non-code design
 
-## Template contract
+Control a documentation, governance, or operational change without runtime source edits.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Change ledger
 
-## Problem and outcome
+| Artifact | Owner | Change | Validation | Reversal |
+|---|---|---|---|---|
+| <artifact> | <owner> | <change> | <proof> | <action> |
 
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
+## No-runtime assertion
 
-## Constraints and assumptions
+State the check proving no runtime artifact was altered.
 
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <source> | <fact> | <owner> | <date> |
 
-## Design
+## Completion gate
 
-### Responsibilities and interfaces
-
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
-
-### Data, state, and dependencies
-
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
-
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: non-code-design
-
-Defines outcomes for a change with no runtime source modification, including process, ownership, and proof.
-
-| Artifact | Owner | Change | Validation | Reversal |\n|---|---|---|---|---|\n| <artifact> | <owner> | <change> | <proof> | <action> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

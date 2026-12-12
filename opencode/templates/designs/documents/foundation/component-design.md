@@ -1,53 +1,23 @@
-# component-design
+# Component design
 
-## Template contract
+Specify one component’s local behavior and collaboration with ports.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Operations
 
-## Problem and outcome
+| Operation | Validated input | State transition | Output | Failure |
+|---|---|---|---|---|
+| <operation> | <rules> | <transition> | <result> | <safe result> |
 
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
+## Invariants
 
-## Constraints and assumptions
+List properties that remain true before and after every operation.
 
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <source> | <fact> | <owner> | <date> |
 
-## Design
+## Completion gate
 
-### Responsibilities and interfaces
-
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
-
-### Data, state, and dependencies
-
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
-
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: component-design
-
-Defines one component’s behavior, local invariants, port calls, and collaboration sequence.
-
-| Operation | Preconditions | State change | Outbound calls | Postconditions |\n|---|---|---|---|---|\n| <operation> | <conditions> | <change> | <ports> | <conditions> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

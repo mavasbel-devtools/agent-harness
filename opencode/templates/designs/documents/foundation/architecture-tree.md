@@ -1,53 +1,23 @@
-# architecture-tree
+# Architecture tree
 
-## Template contract
+Model deployable and logical modules, ports, adapters, and composition roots.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Module contracts
 
-## Problem and outcome
+| Module | Responsibility | Public port | Dependencies | Assigned tests |
+|---|---|---|---|---|
+| <module> | <one sentence> | <interface> | <ports> | <path> |
 
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
+## Dependency direction
 
-## Constraints and assumptions
+State every dependency direction. Domain code depends on no external adapter.
 
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <source> | <fact> | <owner> | <date> |
 
-## Design
+## Completion gate
 
-### Responsibilities and interfaces
-
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
-
-### Data, state, and dependencies
-
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
-
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: architecture-tree
-
-Defines implementation modules, ports, adapters, dependencies, and composition-root wiring. It must not restate product capabilities.
-
-| Module | Served feature | Public interface | Dependencies | Test directory |\n|---|---|---|---|---|\n| <module> | <feature> | <port> | <dependencies> | <path> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

@@ -1,0 +1,30 @@
+asyncapi: 3.0.0
+info:
+  title: <replace-with-event-api-title>
+  version: <replace-with-semver>
+  description: <replace-with-producer-consumer-purpose>
+servers:
+  <replace-with-server-name>:
+    host: <replace-with-host>
+    protocol: <replace-with-protocol>
+channels:
+  <replace-with-channel>:
+    address: <replace-with-topic-or-queue>
+    messages:
+      <replace-with-message-name>:
+        $ref: '#/components/messages/<replace-with-message-name>'
+operations:
+  <replace-with-operation-id>:
+    action: send
+    channel:
+      $ref: '#/channels/<replace-with-channel>'
+components:
+  messages:
+    <replace-with-message-name>:
+      name: <replace-with-message-name>
+      title: <replace-with-human-title>
+      payload:
+        type: object
+        additionalProperties: false
+        required: []
+        properties: {}

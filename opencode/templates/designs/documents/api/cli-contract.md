@@ -1,46 +1,23 @@
-# cli-contract
+# CLI contract
 
-## Template contract
+Specify a stable command-line interface for humans and scripts.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Command grammar
 
-## Consumer contract
-
-| Operation or command | Caller | Authorization | Request validation | Success response | Error response |
-|---|---|---|---|---|---|
-| <name> | <consumer> | <policy> | <rules> | <schema> | <stable error> |
-
-## Compatibility and evolution
-
-- **Versioning rule:** <rule>
-- **Additive change:** <validation>
-- **Deprecation:** <notice, migration, and removal gate>
-- **Breaking change:** <approval and rollout>
-
-## Reliability and security
-
-| Concern | Requirement | Limit | Evidence |
-|---|---|---|---|
-| Authentication | <mechanism> | <boundary> | <test> |
-| Authorization | <policy> | <boundary> | <test> |
-| Rate or complexity | <limit> | <measurement> | <test> |
-| Idempotency | <key or exemption> | <window> | <test> |
-| Observability | <event/metric> | <privacy class> | <record> |
-
-## Conformance scenarios
-
-| Scenario | Valid input | Invalid input | Expected result | Tier |
+| Command | Arguments and flags | Stdout | Stderr | Exit status |
 |---|---|---|---|---|
-| <operation> | <case> | <case> | <response> | <contract/live/e2e> |
+| <command> | <grammar> | <machine/human output> | <diagnostic> | <code> |
 
-## Exclusive authority: cli-contract
+## Shell behavior
 
-Defines command grammar, flags, exit statuses, streams, shell-safety constraints, and scripting compatibility.
+Define quoting, stdin, TTY/non-TTY behavior, environment variables, config precedence, and completion.
 
-| Protocol concern | Rule | Conformance proof |
-|---|---|---|
-| <concern> | <normative requirement> | <fixture or test> |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
+|---|---|---|---|
+| <source> | <fact> | <owner> | <date> |
+
+## Completion gate
+
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

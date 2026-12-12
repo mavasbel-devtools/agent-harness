@@ -1,53 +1,23 @@
-# data-lifecycle
+# Data lifecycle
 
-## Template contract
+Define creation, use, retention, archival, deletion, and recovery.
 
-- **Select when:** <condition>
-- **Write to:** <absolute project-relative destination>
-- **Owner:** <role or accountable decision maker>
-- **Inputs:** <evidence, constraints, and dependencies>
-- **Completion:** replace every angle-bracket field and attach the named evidence.
+## Lifecycle states
 
-## Problem and outcome
+| State | Entry event | Allowed transition | Retention | Deletion evidence |
+|---|---|---|---|---|
+| <state> | <event> | <transition> | <period> | <proof> |
 
-- **Problem:** <observable problem>
-- **Outcome:** <measurable outcome and acceptance boundary>
-- **Out of scope:** <excluded work>
+## Recovery
 
-## Constraints and assumptions
+Specify backup scope, restore owner, recovery objective, and verification.
 
-| Constraint or assumption | Evidence | Owner | Consequence if false |
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <item> | <source> | <owner> | <handling> |
+| <source> | <fact> | <owner> | <date> |
 
-## Design
+## Completion gate
 
-### Responsibilities and interfaces
-
-| Element | Responsibility | Input | Output | Failure behavior |
-|---|---|---|---|---|
-| <element> | <one purpose> | <validated input> | <result> | <safe failure> |
-
-### Data, state, and dependencies
-
-| Item | Source of truth | Lifetime | Access rule | Failure mode |
-|---|---|---|---|---|
-| <item> | <owner> | <state transition> | <authorization> | <recovery> |
-
-## Acceptance scenarios
-
-| Scenario | Given | When | Then | Negative path | Evidence |
-|---|---|---|---|---|---|
-| <name> | <state> | <action> | <observable result> | <failure> | <test or record> |
-
-## Verification and rollback
-
-- **Gate:** <command and expected result>
-- **Rollback:** <reversible action and ownership>
-- **Open decisions:** <link to ADR or none>
-
-## Exclusive authority: data-lifecycle
-
-Defines creation, mutation, retention, archival, deletion, recovery, and legal/privacy obligations for data.
-
-| State | Entry event | Allowed transition | Retention | Deletion proof |\n|---|---|---|---|---|\n| <state> | <event> | <transition> | <period> | <evidence> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.

@@ -1,29 +1,27 @@
-# documentation-only
+# Documentation Only
 
-## Select when
+Add specialized planning obligations without creating another approval format.
 
-<exact change trigger>
+## Applicability
 
-## Additional scope
+State exact trigger, exclusion, and owner.
 
-| Concern | Requirement | Acceptance evidence |
+## Required evidence
+
+| Requirement | Gate | Evidence location |
 |---|---|---|
-| <concern> | <requirement> | <proof> |
+| <requirement> | <binary check> | <path> |
 
-## Additional scenarios
+## Failure path
 
-| Positive path | Negative path | Tier | Gate |
+State safe stop, rollback authority, and resumption condition.
+
+## Traceability
+
+| Source | Requirement or evidence | Owner | Review date |
 |---|---|---|---|
-| <case> | <case> | <tier> | <command> |
+| <source> | <fact> | <owner> | <date> |
 
-## Rollout and rollback
+## Completion gate
 
-<ordered rollout, decision threshold, and reversible rollback>
-
-## Exclusive authority: documentation-only
-
-This extension adds only the change-specific constraints for **documentation-only**; the delivery plan remains the single approval document.
-
-| documentation-only control | Required proof | Stop condition |
-|---|---|---|
-| <control> | <evidence> | <failure> |
+`<command or review>` must prove `<observable result>`; otherwise return to the owning artifact.
