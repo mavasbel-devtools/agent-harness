@@ -4,42 +4,54 @@ Use this template only when its selection trigger applies. It owns the decisions
 
 ## Selection trigger
 
-Select for a change that requires **delivery plan**. Record the reason, owner, and target destination before copying.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Request and bounded outcome
 
-- **Decision:** <state the case-specific decision or model>.
-- **Required evidence:** <source, fixture, measurement, or review>.
-- **Failure handling:** <safe outcome when the requirement is not met>.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Selected design artifacts
 
-- **Decision:** <state the case-specific decision or model>.
-- **Required evidence:** <source, fixture, measurement, or review>.
-- **Failure handling:** <safe outcome when the requirement is not met>.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Executable step contracts
 
-- **Decision:** <state the case-specific decision or model>.
-- **Required evidence:** <source, fixture, measurement, or review>.
-- **Failure handling:** <safe outcome when the requirement is not met>.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Integration rollback and residue
 
-- **Decision:** <state the case-specific decision or model>.
-- **Required evidence:** <source, fixture, measurement, or review>.
-- **Failure handling:** <safe outcome when the requirement is not met>.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Required diagrams
 
-Create the following diagrams when this template is selected: **plan: step dependencies, gates, and rollback branches**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
+Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
 
 ## Traceability
 
-| Source | Requirement | Owner | Review date |
+| Source | Fact used | Artifact field | Reviewer |
 |---|---|---|---|
-| <source> | <fact> | <owner> | <date> |
+| <URL, command, or path> | <fact> | <field> | <name> |
 
 ## Completion gate
 
-`<command or review>` must prove every required section is complete and internally consistent.
+`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.

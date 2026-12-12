@@ -2,38 +2,54 @@
 
 ## Selection trigger
 
-Use this matrix before creating any project artifact. Select only templates whose evidence is present; record `none` and a reason for every excluded conditional template.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Change evidence
 
-| Evidence | Mandatory artifacts |
-|---|---|
-| <change evidence> | <templates> |
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Mandatory and conditional artifacts
 
-| Template | Mandatory or condition | Destination | Owner |
-|---|---|---|---|
-| <template> | <rule> | <path> | <role> |
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Destination rules
 
-State the project document tree, naming convention, and source-of-truth boundary.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Selection completeness check
 
-Compare selected artifacts with every capability, interface, data type, quality risk, and operational consequence.
+Complete this section with a table that covers: **scope;owner;input;output;validation;reversal**.
+
+| Field | Value | Constraint or example |
+|---|---|---|
+| <one of the required fields> | <specific value> | <case-specific rule> |
 
 ## Required diagrams
 
-Create the following diagrams when this template is selected: **plan: step dependencies, gates, and rollback branches**. Store each source and SVG export beside its destination document. A diagram that is not meaningful must be recorded as `none` with the reason and the reviewer.
+Create the named diagram sources and SVG exports. Record each filename, diagram kind, title, and the requirement it proves. Record `none` only with the reason and reviewer.
 
 ## Traceability
 
-| Source | Requirement | Owner | Review date |
+| Source | Fact used | Artifact field | Reviewer |
 |---|---|---|---|
-| <source> | <fact> | <owner> | <date> |
+| <URL, command, or path> | <fact> | <field> | <name> |
 
 ## Completion gate
 
-`<review>` must prove every trigger has a selected or explicitly excluded artifact.
+`<case-specific command or review>` must show all required fields are populated, diagram obligations are met, and linked artifacts agree.

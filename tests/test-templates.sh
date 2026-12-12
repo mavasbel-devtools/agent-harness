@@ -4,6 +4,7 @@ set -eu
 repo=$(cd "$(dirname "$0")/.." && pwd -P)
 templates="$repo/opencode/templates"
 schemas="$repo/tests/template-schemas.tsv"
+content="$repo/tests/template-content.tsv"
 work=$(mktemp -d "${TMPDIR:-/tmp}/agent-harness-templates.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 [ "$(wc -l < "$schemas" | tr -d ' ')" -eq 90 ]
@@ -18,6 +19,8 @@ tail -n +2 "$schemas" | while IFS="$tab" read -r rel headings; do
 done
 duplicates=$(cut -f2 "$schemas" | tail -n +2 | sort | uniq -d || true)
 [ -z "$duplicates" ]
+! grep -R -q -- '- **Decision:**\|- **Required evidence:**\|- **Failure handling:**' "$templates"
+tail -n +2 "$content" | while IFS="$tab" read -r rel marker; do grep -qi -- "$marker" "$templates/$rel" || exit 1; done
 test -f "$templates/designs/documents/api/http-api.openapi.yaml"
 test -f "$templates/designs/documents/api/event-api.asyncapi.yaml"
-printf '%s\n' 'ok - 89 Markdown schemas have unique required sections and diagram contracts'
+printf '%s\n' 'ok - 89 Markdown schemas have unique schemas, diagram contracts, and case-specific content markers'
