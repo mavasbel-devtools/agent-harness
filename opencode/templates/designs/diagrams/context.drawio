@@ -1,0 +1,10 @@
+<mxfile host="app.diagrams.net"><diagram id="page-1" name="Page-1"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1169" pageHeight="827"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="title" value="Context: &amp;lt;scope&amp;gt;" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="260" y="20" width="520" height="40" as="geometry"/></mxCell>
+<mxCell id="legend" value="Replace labels and add only the notation needed for this diagram." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1"><mxGeometry x="80" y="90" width="880" height="30" as="geometry"/></mxCell>
+<mxCell id="first" value="Person" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="100" y="220" width="180" height="80" as="geometry"/></mxCell>
+<mxCell id="second" value="System" style="shape=process;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="220" width="180" height="80" as="geometry"/></mxCell>
+<mxCell id="third" value="External system" style="shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="740" y="220" width="180" height="80" as="geometry"/></mxCell>
+<mxCell id="edge-1" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="first" target="second"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge-2" value="stores" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="second" target="third"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

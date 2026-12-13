@@ -93,7 +93,12 @@ Recovery completes only the already-recorded operation and only when the configu
 sh tests/test.sh
 TEST_SHELL=dash sh tests/test.sh   # both scripts under dash
 PATH=/usr/bin:/bin sh tests/test.sh   # shasum instead of sha256sum (macOS)
-sh tests/test-tiers.sh
+sh tests/test-tiers.sh unit
+sh tests/test-tiers.sh component
+sh tests/test-tiers.sh live
+sh tests/test-tiers.sh e2e
+sh tests/test-tiers.sh mutation
+sh tests/test-tiers.sh            # every tier; live/E2E require network and host tools
 sh tests/test-dependencies.sh
 DEPENDENCIES_LIVE=1 sh tests/test-dependencies.sh
 ```

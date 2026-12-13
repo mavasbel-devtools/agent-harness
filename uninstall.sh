@@ -4,8 +4,10 @@
 # A file whose digest differs from the listed one was edited after the install:
 # it is kept and named, and the script exits 1.
 set -euf
+unset CDPATH
 
 dst=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
+if [ -d "$dst" ]; then dst=$(cd "$dst" && pwd -P); fi
 list=$dst/.agent-harness-installed
 root=$(cd "$(dirname "$0")" && pwd -P)
 config=$dst/opencode.jsonc

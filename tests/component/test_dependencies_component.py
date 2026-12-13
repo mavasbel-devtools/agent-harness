@@ -14,6 +14,11 @@ import manage_dependencies as dependencies
 
 
 class DependencyLifecycleTest(unittest.TestCase):
+    def test_source_pins_and_integrities_are_recorded(self):
+        metadata = dependencies.source_metadata()
+        self.assertEqual(metadata["pins"], {"@drawio/mcp": "1.5.0", "ui-ux-pro-max-cli": "2.15.0"})
+        self.assertEqual(set(metadata["sha256"]), {"package.json", "package-lock.json"})
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

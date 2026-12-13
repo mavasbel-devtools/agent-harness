@@ -127,14 +127,14 @@ def skill_snapshot(directory, expected):
         if len(data) < 16 or data[:4] != importlib.util.MAGIC_NUMBER:
             continue
         flags = int.from_bytes(data[4:8], "little")
+        if flags not in (0, 1, 3):
+            continue
         source_bytes = source.read_bytes()
         if flags == 0:
             stamp = int(source.stat().st_mtime) & 0xffffffff
             header = stamp.to_bytes(4, "little") + (len(source_bytes) & 0xffffffff).to_bytes(4, "little")
-        elif flags in (1, 3):
-            header = importlib.util.source_hash(source_bytes)
         else:
-            continue
+            header = importlib.util.source_hash(source_bytes)
         code = compile(source_bytes, str(source), "exec", dont_inherit=True, optimize=int(match.group(2) or 0))
         if data[8:16] == header and bytecode_matches(data[16:], marshal.dumps(code)):
             generated.append(relative)
@@ -317,6 +317,7 @@ def doctor():
     report = {}
     env = os.environ.copy()
     env["PLANNOTATOR_UPDATE_CHECK"] = "0"
+    env["DRAWIO_DISABLE_UPDATE"] = "true"
     for name in ("node", "npm", "drawio", "plannotator"):
         path = shutil.which(name)
         if path is None:

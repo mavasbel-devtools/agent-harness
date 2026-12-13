@@ -14,10 +14,6 @@ import unittest
 
 
 REPO = Path(__file__).resolve().parents[2]
-SCRATCH = Path(
-    "/private/var/folders/_m/jyv5nmsn4y305mjjcm_4fq240000gn/T/opencode/"
-    "ses_d96dccc4effe3mqMtuAOzCRoFM/installer-e2e"
-)
 
 
 def inventory(root):
@@ -49,8 +45,7 @@ def fixture_jsonc(path):
 )
 class FullInstallerDependenciesTest(unittest.TestCase):
     def test_full_install_search_offline_repeat_reject_edits_and_uninstall(self):
-        SCRATCH.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="composition-root-", dir=SCRATCH) as temporary:
+        with tempfile.TemporaryDirectory(prefix="agent-harness-composition-root-") as temporary:
             work = Path(temporary).resolve()
             home = work / "home"
             xdg = work / "config"
@@ -76,7 +71,7 @@ class FullInstallerDependenciesTest(unittest.TestCase):
                                 "PYTHONPYCACHEPREFIX", "PYTHONDONTWRITEBYTECODE")
             }
             env.update(
-                HOME=str(home), XDG_CONFIG_HOME=str(xdg), XDG_CACHE_HOME=str(work / "cache"),
+                HOME=str(home), XDG_CONFIG_HOME="config", XDG_CACHE_HOME=str(work / "cache"),
                 XDG_DATA_HOME=str(work / "data"), TMPDIR=str(work / "tmp"),
                 AGENT_HARNESS_UI_SKILL_DIR=str(skill), UI_SKILL_DIR=str(skill),
                 AGENT_HARNESS_SCRATCH_DIR=str(work / "provision-scratch"),

@@ -274,9 +274,13 @@ def read_document(path: Path) -> str:
 
 def read_state(path: Path) -> dict:
     try:
-        return json.loads(path.read_text())
+        state = json.loads(path.read_text())
     except (OSError, json.JSONDecodeError) as error:
         raise ConfigError(f"cannot read configuration state: {error}") from error
+    # None is reserved by callers for a state file that does not exist.
+    if state is None:
+        raise ConfigError("configuration state is invalid: null is not absent ownership")
+    return state
 
 
 def atomic_write(path: Path, text: str, mode: int) -> None:
@@ -536,9 +540,9 @@ def prepare(current: str, state: Optional[dict], drawio_command=None, drawio_ena
                                                           "disabled": not drawio_enabled}))
         added = ownership(before, [path], candidate)
         state["fields"].extend(added["fields"])
-        for parent in added["created_parents"]:
-            if parent not in state["created_parents"]:
-                state["created_parents"].append(parent)
+        # Existing drawio ownership requires its field to exist, so this new
+        # MCP ancestry cannot overlap the validated agent-field ancestry.
+        state["created_parents"].extend(added["created_parents"])
     return candidate, state
 
 

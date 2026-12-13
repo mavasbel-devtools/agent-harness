@@ -169,14 +169,14 @@ check "  the temporary list is gone" test ! -e "$work/fresh/opencode/.agent-harn
 
 # A relative XDG_CONFIG_HOME (OpenCode accepts one).
 mkdir -p "$work/rel/cfg/opencode"
-check "install succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/rel' && XDG_CONFIG_HOME=cfg $run '$copy/install.sh'"
+check "install succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/rel' && XDG_CONFIG_HOME=cfg $run '$copy/install.sh' --assets-only"
 check "  the files land in that directory" test -f "$work/rel/cfg/opencode/AGENTS.md"
 check "uninstall succeeds with a relative XDG_CONFIG_HOME" quiet sh -c "cd '$work/rel' && XDG_CONFIG_HOME=cfg $run '$copy/uninstall.sh'"
 check "  the files are gone" test ! -e "$work/rel/cfg/opencode/AGENTS.md"
 
 # An exported CDPATH must not redirect the script's relative cd.
 mkdir -p "$work/cd/cfg/opencode" "$work/cdother/cfg/opencode"
-check "install ignores an exported CDPATH" quiet sh -c "cd '$work/cd' && CDPATH='$work/cdother' XDG_CONFIG_HOME=cfg $run '$copy/install.sh'"
+check "install ignores an exported CDPATH" quiet sh -c "cd '$work/cd' && CDPATH='$work/cdother' XDG_CONFIG_HOME=cfg $run '$copy/install.sh' --assets-only"
 check "  the files land in the intended directory" test -f "$work/cd/cfg/opencode/AGENTS.md" -a ! -e "$work/cdother/cfg/opencode/AGENTS.md"
 
 # Uninstall after a clean install, with temporary files left by an interrupted install.
