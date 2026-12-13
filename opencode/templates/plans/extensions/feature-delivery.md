@@ -1,32 +1,53 @@
-# Feature Delivery
+# Feature delivery plan
 
-## Preconditions
+Select for a new or changed user capability. Require approved product/architecture nodes, interface/data decisions and scenarios before implementation; link these authorities rather than redefining behavior here.
 
-List base revision, required artifacts, and stop conditions.
+## Capability delivery
 
-## Steps
+| User outcome | Capability | Architecture node | Scenarios | Release evidence |
+|---|---|---|---|---|
 
-1. `<action>`; prove `<gate>`; on failure `<safe action>`.
-2. `<action>`; prove `<gate>`; on failure `<safe action>`.
+## Vertical slices and architecture assignments
+| User-visible slice | Product use case | Domain behavior | Inbound port/adapter | Outbound ports/adapters | Composition root | Writable absolute paths |
+|---|---|---|---|---|---|---|
+| <small complete outcome> | <product-tree node> | <architecture node> | <nodes> | <nodes or none> | <entry point> | <source/test paths> |
 
-## Rollback
+## Slice-to-tier implementation map
+| Slice/use case | Unit behaviors/negatives | Component scenario with port fakes | Live dependency-use-case scenarios | Final E2E journey/negative | Gate and report |
+|---|---|---|---|---|---|
+| <slice> | <tests/unit paths/cases> | <tests/component paths/cases> | <tests/live paths/cases> | <tests/e2e paths/cases> | <commands → expected outputs> |
 
-State trigger, authority, exact reversal, and verification.
+Each slice writes unit/component/live coverage during build; E2E is written and run last through the real composition root. The quality control owns completeness, coverage and mutation thresholds.
 
-## Residue
+## Exposure decisions
+| Slice | Hidden/held state | Intended audience | Enabling command/authority | Required gate evidence | Health observation window | Disable command |
+|---|---|---|---|---|---|---|
+| <slice> | <not deployed or existing exposure mechanism> | <cohort> | <main-session action> | <tier and operational reports> | <signal/threshold/duration> | <authorized reversal> |
 
-List retained paths and owned temporary paths with deletion proof.
+Use an existing exposure mechanism only when justified by the architecture; do not add a speculative feature-flag system. Example to adapt: deliver a complete read journey before exposing a write journey, while preserving the old reader contract.
+
+## Delivery dependencies and acceptance
+| Slice | Prerequisite slice/contract/data | Acceptance observation | Step contract title | Owner | Done/total |
+|---|---|---|---|---|---|
+| <slice> | <authority links> | <user outcome and state invariant> | <delivery-plan step> | <role> | <n/total> |
+
+UI slices select the experience artifacts and `ui-ux-pro-max`; external boundaries select their protocol contracts. Unresolved dependency decisions block the slice, not unrelated approved work.
+
+## Capability acceptance evidence
+| Check | Project command to complete | Expected binary result |
+|---|---|---|
+| Capability behavior | <unit/component/live and final E2E commands> | each exit 0; positive/negative failures = 0 |
+| Completeness and strength | <granularity, unit/E2E coverage and separate mutation commands> | exit 0; missing scenarios = 0; each required score = 100% |
+| Release readiness | <feature exposure and health checks> | exit 0; exact intended audience/version; metrics within approved thresholds |
+
+Save outputs and gates green/total; the quality controls own tier definitions and score accounting.
 
 ## Required diagrams
+Use **product tree** for capability/use-case decomposition and **sequence** per changed use case for composition-root calls, success and failure. Reference the authoritative architecture diagram instead of cloning it. Store source/SVG in `docs/design/`; apply AGENTS section 8.4 and the delivery-plan Diagram contract (max 15, zoom links, embeds/table, export/link/box gates). The plan main is **plan**.
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+## Slice failure and withdrawal matrix
+| Slice/fault stimulus | User-visible failure | State preserved/compensated | Disable/reversal command and owner | Old/new journey proof |
+|---|---|---|---|---|
+| <e.g. save timeout after validation> | <defined error> | <no duplicate/partial write> | <main-session command> | <commands/results> |
 
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+Cover invalid input, denied access, malformed dependency response, boundary, timeout and cancellation wherever relevant; require the scenario's explicit error and preserved/compensated state. Name main-session disable/revert commands, compatible artifact/data checkpoint and rollback verification journeys. Hold rollout on failure; return scope/design/gate changes to the planner rather than weakening a test.

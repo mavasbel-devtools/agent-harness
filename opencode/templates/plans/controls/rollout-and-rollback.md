@@ -1,32 +1,24 @@
-# Rollout And Rollback
+# Rollout and rollback control
 
-## Preconditions
+Use when a change reaches an environment, audience or traffic stage. Require verified artifacts, authorized stage owner, monitoring access, compatible data state and a known recovery point before promotion.
 
-List base revision, required artifacts, and stop conditions.
+## Stages
+| Stage | Audience/traffic | Health signal | Proceed rule | Rollback trigger |
+|---|---|---|---|---|
+| <stage> | <scope> | <metric> | <threshold> | <threshold> |
 
-## Steps
+## Rollback procedure
+State authority, exact reversible action, data-compatibility limit, customer communication, and post-rollback verification.
 
-1. `<action>`; prove `<gate>`; on failure `<safe action>`.
-2. `<action>`; prove `<gate>`; on failure `<safe action>`.
+## Failure rehearsal
+| Stimulus | Expected safe state | Detection command | Recovery command/owner | Restoration proof |
+|---|---|---|---|---|
+| <bad health, missing telemetry, partial deployment or incompatible data> | <held/reverted stage> | <command/output> | <authorized action> | <command/output> |
 
-## Rollback
+Record backup/restore evidence and the last reversible point. Irreversible state requires an approved forward-recovery procedure or demonstrated restoration, not a fictitious rollback. Main session owns stage gates and irreversible actions; isolate rehearsal fixtures and caches under scratch.
 
-State trigger, authority, exact reversal, and verification.
+## Required diagram
+Create a **state** diagram of staged rollout with measured hold/proceed/rollback and forward-recovery transitions. Source/SVG live in `docs/design/`; apply AGENTS section 8.4 naming, max-15/zoom links, embeds, Diagrams table and export/link/box gates.
 
-## Residue
-
-List retained paths and owned temporary paths with deletion proof.
-
-## Required diagrams
-
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
-
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+## Gate
+For each stage complete `<health-command>` → exit `0`, exact metrics within the stage's numeric thresholds for its recorded observation window; `<artifact-check>` → exit `0`, exact expected version/digest; `<recovery-drill>` → exit `0`, required state/data restored and post-recovery health within thresholds. Missing telemetry or failure holds the stage. Record green/total and promotion/rollback decision; no stage advances without evidence.

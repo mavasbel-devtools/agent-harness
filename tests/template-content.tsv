@@ -1,90 +1,94 @@
-path	semantic-marker
-designs/documents/api/cli-contract.md	command syntax
-designs/documents/api/file-format-contract.md	record grammar
-designs/documents/api/graphql-contract.md	nullability
-designs/documents/experience/accessibility.md	WCAG criterion
-designs/documents/experience/component-spec.md	ARIA role
-designs/documents/experience/content-design.md	audience
-designs/documents/experience/design-system.md	semantic alias
-designs/documents/experience/screen-spec.md	focus order
-designs/documents/experience/ui-ux-design.md	user
-designs/documents/foundation/architecture-tree.md	inbound port
-designs/documents/foundation/code-change.md	source path
-designs/documents/foundation/component-design.md	state change
-designs/documents/foundation/data-lifecycle.md	collection source
-designs/documents/foundation/data-model.md	cardinality
-designs/documents/foundation/interface-contract.md	producer
-designs/documents/foundation/non-code-design.md	scope
-designs/documents/foundation/product-tree.md	capability
-designs/documents/foundation/quality-scenarios.md	stimulus
-designs/documents/governance/adr.md	decision driver
-designs/documents/governance/migration.md	cutover checkpoint
-designs/documents/governance/privacy.md	data element
-designs/documents/governance/rfc.md	problem
-designs/documents/governance/security.md	trust boundary
-designs/documents/knowledge/contributing.md	setup
-designs/documents/knowledge/readme.md	purpose
-designs/documents/knowledge/reference-capture.md	verbatim excerpt
-designs/documents/knowledge/research.md	counterevidence
-designs/documents/knowledge/session-record.md	objective
-designs/documents/knowledge/user-guide.md	user goal
-designs/documents/operations/incident-postmortem.md	contributing cause
-designs/documents/operations/issue-root-cause.md	symptom
-designs/documents/operations/operations.md	error budget
-designs/documents/operations/operator-runbook.md	stop condition
-designs/documents/operations/release-notes.md	upgrade action
-designs/documents/quality/e2e-test-design.md	composition root
-designs/documents/quality/mutation-testing.md	mutant operator
-designs/documents/quality/performance.md	arrival rate
-designs/documents/quality/resilience.md	fault
-designs/documents/quality/test-matrix.md	unit test
-designs/documents/quality/test-strategy.md	risk
-designs/scenarios/contracts/api-conformance-cases.md	HTTP method
-designs/scenarios/contracts/contract-test-cases.md	consumer assumption
-designs/scenarios/contracts/graphql-conformance-cases.md	partial error
-designs/scenarios/data/data-integrity-cases.md	constraint
-designs/scenarios/data/migration-cases.md	baseline
-designs/scenarios/experience/accessibility-cases.md	assistive technology
-designs/scenarios/experience/ui-interaction-cases.md	input modality
-designs/scenarios/experience/visual-regression-cases.md	viewport
-designs/scenarios/functional/feature.md	business invariant
-designs/scenarios/functional/scenario-outline.md	parameter
-designs/scenarios/operations/incident-drill-cases.md	incident hypothesis
-designs/scenarios/operations/table-driven-cases.md	input dimension
-designs/scenarios/quality/mutation-killing-cases.md	mutant
-designs/scenarios/quality/performance-cases.md	workload
-designs/scenarios/quality/resilience-cases.md	fault injection
-designs/scenarios/tiers/component-test-cases.md	use case
-designs/scenarios/tiers/e2e-negative-cases.md	invalid action
-designs/scenarios/tiers/e2e-use-case.md	actor
-designs/scenarios/tiers/live-test-cases.md	real service
-designs/scenarios/tiers/unit-test-cases.md	pure function
-designs/scenarios/trust/privacy-cases.md	data-subject event
-designs/scenarios/trust/security-abuse-cases.md	attacker
-plans/controls/baseline.md	scope
-plans/controls/e2e-gate.md	scope
-plans/controls/integration.md	scope
-plans/controls/mutation-gate.md	scope
-plans/controls/plan-change.md	scope
-plans/controls/residue.md	scope
-plans/controls/review-rounds.md	scope
-plans/controls/rollout-and-rollback.md	scope
-plans/controls/session-close.md	scope
-plans/controls/test-and-quality-gates.md	scope
-plans/controls/worktree.md	scope
-plans/delivery-plan.md	scope
-plans/extensions/api-change.md	scope
-plans/extensions/data-migration.md	scope
-plans/extensions/dependency-upgrade.md	scope
-plans/extensions/deprecation-removal.md	scope
-plans/extensions/documentation-only.md	scope
-plans/extensions/feature-delivery.md	scope
-plans/extensions/incident-remediation.md	scope
-plans/extensions/performance-change.md	scope
-plans/extensions/privacy-change.md	scope
-plans/extensions/release-deployment.md	scope
-plans/extensions/research-prototype.md	scope
-plans/extensions/resilience-change.md	scope
-plans/extensions/security-remediation.md	scope
-plans/extensions/ui-ux-delivery.md	scope
-plans/selection-matrix.md	scope
+path	required-semantics
+designs/diagrams/README.md	pair|source and export;rename|base name;scope;15|fifteen;page;recover|failure
+designs/documents/api/cli-contract.md	argument|operand;flag|option;exit;stdout|output stream;stderr|error stream
+designs/documents/api/file-format-contract.md	encod|byte;grammar|record;version;malformed|invalid;partial|atomic
+designs/documents/api/graphql-contract.md	nullab|non null;resolver;authorization|authorisation;complexity|cost;deprecat|evol
+designs/documents/api/graphql-schema.graphql	schema;type query;string;domain;replace
+designs/documents/api/http-api.openapi.yaml	openapi;paths;responses;security;schemas
+designs/documents/api/event-api.asyncapi.yaml	asyncapi;channels;messages;payload;operations;protocol
+designs/documents/experience/accessibility.md	wcag|standard.{0,45}version.{0,25}level;criterion|criteria;assistive;keyboard;exception|remediat|audit finding|unresolved.{0,30}finding
+designs/documents/experience/component-spec.md	prop|input;slot|composition;state;keyboard|focus.{0,40}key|key.{0,40}focus;aria|accessible name|role
+designs/documents/experience/content-design.md	audience;terminology|vocabulary;voice|tone;locali[sz]|translat;error|recovery
+designs/documents/experience/design-system.md	token;semantic;theme;variant|component.{0,25}state;deprecat|contribut
+designs/documents/experience/screen-spec.md	hierarchy|priority;breakpoint|responsive;focus;navigation;loading|empty
+designs/documents/experience/ui-ux-design.md	user|actor;journey|flow;transition|state;recovery|error;usability
+designs/documents/foundation/architecture-tree.md	domain;inbound;outbound;adapter;composition root
+designs/documents/foundation/code-change.md	compatib;regression;source|module;revers|rollback;boundary|scope
+designs/documents/foundation/component-design.md	operation;invariant;state;collaborat|sequence;failure|error
+designs/documents/foundation/data-lifecycle.md	collect|generat|acquisition;purpose|permitted;sharing|recipient;retention;eras|delet|dispos
+designs/documents/foundation/data-model.md	entity|entities;identity|primary key;relationship|cardinality;constraint;owner|write
+designs/documents/foundation/interface-contract.md	producer;consumer;schema;retry|retries;compatib
+designs/documents/foundation/non-code-design.md	artifact|document;process|policy;runtime;revers|rollback;communicat|audience
+designs/documents/foundation/product-tree.md	actor|user;capabilit;outcome;exclusion|out of scope|excluded|non goal;failure|degrad
+designs/documents/foundation/quality-scenarios.md	stimulus;environment;response;measure|metric;threshold
+designs/documents/governance/adr.md	status;context;driver;option|alternative;decision;consequence
+designs/documents/governance/migration.md	source|starting;target;compatib;backfill|transform;cutover;rollback|revers
+designs/documents/governance/privacy.md	purpose;consent|lawful|authority;retention;rights;recipient|sharing
+designs/documents/governance/rfc.md	problem|need|motivat;non goal|exclusion;proposal;alternative;compatib;open question|unresolved
+designs/documents/governance/security.md	asset;trust;threat;control;residual
+designs/documents/knowledge/contributing.md	prerequisite|setup;development|local;review;test|gate;report|issue
+designs/documents/knowledge/readme.md	purpose;prerequisite|requirement;start|install;command;troubleshoot|support
+designs/documents/knowledge/reference-capture.md	url|source;sha|digest;excerpt|verbatim;applicab|limitation;revalidat|refresh
+designs/documents/knowledge/research.md	question;source;method;finding|result;limitation|uncertainty;recommend
+designs/documents/knowledge/session-record.md	phase|status;progress;gate;changed|path;handover|next
+designs/documents/knowledge/user-guide.md	goal;prerequisite;procedure|step;expected|result;recover|support
+designs/documents/operations/incident-postmortem.md	impact;detect;timeline;cause;action;owner
+designs/documents/operations/issue-root-cause.md	symptom|observed;reproduc|reproduction;cause;correction|fix;regression
+designs/documents/operations/operations.md	owner;dependenc;sli|indicator;slo|objective;error budget;alert|escalat
+designs/documents/operations/operator-runbook.md	access|permission;precondition;command;stop;escalat;recover
+designs/documents/operations/release-notes.md	audience|user;change;upgrade;compatib;limitation|known issue;rollback|support
+designs/documents/quality/e2e-test-design.md	composition root;journey;real;isolat;teardown|cleanup|residue
+designs/documents/quality/mutation-testing.md	operator;scope;killed;survived|survivor;no coverage;equivalent
+designs/documents/quality/performance.md	workload;percentile|p95|p99;throughput|arrival;sample|duration;saturation
+designs/documents/quality/resilience.md	fault|failure;blast radius|containment;degrad;recovery;objective|threshold
+designs/documents/quality/test-matrix.md	use case;unit;component;live;e2e;negative
+designs/documents/quality/test-strategy.md	risk;unit;component;live;e2e;oracle|assertion
+designs/scenarios/contracts/api-conformance-cases.md	method;authenticat|credential;authori[sz];status;pagination;schema|specification
+designs/scenarios/contracts/contract-test-cases.md	provider;consumer;schema;compatib;breaking|reject
+designs/scenarios/contracts/graphql-conformance-cases.md	variable;field;authori[sz];null;partial;cost|complexity
+designs/scenarios/data/data-integrity-cases.md	constraint;concurren;corrupt;restore;reconcil
+designs/scenarios/data/migration-cases.md	baseline;forward;rollback;cutover;reconcil|validat
+designs/scenarios/experience/accessibility-cases.md	assistive;criterion|criteria|standard.{0,25}version.{0,15}level;keyboard;interaction|task step|task transcript;conformance|evidence
+designs/scenarios/experience/ui-interaction-cases.md	modality|pointer|touch|keyboard;state;focus;feedback;responsive
+designs/scenarios/experience/visual-regression-cases.md	viewport;reference|baseline;capture;comparison|diff;approval
+designs/scenarios/functional/feature.md	business|rule;example;boundary;acceptance;invariant|outcome|expected.{0,35}(?:state|result)
+designs/scenarios/functional/scenario-outline.md	parameter;example;variant;concrete|instance;expected|outcome
+designs/scenarios/operations/incident-drill-cases.md	hypothesis;role;communicat;detect;mitigat;recover
+designs/scenarios/operations/table-driven-cases.md	input;dimension;partition;boundary;oracle|expected
+designs/scenarios/quality/mutation-killing-cases.md	mutant;input;assertion;kill;survivor|equivalent
+designs/scenarios/quality/performance-cases.md	workload;latency;throughput;resource|saturation;regression
+designs/scenarios/quality/resilience-cases.md	fault;inject;contain;recover;cleanup|restor
+designs/scenarios/tiers/component-test-cases.md	use case;port;fake;failure;observable|result
+designs/scenarios/tiers/e2e-negative-cases.md	invalid;access|denied;timeout;cancel;observable|safe
+designs/scenarios/tiers/e2e-use-case.md	journey|actor;composition root;boundary|cross;assert|expect;restor|cleanup
+designs/scenarios/tiers/live-test-cases.md	real;dependenc|service;credential;isolat;timeout;malformed
+designs/scenarios/tiers/unit-test-cases.md	pure;branch;invariant;boundary;mutat
+designs/scenarios/trust/privacy-cases.md	data subject|synthetic subjects|subject.{0,20}(?:export|deletion)|wrong subject;processing;minimi[sz];disclos|recipient;delet|eras
+designs/scenarios/trust/security-abuse-cases.md	attacker;abuse;control;residual;denied|reject|prevent
+plans/controls/baseline.md	starting|baseline;isolat;failure;command;unchanged|existing|before
+plans/controls/e2e-gate.md	journey;composition root;coverage;branch;mutation
+plans/controls/integration.md	merge;pull request;before|pre integration;after|post integration;user|choice
+plans/controls/mutation-gate.md	killed;timeout;survived;no coverage;equivalent
+plans/controls/plan-change.md	change;approval;digest|sha256;replan|revis;bound|version
+plans/controls/residue.md	artifact;retained|deliverable;origin|owned;absolute;delet
+plans/controls/review-rounds.md	plannotator;decision;finding;clean;round;maximum|limit|at most
+plans/controls/rollout-and-rollback.md	stage;health|signal;abort|stop|hold|held;rollback;owner|operator
+plans/controls/session-close.md	status;changed|path;retained;open|unresolved;handover
+plans/controls/test-and-quality-gates.md	unit;component;live;e2e;coverage;mutation;granularity
+plans/controls/worktree.md	branch;worktree;absolute|path;handover;remov|cleanup
+plans/delivery-plan.md	approval;digest|sha256;step;dependenc;delegat;retained;rollback|recover
+plans/extensions/api-change.md	producer|provider;consumer;compatib;contract;version|deprecat
+plans/extensions/data-migration.md	source|starting;target;backfill|transform;cutover;reconcil;rollback
+plans/extensions/dependency-upgrade.md	version;compatib;transitive|lockfile|lock file;upgrad;rollback|downgrad
+plans/extensions/deprecation-removal.md	usage|consumer;deprecat;replacement|migration;remov;compatib|notice
+plans/extensions/documentation-only.md	accuracy|fact;source|reference;link;runtime;exempt|not applicable|meaningless
+plans/extensions/feature-delivery.md	capabilit|feature;use case;port|adapter;unit;component;live;e2e
+plans/extensions/incident-remediation.md	incident;cause;action;regression;owner;prevent
+plans/extensions/performance-change.md	workload;latency|percentile;throughput|resource;budget|threshold;baseline
+plans/extensions/privacy-change.md	processing;purpose|consent|authority;retention;rights|subject;eras|delet
+plans/extensions/release-deployment.md	release;version|artifact;environment;deploy;health;rollback
+plans/extensions/research-prototype.md	hypothesis;experiment;source|evidence;uncertainty|limitation|inconclusive|bounded finding;dispos|retain|decision
+plans/extensions/resilience-change.md	fault;blast radius|contain;degrad;recover;inject|exercise
+plans/extensions/security-remediation.md	threat|vulnerability;exploit|abuse;control;residual;regression|verification
+plans/extensions/ui-ux-delivery.md	interaction;accessibility|accessible;responsive|viewport;state;usability|user
+plans/selection-matrix.md	evidence;artifact;exclusion|excluded;scenario;plan;diagram

@@ -1,31 +1,33 @@
-# E2E Test Design
+# End-to-end use-case proof
 
-## Measurement design
+Prove the user's outcome through the real composition root and real dependency boundaries.
 
-| Scenario | Workload or fault | Instrument | Population | Pass threshold |
+## E2E trigger and journey
+
+Select for each new/changed product use case or composition-root behavior. Name actor, capability, scenario identity, real runtime entry point, observable success, data state, supported environment matrix, and out-of-scope journeys. Link unit/component/live evidence; E2E is written and run last.
+
+## Environment contract
+
+Name the actual composition root and dependencies, provisioning source, synthetic dataset, identity roles, endpoint/version evidence, readiness probe, isolated namespace, deterministic clocks/seeds, and teardown ownership. State credential locations without values. No port fakes or hidden bypasses in this tier.
+
+## Journey script
+
+| Step | Actor action/input | Expected external response | Durable effect | Evidence capture |
 |---|---|---|---|---|
-| <scenario> | <profile> | <tool/metric> | <sample> | <threshold> |
+| <step> | <literal fixture/action> | <observable result> | <state> | <trace/screenshot/query> |
 
-## Result record
-
-| Run | Baseline | Observed | Variance | Decision |
-|---|---|---|---|---|
-| <id> | <value> | <value> | <value> | <pass/fail> |
-
-## Regression response
-
-State owner, corrective test, and retest condition.
+Define polling deadline, terminal assertions, cleanup, and failure evidence. Cover invalid input, missing access, malformed dependency response, dependency outage, boundary, timeout, and cancellation with observable state preservation/recovery.
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
 
-## Traceability
+Create a **sequence** main diagram per use case from actor through real entry adapter, core, outbound adapters, and dependencies, including negative branches. Add a **context** diagram for provisioned services and evidence collection. Apply AGENTS.md section 8.4 naming/storage, exports, embeds, inventory, and gates.
 
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+## Independent E2E gates
 
-## Completion gate
+Bind real provision/readiness, E2E, E2E-only coverage, E2E-only mutation, granularity, and teardown commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, source scope, expected exit/output, and baseline/result. Require exit 0, all journey/negative assertions passing, 100% line/branch coverage including unloaded assigned files, and 100% mutation under AGENTS.md section 6. Teardown must prove owned resources absent. Missing commands block execution until implemented. Record section 8.4 diagram gates.
 
-`<artifact-specific command or review>` proves the record is complete.
+## Negative requirements
+
+No passing from mocked integration, swallowed timeout, unconditional retry, leaked test resources, or another tier's coverage. A failed journey must preserve diagnostics without secrets. Retain run evidence, unverified environments/owners, review verdict, and final Diagrams table.

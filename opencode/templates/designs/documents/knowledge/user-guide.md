@@ -1,31 +1,33 @@
-# User Guide
+# Task-oriented user guide design
 
-## Audience and purpose
+Enable a user to complete a supported task and recover when its expected result does not occur.
 
-State the reader, task, and scope.
+## Guide selection and task
 
-## Authoritative content
+Select when users need a new or changed task procedure. Name audience/prior knowledge, goal, supported product versions/platforms, prerequisites/access, journey authority, guide destination, and out-of-scope tasks. Keep product behavior in its contract; this guide explains how to use it.
 
-Provide the procedure, evidence, or reference record appropriate to this artifact.
+## Task walkthrough
 
-## Worked example
+For each task, provide starting state, safe sample input, exact action, visible expected result, and next step. Introduce terms where used, show one complete worked example, and distinguish mandatory actions from options. Verify screenshots and UI labels against the actual version.
 
-Show an input, action, expected result, and recovery.
+## Recovery paths
 
-## Maintenance
+| Observable problem | Safe diagnostic step | User recovery | When to stop | Support evidence to collect |
+|---|---|---|---|---|
+| <symptom> | <action> | <steps> | <condition> | <redacted evidence> |
 
-State owner, review trigger, and source links.
+Explain cancellation, undo limits, data retention, permission requests, and irreversible confirmation before the relevant action. Provide accessible alternatives for interactions and text equivalents for screenshots.
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
 
-## Traceability
+Create a **flowchart** main diagram of the task from prerequisites through decisions, success, cancellation, and recovery. Add a **state** diagram when users must understand persisted statuses. Apply AGENTS.md section 8.4 source/export, design-directory storage, embeds, inventory, and gates.
 
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+## Walkthrough validation gates
 
-## Completion gate
+Bind actual task-smoke/E2E and guide-link/example checks to inspected project definitions. Record absolute working directory, exact command, definition path:line, supported environment, example fixtures, expected exit/output. Require exit 0, worked example reproduces the stated result, recovery cases pass, and all links/screenshots match the declared version. Missing checks block validated-guide claims until implemented. Record section 8.4 diagram gates.
 
-`<artifact-specific command or review>` proves the record is complete.
+## Negative requirements
+
+No unsupported feature promise, secret/personal data in examples, inaccessible image-only instruction, or instruction to repeat a destructive action. Exercise invalid input, missing access, unavailable dependency, timeout, and cancellation. Retain tester observations, open verifiers, review verdict, and final Diagrams table.

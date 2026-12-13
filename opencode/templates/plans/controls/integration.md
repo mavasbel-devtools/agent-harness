@@ -1,32 +1,23 @@
-# Integration
+# Integration control
 
-## Preconditions
+Use after a green final gate to present merge or pull-request options. Only the main session integrates after the user's choice; do not assume the target branch is named `main`.
 
-List base revision, required artifacts, and stop conditions.
+## Integration decision
+| Method | Source branch | Target | Commit/PR | Approval | Rollback point |
+|---|---|---|---|---|---|
+| merge / PR | <branch> | <verified target ref> | <id> | <user choice source> | <commit/tag> |
 
-## Steps
+## Pre-integration proof
+Record clean worktree, final gate results, changed-path inventory, and no unrelated modifications.
 
-1. `<action>`; prove `<gate>`; on failure `<safe action>`.
-2. `<action>`; prove `<gate>`; on failure `<safe action>`.
+## Post-integration proof
+Run the whole gate on the target, verify installed artifacts where applicable, and record the exact target HEAD.
 
-## Rollback
+## Conflict and rollback handling
+Record exact integration commands, protected/unrelated paths, before/after HEAD, installation/configuration changes and inverse commands. Conflict, dirty target, missing user choice or post-integration failure stops promotion. Main session resolves or aborts only the owned integration after authorization; do not reset foreign work. For an already shared commit, propose an explicit revert/recovery action and get authorization. Re-run the target Whole gate and source/installed/configuration checks after recovery; a PR is not a claim of merged target verification.
 
-State trigger, authority, exact reversal, and verification.
+## Required diagram
+Create a **plan** diagram showing source verification, user choice, merge/PR, target gate and rollback/hold. Source/SVG live in `docs/design/`; use AGENTS section 8.4 naming, max-15/zoom links, embeds, Diagrams table and export/link/box gates.
 
-## Residue
-
-List retained paths and owned temporary paths with deletion proof.
-
-## Required diagrams
-
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
-
-## Traceability
-
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
-
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+## Gate
+`<pre-integration-check>` → exit `0`, unrelated/ambiguous changes `0`, final gates green; `<choice-check>` → exit `0`, recorded user choice matches action. Run each target Whole-gate command with its recorded expected exit/output; `<target-identity-check>` → exit `0`, HEAD equals recorded target result. Record green/total; missing access or any new failure blocks closure.

@@ -1,33 +1,43 @@
-# Accessibility Cases
+# Accessibility cases
 
-## User flow
+Prove users can perceive, operate and recover from a task using the project's supported input and assistive modes.
 
-`<entry> → <action> → <feedback> → <success or recovery>`
+## Selection trigger and evaluation contract
 
-## States
+Select for user-facing controls, content structure, focus, errors or layout changes. Bind absolute accessibility requirements, target standard/version/level, design tokens, supported browser/assistive-technology matrix and manual test method. Example task is subscribing to a newsletter using a synthetic address; this is an evaluation script, not a conformance claim or invented standard threshold.
 
-| State | Visible content | Keyboard behavior | Assistive behavior | Exit |
-|---|---|---|---|---|
-| <state> | <content> | <keys> | <announcement> | <transition> |
+## Task transcript and observations
 
-## Responsive and inclusive behavior
+| Task step | Keyboard-only observation required | Assistive observation required | Failure condition |
+|---|---|---|---|
+| Reach signup section | Logical traversal reaches email and Subscribe; focus visible | Section and field have meaningful names | Hidden or unreachable control |
+| Enter valid synthetic address and submit | No pointer required; focus remains meaningful | Pending feedback exposed; success announced once | Silent completion or duplicate announcement |
+| Submit empty/invalid address | Correction reachable without restarting | Field identified as invalid; error linked to the field | Color-only error or unassociated message |
+| Correct and resubmit | Previous input retained and editable | Error clears and success is understandable | Stale error or trapped focus |
+| Trigger dependency failure | Retry reachable; no keyboard trap | Failure explained without internal details | False success or inaccessible recovery |
 
-Define breakpoint, zoom, contrast, motion, and localization behavior.
+## Criterion-to-interaction evidence
 
-## Evaluation
+For each applicable criterion in the selected standard, bind its exact identifier, authoritative URL, tested interaction, supported environment and pass/fail evidence. Name/role/value criteria map to locating and operating the email field and Subscribe control; keyboard/focus criteria map to the full task and retry traversal; error-identification criteria map to invalid submission and correction. Record the actual association and focus observations, not merely that an automated scan passed. A deliberately removed accessible label in an isolated negative fixture must fail the name/role/value evaluation while the approved component passes. Any failed criterion gets a remediation owner and a retest interaction; it remains open until that same evidence passes.
 
-State the task, participants or test method, success measure, and findings.
+## Required data, fixtures and oracles
+
+Use synthetic valid/invalid addresses, delayed success and failure responses, accessible-name/relationship snapshots and an independently verified subscription inventory. Record actual keyboard sequence, focus order, spoken output and task result for each supported environment. Bind exact expected labels and feedback from approved copy; allow platform-specific speech only under a documented equivalence rule. Automated checks complement, not replace, manual keyboard and assistive evaluation.
+
+## Responsive and inclusive evaluation
+
+Bind numeric zoom/reflow, contrast, target-size and motion thresholds to the chosen requirement source; they are unknown until supplied. Test the approved narrow width and zoom settings, long localized labels, contrast modes and reduced motion. Record measured contrast values, clipping/overlap, order changes and whether essential status remains available without animation. Positive: complete and confirm one subscription. Negative: invalid input and dependency failure remain operable with no unintended subscription.
+
+## Isolation and cleanup
+
+Use a fresh browser profile and run-owned address namespace; avoid real email delivery. Restore zoom, motion and contrast settings, cancel pending requests and delete owned subscriptions. Cleanup proves zero pending requests and owned subscriptions and restored profile settings. Keep sanitized observations, never participant personal details.
 
 ## Required diagrams
 
-Create the diagram types named by this artifact’s selected case; store source and SVG export beside the document. Record `none` with reason only when no diagram conveys additional information.
+Require `Flowchart: accessible signup recovery` with entry, named email field, validation, submitting, success and correctable error; annotate focus destination and announcement at each outcome. A screenshot is supporting evidence, not a substitute diagram kind. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one file per diagram, 15-box limit, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
 
-## Traceability
+## Project-command bindings and binary gates
 
-| Source | Fact used | Review |
-|---|---|---|
-| <path or URL> | <fact> | <reviewer> |
+The accessibility owner binds exact automated evaluation, task-runner, inventory and cleanup commands with absolute working directories, environment selectors and report paths. Manual rows bind a named reviewer, scripted procedure, evidence path and an exact report-verifier command; manual review is not an executable placeholder. Commands and numeric targets are **unbound**. Pass requires all task observations in every supported environment, zero violated selected requirements, measured values within bound limits, complete signed manual evidence, exactly one subscription on positive flow, zero on rejected flows and cleanup counts 0; report verifiers exit 0. An automated-only run cannot close unperformed manual rows.
 
-## Completion gate
-
-`<artifact-specific command or review>` proves the record is complete.
+Bind section 8.4 concrete checks: fresh SVG/source count 1, target checks exit 0, box check `ok`. Template documentation has no runtime coverage/mutation run; changed UI retains its code gates.

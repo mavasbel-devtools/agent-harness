@@ -1,90 +1,94 @@
-path	required-headings
-designs/documents/api/cli-contract.md	Command grammar;Arguments flags and precedence;Output streams and exit statuses;Scripting and shell safety;Required diagrams
-designs/documents/api/file-format-contract.md	Physical encoding and grammar;Version and canonicalization;Malformed input diagnostics;Partial-write and recovery;Required diagrams
-designs/documents/api/graphql-contract.md	Client use cases;Type field and resolver policy;Nullability and error behavior;Complexity batching and evolution;Required diagrams
-designs/documents/experience/accessibility.md	Conformance target and scope;WCAG success-criterion evidence;Assistive-technology matrix;Exceptions and remediation;Required diagrams
-designs/documents/experience/component-spec.md	Public props and slots;Visual interaction states;Keyboard and assistive semantics;Composition constraints;Required diagrams
-designs/documents/experience/content-design.md	Audience and intent;Terminology and voice;Localization and inclusive language;Empty error and recovery copy;Required diagrams
-designs/documents/experience/design-system.md	Token taxonomy;Semantic roles and themes;Component variants and states;Contribution and deprecation;Required diagrams
-designs/documents/experience/screen-spec.md	Information hierarchy;Layout and responsive breakpoints;Navigation and focus order;Empty loading and error states;Required diagrams
-designs/documents/experience/ui-ux-design.md	Users and jobs to be done;User flows and state transitions;Interaction and error recovery;Usability evaluation;Required diagrams
-designs/documents/foundation/architecture-tree.md	Architecture nodes;Port and adapter map;Dependency rules;Composition root;Required diagrams
-designs/documents/foundation/code-change.md	Change surface;Compatibility obligations;Regression controls;Reversal procedure;Required diagrams
-designs/documents/foundation/component-design.md	Operation contracts;State invariants;Collaboration sequence;Failure semantics;Required diagrams
-designs/documents/foundation/data-lifecycle.md	Collection and generation;Permitted use and sharing;Retention and disposal;Restore and erasure proof;Required diagrams
-designs/documents/foundation/data-model.md	Entity dictionary;Identity and relationships;Integrity constraints;Ownership and write rules;Required diagrams
-designs/documents/foundation/interface-contract.md	Producer and consumer roles;Message or request schema;Error and retry semantics;Compatibility policy;Required diagrams
-designs/documents/foundation/non-code-design.md	Affected artifacts;Process or policy change;No-runtime-change proof;Reversal and communication;Required diagrams
-designs/documents/foundation/product-tree.md	Actors and jobs;Capability hierarchy;Outcome measures;Explicit exclusions;Required diagrams
-designs/documents/foundation/quality-scenarios.md	Quality attribute scenario;Stimulus and environment;Measured response;Threshold and observation method;Required diagrams
-designs/documents/governance/adr.md	Decision metadata;Context and decision drivers;Considered options;Decision outcome and confirmation;Required diagrams
-designs/documents/governance/migration.md	Starting and target states;Compatibility window;Backfill and cutover;Rollback and reconciliation;Required diagrams
-designs/documents/governance/privacy.md	Processing inventory;Purpose authority and consent;Sharing retention and individual rights;Privacy-risk treatment;Required diagrams
-designs/documents/governance/rfc.md	Problem and non-goals;Detailed proposal;Alternatives and compatibility;Rollout and open questions;Required diagrams
-designs/documents/governance/security.md	Assets and trust boundaries;Threat and abuse analysis;Controls and residual risk;Security verification;Required diagrams
-designs/documents/knowledge/contributing.md	Contribution prerequisites;Local development workflow;Quality gates and review;Issue and security reporting;Required diagrams
-designs/documents/knowledge/readme.md	Purpose and supported use;Prerequisites and quick start;Commands and architecture map;Troubleshooting and support;Required diagrams
-designs/documents/knowledge/reference-capture.md	Source identity and digest;Verbatim fact or excerpt;Applicability and limitations;Revalidation trigger;Required diagrams
-designs/documents/knowledge/research.md	Research question and scope;Source selection and provenance;Method and findings;Limitations and recommendation;Required diagrams
-designs/documents/knowledge/session-record.md	Objective and scope;Current state and evidence;Decisions and changed paths;Open work and handover;Required diagrams
-designs/documents/knowledge/user-guide.md	User goal and prerequisites;Task procedure;Expected result and validation;Recovery and support;Required diagrams
-designs/documents/operations/incident-postmortem.md	Impact and detection;Factual timeline;Contributing causes;Blameless action items;Required diagrams
-designs/documents/operations/issue-root-cause.md	Observed failure;Causal chain and evidence;Correction and regression test;Preventive control;Required diagrams
-designs/documents/operations/operations.md	Service ownership and dependencies;SLI SLO and error budget;Alert policy and escalation;Capacity and maintenance;Required diagrams
-designs/documents/operations/operator-runbook.md	Preconditions and access;Safe command procedure;Expected signals and stop conditions;Escalation and recovery;Required diagrams
-designs/documents/operations/release-notes.md	Audience-facing changes;Upgrade and compatibility action;Known limitations;Support and rollback route;Required diagrams
-designs/documents/quality/e2e-test-design.md	Composition-root boundary;Journey environment and identity;Real-dependency isolation;Teardown and residue proof;Required diagrams
-designs/documents/quality/mutation-testing.md	Mutation scope;Score calculation;Survivor triage;Killing-test record;Required diagrams
-designs/documents/quality/performance.md	Critical workload model;SLIs and percentile targets;Load generation and sample size;Saturation and regression decision;Required diagrams
-designs/documents/quality/resilience.md	Failure hypothesis;Fault injection and blast radius;Degraded-mode behavior;Recovery objectives and exercise;Required diagrams
-designs/documents/quality/test-matrix.md	Use-case to suite map;Positive and negative coverage;Port and dependency matrix;Gap ownership;Required diagrams
-designs/documents/quality/test-strategy.md	Risk model;Test-level responsibilities;Fixture and oracle strategy;Exit criteria;Required diagrams
-designs/scenarios/contracts/api-conformance-cases.md	Protocol request matrix;Authentication and authorization;Status error and pagination;Specification conformance;Required diagrams
-designs/scenarios/contracts/contract-test-cases.md	Provider assumptions;Consumer expectations;Schema compatibility;Breaking-change rejection;Required diagrams
-designs/scenarios/contracts/graphql-conformance-cases.md	Document and variable validation;Field authorization;Null and partial-error behavior;Complexity and deprecation;Required diagrams
-designs/scenarios/data/data-integrity-cases.md	Constraint preservation;Concurrent update behavior;Corruption detection;Restore and reconciliation;Required diagrams
-designs/scenarios/data/migration-cases.md	Pre-migration baseline;Forward transition;Rollback transition;Post-cutover validation;Required diagrams
-designs/scenarios/experience/accessibility-cases.md	User and assistive technology;Success criterion;Interaction path;Conformance evidence;Required diagrams
-designs/scenarios/experience/ui-interaction-cases.md	Input modality;State transition;Feedback and recovery;Responsive behavior;Required diagrams
-designs/scenarios/experience/visual-regression-cases.md	Reference viewport;Visual invariant;Capture comparison;Intentional-change approval;Required diagrams
-designs/scenarios/functional/feature.md	Business rule;Example mapping;Boundary examples;Acceptance evidence;Required diagrams
-designs/scenarios/functional/scenario-outline.md	Scenario parameters;Examples table;Rule variants;Concrete instance;Required diagrams
-designs/scenarios/operations/incident-drill-cases.md	Incident hypothesis;Roles and communications;Detection mitigation recovery;Learning action;Required diagrams
-designs/scenarios/operations/table-driven-cases.md	Input dimensions;Equivalence partitions;Boundary matrix;Expected oracle;Required diagrams
-designs/scenarios/quality/mutation-killing-cases.md	Mutant hypothesis;Distinguishing input;Killing assertion;Survivor disposition;Required diagrams
-designs/scenarios/quality/performance-cases.md	Workload profile;Latency and throughput oracle;Resource saturation;Regression comparison;Required diagrams
-designs/scenarios/quality/resilience-cases.md	Injected fault;Expected containment;Recovery observation;Drill cleanup;Required diagrams
-designs/scenarios/tiers/component-test-cases.md	Use-case orchestration;Port fake behavior;Dependency failure handling;Observable result;Required diagrams
-designs/scenarios/tiers/e2e-negative-cases.md	Invalid user action;Denied or missing access;Timeout cancellation and retry;Safe observable failure;Required diagrams
-designs/scenarios/tiers/e2e-use-case.md	User journey;Composition-root setup;Cross-boundary assertions;Environment restoration;Required diagrams
-designs/scenarios/tiers/live-test-cases.md	Real dependency contract;Credential and environment isolation;Timeout and malformed response;Cleanup confirmation;Required diagrams
-designs/scenarios/tiers/unit-test-cases.md	Pure behavior;Branch and invariant cases;Invalid and boundary inputs;Mutation-killing evidence;Required diagrams
-designs/scenarios/trust/privacy-cases.md	Data-subject event;Processing constraint;Expected minimization;Disclosure or deletion proof;Required diagrams
-designs/scenarios/trust/security-abuse-cases.md	Attacker capability;Abuse path;Expected control;Residual-abuse evidence;Required diagrams
-plans/controls/baseline.md	Starting-state inventory;Whole-gate command;Unchanged-state proof;Baseline failure stop;Required diagrams
-plans/controls/e2e-gate.md	Real composition-root scope;Journey and negative-case matrix;Coverage and mutation requirement;Environment cleanup proof;Required diagrams
-plans/controls/integration.md	Integration choice;Merge or pull-request procedure;Post-integration verification;Rollback boundary;Required diagrams
-plans/controls/mutation-gate.md	Mutation scope hash;Score calculation and threshold;Survivor resolution;Report retention;Required diagrams
-plans/controls/plan-change.md	Change classification;Affected decisions and scenarios;Reapproval procedure;Digest replacement;Required diagrams
-plans/controls/residue.md	Owned temporary artifacts;Retained deliverables;Deletion ownership proof;Unclassified-residue gate;Required diagrams
-plans/controls/review-rounds.md	Review scope and privacy;Finding classification;Clean-review criteria;Approval record;Required diagrams
-plans/controls/rollout-and-rollback.md	Rollout stages;Health decision thresholds;Rollback trigger and authority;Post-rollback verification;Required diagrams
-plans/controls/session-close.md	Final status;Gate evidence;Changed retained and deleted paths;Open-work handover;Required diagrams
-plans/controls/test-and-quality-gates.md	Tier obligations;Coverage scope;Mutation obligations;Scenario-granularity report;Required diagrams
-plans/controls/worktree.md	Branch and base;Writable and protected scope;Worktree verification;Removal ownership proof;Required diagrams
-plans/delivery-plan.md	Request and bounded outcome;Selected design artifacts;Executable step contracts;Integration rollback and residue;Required diagrams
-plans/extensions/api-change.md	Contract delta;Compatibility classification;Consumer migration;Deprecation removal gate;Required diagrams
-plans/extensions/data-migration.md	Data transition;Backfill and validation;Cutover sequence;Reversal boundary;Required diagrams
-plans/extensions/dependency-upgrade.md	Version delta;Compatibility and security review;Upgrade test matrix;Rollback version;Required diagrams
-plans/extensions/deprecation-removal.md	Deprecation notice;Usage inventory;Removal criteria;Consumer verification;Required diagrams
-plans/extensions/documentation-only.md	Documentation outcome;Accuracy sources;Link and example validation;No-runtime-change proof;Required diagrams
-plans/extensions/feature-delivery.md	User outcome;Capability and architecture impact;Scenario completion;Release evidence;Required diagrams
-plans/extensions/incident-remediation.md	Incident learning;Corrective scope;Regression drill;Action closure;Required diagrams
-plans/extensions/performance-change.md	Performance hypothesis;Benchmark delta;Threshold decision;Capacity consequence;Required diagrams
-plans/extensions/privacy-change.md	Processing delta;Notice and consent effect;Privacy-risk review;Data-subject verification;Required diagrams
-plans/extensions/release-deployment.md	Release artifact;Environment sequence;Health checks;Rollback rehearsal;Required diagrams
-plans/extensions/research-prototype.md	Research hypothesis;Prototype boundary;Measurement result;Adoption or disposal decision;Required diagrams
-plans/extensions/resilience-change.md	Failure model;Degraded-mode change;Recovery exercise;Residual-risk acceptance;Required diagrams
-plans/extensions/security-remediation.md	Vulnerability or threat;Control change;Exploit-regression proof;Residual exposure;Required diagrams
-plans/extensions/ui-ux-delivery.md	User-flow delta;Design and accessibility review;Interaction validation;Visual release evidence;Required diagrams
-plans/selection-matrix.md	Change evidence;Mandatory and conditional artifacts;Destination rules;Selection completeness check;Required diagrams
+path	artifacts	gate	negative	diagram
+designs/diagrams/README.md	drawio;svg;template	check|test|validat|before embedding;export	page;15|fifteen	source;svg;export
+designs/documents/api/cli-contract.md	exit;argument|operand;output	command|check|validat|verif|test;expect|pass|criterion|criteria|exit	invalid|unknown|fail|reject	sequence|flowchart;source;svg
+designs/documents/api/file-format-contract.md	record|grammar;version;diagnostic|error	command|check|validat|verif|test;expect|pass|criterion|criteria|exit	malformed|partial|corrupt|invalid	data model|state|flowchart;source;svg
+designs/documents/api/graphql-contract.md	schema;resolver;error	command|check|validat|verif|test;expect|pass|criterion|criteria|exit	null|denied|invalid|reject	sequence|data model;source;svg
+designs/documents/api/graphql-schema.graphql	schema;type query	query;placeholder|replace	-	-
+designs/documents/api/http-api.openapi.yaml	info;paths;components	operationid;responses	-	-
+designs/documents/api/event-api.asyncapi.yaml	info;channels;components	action;payload;required	additionalproperties false	-
+designs/documents/experience/accessibility.md	criterion|criteria;assistive;remediat|audit finding|unresolved.{0,30}finding	command|check|validat|verif|test;expect|pass|evidence	fail|exception|inaccessible|blocked	(?:user flow|flowchart).{0,180}(?:keyboard|assistive|navigation)|wireframe.{0,180}(?:focus|reading order);source;svg
+designs/documents/experience/component-spec.md	prop|input;state;role|name	command|check|validat|verif|test;expect|pass|evidence	disabled|invalid|error	component library|state;source;svg
+designs/documents/experience/content-design.md	copy;terminology|vocabulary;locale|locali[sz]|translat	command|check|validat|verif|test;expect|pass|evidence	error|empty|recovery	(?:user flow|flowchart|wireframe).{0,180}(?:message|copy|recovery);source;svg
+designs/documents/experience/design-system.md	token;theme;component	command|check|validat|verif|test;expect|pass|evidence	invalid|contrast|deprecat|fail	(?:component library|architecture|data model).{0,180}(?:token|primitive|semantic);source;svg
+designs/documents/experience/screen-spec.md	layout;focus;state	command|check|validat|verif|test;expect|pass|evidence	empty|loading|error	wireframe;source;svg
+designs/documents/experience/ui-ux-design.md	journey|flow;interaction;usability	command|check|validat|verif|test;expect|pass|evidence	failure|error|recovery	user flow|wireframe;source;svg
+designs/documents/foundation/architecture-tree.md	node;port;adapter	command|check|validat|verif|test;expect|pass|evidence	violation|fail|forbidden|reject|negative	architecture;source;svg
+designs/documents/foundation/code-change.md	path;compatib;regression	command|check|validat|verif|test;expect|pass|evidence	rollback|revers|fail	architecture|sequence;source;svg
+designs/documents/foundation/component-design.md	operation;invariant;sequence	command|check|validat|verif|test;expect|pass|evidence	failure|error|timeout	component|class|sequence;source;svg
+designs/documents/foundation/data-lifecycle.md	retention;eras|delet;sharing|recipient	command|check|validat|verif|test;expect|pass|evidence	fail|unauthori|denied|restore	data model|flowchart|state;source;svg
+designs/documents/foundation/data-model.md	entity|entities;constraint;relationship	command|check|validat|verif|test;expect|pass|evidence	invalid|conflict|corrupt|reject	data model;source;svg
+designs/documents/foundation/interface-contract.md	schema;compatib;retry|retries	command|check|validat|verif|test;expect|pass|evidence	error|timeout|invalid	sequence;source;svg
+designs/documents/foundation/non-code-design.md	artifact|document;policy|process;runtime	command|check|validat|verif|test;expect|pass|evidence	rollback|revers|incorrect|fail	flowchart|context;source;svg
+designs/documents/foundation/product-tree.md	capabilit;outcome;exclusion|out of scope|excluded|non goal	command|check|validat|verif|test;expect|pass|evidence	failure|degrad|negative	product tree;source;svg
+designs/documents/foundation/quality-scenarios.md	stimulus;response;threshold	command|check|validat|verif|test;expect|pass|evidence	fail|negative|boundary|exceed	sequence|flowchart;source;svg
+designs/documents/governance/adr.md	option|alternative;decision;consequence	command|check|validat|verif|confirm;expect|pass|evidence	reject|risk|revers|fail	context|architecture;source;svg
+designs/documents/governance/migration.md	cutover;backfill|transform;reconcil	command|check|validat|verif|test;expect|pass|evidence	rollback|corrupt|partial	state|data model|flowchart;source;svg
+designs/documents/governance/privacy.md	purpose;rights;retention	command|check|validat|verif|test;expect|pass|evidence	unauthori|risk|denied|failure	data model|flowchart;source;svg
+designs/documents/governance/rfc.md	proposal;alternative;rollout	command|check|validat|verif|test;expect|pass|evidence	risk|failure|rollback	context|architecture|sequence;source;svg
+designs/documents/governance/security.md	threat;control;residual	command|check|validat|verif|test;expect|pass|evidence	abuse|denied|reject	threat model;source;svg
+designs/documents/knowledge/contributing.md	setup|prerequisite;command;review	command|check|validat|verif|test;expect|pass|evidence	failure|error|reject|security	flowchart|context;source;svg
+designs/documents/knowledge/readme.md	command;prerequisite|requirement;support	command|check|validat|verif|test;expect|pass|evidence	troubleshoot|failure|error	context|architecture;source;svg
+designs/documents/knowledge/reference-capture.md	url|source;sha|digest;excerpt|verbatim	command|check|validat|verif;expect|pass|evidence|digest	stale|limitation|unverified|mismatch	context|flowchart;source;svg
+designs/documents/knowledge/research.md	source;finding|result;recommend	command|check|validat|verif|reproduc;expect|pass|evidence	counterevidence|limitation|uncertain	context|flowchart;source;svg
+designs/documents/knowledge/session-record.md	status|phase;changed|path;handover	command|check|validat|verif|gate;expect|pass|evidence|result	blocked|failure|open	flowchart|state;source;svg
+designs/documents/knowledge/user-guide.md	goal;procedure|step;recovery|support	command|check|validat|verif|test;expect|pass|evidence|result	failure|error|recover	user flow|flowchart;source;svg
+designs/documents/operations/incident-postmortem.md	timeline;cause;action;owner	command|check|validat|verif|test;expect|pass|evidence	failure|impact|recurr	sequence|flowchart;source;svg
+designs/documents/operations/issue-root-cause.md	reproduc|reproduction;cause;regression	command|check|validat|verif|test;expect|pass|evidence	failure|symptom|error	sequence|flowchart;source;svg
+designs/documents/operations/operations.md	indicator|sli;objective|slo;alert	command|check|validat|verif|test;expect|pass|threshold|evidence	outage|failure|breach|degrad	deployment|context;source;svg
+designs/documents/operations/operator-runbook.md	precondition;command;stop	command|check|validat|verif|test;expect|pass|signal	failure|escalat|recover	flowchart|sequence;source;svg
+designs/documents/operations/release-notes.md	change;upgrade;limitation|known issue	command|check|validat|verif|test;expect|pass|evidence	rollback|failure|known issue	flowchart|context;source;svg
+designs/documents/quality/e2e-test-design.md	journey;composition root;teardown|cleanup	command|check|validat|verif|test;expect|pass|evidence	negative|invalid|denied	sequence;source;svg
+designs/documents/quality/mutation-testing.md	operator;score;survivor	command|check|validat|verif|test;expect|pass|100|evidence	survived|no coverage|equivalent	flowchart;source;svg
+designs/documents/quality/performance.md	workload;percentile|p95|p99;sample|duration	command|check|validat|verif|test;expect|pass|threshold|evidence	saturation|regression|overload	deployment|sequence|flowchart;source;svg
+designs/documents/quality/resilience.md	fault;blast radius|containment;recovery	command|check|validat|verif|test;expect|pass|threshold|evidence	failure|degrad|timeout	state|deployment|sequence;source;svg
+designs/documents/quality/test-matrix.md	use case;suite;gap	command|check|validat|verif|test;expect|pass|evidence	negative;missing|gap	architecture|flowchart;source;svg
+designs/documents/quality/test-strategy.md	risk;fixture;oracle|assertion	command|check|validat|verif|test;expect|pass|criteria|evidence	negative|failure|invalid	architecture|flowchart;source;svg
+designs/scenarios/contracts/api-conformance-cases.md	request;response;schema	command|check|validat|verif|test;expect|assert|pass|evidence	invalid|unauthori|denied|malformed	sequence;source;svg
+designs/scenarios/contracts/contract-test-cases.md	provider;consumer;schema	command|check|validat|verif|test;expect|assert|pass|evidence	breaking|invalid|reject	sequence;source;svg
+designs/scenarios/contracts/graphql-conformance-cases.md	document|query;variable;error	command|check|validat|verif|test;expect|assert|pass|evidence	denied|invalid|reject	sequence;source;svg
+designs/scenarios/data/data-integrity-cases.md	constraint;concurren;reconcil	command|check|validat|verif|test;expect|assert|pass|evidence	corrupt|conflict|invalid	data model|state;source;svg
+designs/scenarios/data/migration-cases.md	baseline;forward;rollback	command|check|validat|verif|test;expect|assert|pass|evidence	partial|fail|corrupt	state|flowchart;source;svg
+designs/scenarios/experience/accessibility-cases.md	criterion|criteria|standard.{0,25}version.{0,15}level;assistive;interaction|task step|task transcript	command|check|validat|verif|test;expect|assert|pass|evidence	fail|blocked|inaccessible|negative	(?:user flow|flowchart).{0,180}(?:focus|accessible|keyboard|assistive)|wireframe.{0,180}(?:focus|reading order);source;svg
+designs/scenarios/experience/ui-interaction-cases.md	state;input;feedback	command|check|validat|verif|test;expect|assert|pass|evidence	invalid|error|cancel|negative	state|user flow;source;svg
+designs/scenarios/experience/visual-regression-cases.md	viewport;capture;comparison|diff	command|check|validat|verif|test;expect|assert|pass|evidence	mismatch|unexpected|reject|negative	flowchart.{0,180}(?:baseline|capture|comparison)|wireframe.{0,180}(?:viewport|visual|layout);source;svg
+designs/scenarios/functional/feature.md	rule;example;acceptance	command|check|validat|verif|test;expect|assert|pass|evidence	negative|invalid|boundary|reject	user flow|sequence;source;svg
+designs/scenarios/functional/scenario-outline.md	parameter;example;instance|concrete	command|check|validat|verif|test;expect|assert|pass|evidence	negative|invalid|boundary|reject	flowchart|sequence;source;svg
+designs/scenarios/operations/incident-drill-cases.md	role;detect;recover	command|check|validat|verif|test;expect|assert|pass|evidence	fail|outage|unavailable	sequence|flowchart;source;svg
+designs/scenarios/operations/table-driven-cases.md	dimension;partition;oracle|expected	command|check|validat|verif|test;expect|assert|pass|evidence	invalid|boundary|negative	flowchart;source;svg
+designs/scenarios/quality/mutation-killing-cases.md	mutant;input;assertion	command|check|validat|verif|test;expect|assert|pass|evidence	survivor|equivalent|no coverage	flowchart;source;svg
+designs/scenarios/quality/performance-cases.md	workload;latency;throughput	command|check|validat|verif|test;expect|assert|pass|threshold	regression|saturation|overload	deployment|sequence;source;svg
+designs/scenarios/quality/resilience-cases.md	fault;contain;cleanup|restor	command|check|validat|verif|test;expect|assert|pass|evidence	fail|timeout|unavailable	state|sequence;source;svg
+designs/scenarios/tiers/component-test-cases.md	port;fake;result	command|check|validat|verif|test;expect|assert|pass|evidence	failure|malformed|timeout	sequence|architecture;source;svg
+designs/scenarios/tiers/e2e-negative-cases.md	composition root|real;user|actor;result|failure	command|check|validat|verif|test;expect|assert|pass|evidence	invalid;denied|access;timeout;cancel	sequence|state;source;svg
+designs/scenarios/tiers/e2e-use-case.md	composition root;journey;restor|cleanup	command|check|validat|verif|test;expect|assert|pass|evidence	negative|failure|denied	sequence;source;svg
+designs/scenarios/tiers/live-test-cases.md	real;credential;cleanup|restor	command|check|validat|verif|test;expect|assert|pass|evidence	timeout;malformed	sequence|deployment;source;svg
+designs/scenarios/tiers/unit-test-cases.md	pure;branch;mutat	command|check|validat|verif|test;expect|assert|pass|evidence	invalid;boundary	(?:flowchart|sequence|state).{0,180}(?:branch|transition|guard|behavior|behaviour)|stateless.{0,90}none.{0,90}branch ledger;source;svg
+designs/scenarios/trust/privacy-cases.md	subject;minimi[sz];delet|eras	command|check|validat|verif|test;expect|assert|pass|evidence	unauthori|denied|disclosure|negative	(?:data model|flowchart|sequence|context|state).{0,220}(?:consent|purpose|deletion|data destinations|rights);source;svg
+designs/scenarios/trust/security-abuse-cases.md	attacker;abuse;control	command|check|validat|verif|test;expect|assert|pass|evidence	denied|reject|prevent	threat model|sequence;source;svg
+plans/controls/baseline.md	ledger|record;isolat;failure	command;expect|exit|pass	fail|blocked	flowchart|plan;source;svg
+plans/controls/e2e-gate.md	journey;coverage;mutation	command;expect|exit|pass	negative;fail|blocked	sequence|plan|flowchart;source;svg
+plans/controls/integration.md	decision;merge;pull request	command;expect|exit|pass	conflict|fail|abort	flowchart|plan;source;svg
+plans/controls/mutation-gate.md	scope;score;survivor	command;expect|exit|pass	survived;no coverage	flowchart|plan;source;svg
+plans/controls/plan-change.md	request;approval;digest|sha256	command;expect|exit|pass|ok	mismatch|invalid|fail|stale|reject	flowchart|plan|state;source;svg
+plans/controls/residue.md	ledger|inventory;retained;origin|owned	command;expect|exit|pass|test	unprovable|unknown|predat|fail	(?:flowchart|state).{0,180}(?:owned|foreign|retained|authorized deletion);source;svg
+plans/controls/review-rounds.md	session;finding;decision	command;expect|exit|pass|approved	high;medium;dismiss|annotat|fail	(?:flowchart|state).{0,180}(?:annotated|approved|dismissed).{0,180}(?:unchanged|round|stop);source;svg
+plans/controls/rollout-and-rollback.md	stage;rollback;signal|health	command;expect|exit|pass	abort|stop|fail	state|flowchart|plan;source;svg
+plans/controls/session-close.md	status;inventory|path;handover	command;expect|exit|pass|result	blocked|open|unresolved	flowchart|plan;source;svg
+plans/controls/test-and-quality-gates.md	tier;coverage;mutation;granularity	command;expect|exit|pass	missing|fail|negative	flowchart|plan;source;svg
+plans/controls/worktree.md	branch;worktree;handover	command;expect|exit|pass	default branch|dirty|fail|conflict	flowchart|plan;source;svg
+plans/delivery-plan.md	step;gate;delegat;retained	command;expect|exit|pass	negative;rollback|fail|blocked	plan;source;svg;embed
+plans/extensions/api-change.md	contract;consumer;compatib	command;expect|pass|exit	breaking|denied|invalid|negative	sequence;source;svg
+plans/extensions/data-migration.md	cutover;backfill|transform;reconcil	command;expect|pass|exit	partial|corrupt|negative|malformed|interrupted|duplicate replay;rollback	state|data model|flowchart;source;svg
+plans/extensions/dependency-upgrade.md	version;lockfile|lock file|transitive;compatib	command;expect|pass|exit	incompatib|fail|negative;rollback	architecture|flowchart;source;svg
+plans/extensions/deprecation-removal.md	usage|consumer;replacement|migration;remov	command;expect|pass|exit	remaining|stale|negative;rollback	context|architecture|flowchart;source;svg
+plans/extensions/documentation-only.md	accuracy|fact;link;exempt|not applicable|meaningless	command;expect|pass|exit	stale|broken|incorrect|negative	flowchart|context|plan;source;svg
+plans/extensions/feature-delivery.md	capabilit|feature;scenario;port|adapter	command;expect|pass|exit	negative;rollback	product tree|architecture|sequence;source;svg
+plans/extensions/incident-remediation.md	cause;action;regression	command;expect|pass|exit	recurr|fail|negative;rollback	sequence|flowchart;source;svg
+plans/extensions/performance-change.md	workload;budget|threshold;baseline	command;expect|pass|exit	overload|regression|negative;rollback	deployment|sequence|flowchart;source;svg
+plans/extensions/privacy-change.md	processing;rights|subject;retention	command;expect|pass|exit	unauthori|denied|negative;rollback	data model|flowchart;source;svg
+plans/extensions/release-deployment.md	manifest|artifact;environment;health	command;expect|pass|exit	fail|abort|negative;rollback	deployment|state|flowchart;source;svg
+plans/extensions/research-prototype.md	hypothesis;experiment;limitation|uncertainty|bounded finding|inconclusive	command;expect|pass|exit	falsif|counterevidence|negative|fail	context|flowchart;source;svg
+plans/extensions/resilience-change.md	fault;recover;inject|exercise	command;expect|pass|exit	degrad|unavailable|negative;rollback	state|deployment|sequence;source;svg
+plans/extensions/security-remediation.md	vulnerability|threat;control;residual	command;expect|pass|exit	exploit|abuse|negative;rollback	threat model|sequence;source;svg
+plans/extensions/ui-ux-delivery.md	interaction;state;accessib	command;expect|pass|exit	invalid|error|negative;rollback	user flow|wireframe|component library;source;svg
+plans/selection-matrix.md	artifact;exclusion|excluded;reason	command|check|validat|verif|gate;expect|pass|reject|evidence	missing|unsupported|exclu|reject	plan.{0,220}diagram|flowchart.{0,220}selection;source;svg

@@ -1,27 +1,35 @@
-# Privacy assessment
+# Privacy and personal-data assessment
 
-## Processing summary
+Identify individual harms and prove personal-data processing stays within its authorized purpose.
 
-State controller/owner, data subjects, purpose, and processing location.
+## Processing trigger and accountability
+
+Select for personal-data collection, inference, sharing, retention, location, or rights changes. Name accountable owner/controller, subject groups, processing purpose, processors, verified locations, and excluded processing. Legal basis and deadlines require the designated privacy/legal owner's confirmation, not an agent's guess.
 
 ## Personal-data inventory
 
-| Data element | Source | Purpose | Legal basis | Recipient | Retention |
+| Element including inferred data | Source | Necessary purpose | Confirmed legal basis | Recipients/location | Retention/deletion reference |
 |---|---|---|---|---|---|
-| <element> | <source> | <purpose> | <basis> | <recipient> | <period> |
+| <element> | <origin> | <why needed> | <evidence and verifier> | <parties/regions> | <lifecycle section> |
 
-## Data-subject rights
+## Rights and consent mechanics
 
-| Right | Request route | Identity check | Response deadline | Deletion/correction propagation |
-|---|---|---|---|---|
-| <right> | <route> | <check> | <deadline> | <mechanism> |
+For access, correction, export, objection, withdrawal, and deletion, define request route, proportionate identity check, owner-confirmed deadline, propagation to copies/processors, exceptions/holds, and evidence of completion. Explain notice, consent/version records where applicable, and the effect of purpose changes.
 
-## Privacy risks and mitigations
+## Harm assessment
 
-| Risk | Individual harm | Mitigation | Residual risk | Owner |
-|---|---|---|---|---|
-| <risk> | <harm> | <control> | <risk> | <owner> |
+Record risk event, harm to individuals, likelihood/severity evidence, minimization/control, residual risk, accountable owner, and approval/escalation decision. Link security controls without substituting security for privacy.
 
 ## Required diagrams
 
-Create a personal-data flow diagram naming sources, stores, processors, recipients, and deletion paths.
+Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+
+Create a **flowchart** main diagram of personal-data collection, transformation, stores, processors, recipients, and deletion paths; label purposes and location boundaries. Add a **state** diagram for consent/rights processing when applicable. Store all diagram sources/exports in the design directory and follow AGENTS.md section 8.4 embeds, inventory, and gates.
+
+## Privacy proof gates
+
+Bind data-minimization, redaction, rights, and deletion-propagation checks to real project commands. Record absolute working directory, exact command, definition path:line, synthetic fixtures, expected exit/output. Require exit 0, zero unauthorized disclosures, excluded fields absent, and every rights request within the confirmed deadline. Missing checks or legal confirmation block approval. Record section 8.4 diagram commands/results.
+
+## Negative requirements
+
+No real personal data in fixtures, silent secondary use, indefinite default retention, or identity check that reveals another subject's records. Exercise forged requests, withdrawal race, unreachable processor, hold conflict, timeout, and partial deletion. Retain redacted provenance, open verifiers, review verdict, and final Diagrams table.
