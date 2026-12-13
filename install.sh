@@ -8,11 +8,19 @@
 set -euf
 unset CDPATH
 
-src=$(cd "$(dirname "$0")" && pwd -P)/opencode
+root=$(cd "$(dirname "$0")" && pwd -P)
+src=$root/opencode
 dst=${XDG_CONFIG_HOME:-$HOME/.config}/opencode
 list=$dst/.agent-harness-installed
 marker='<!-- TOOL-MANAGED BLOCK -->'
 status=0
+assets_only=false
+case ${1:-} in
+--assets-only) assets_only=true; shift ;;
+'') ;;
+*) printf '%s\n' 'usage: install.sh [--assets-only]' >&2; exit 2 ;;
+esac
+[ "$#" -eq 0 ] || { printf '%s\n' 'usage: install.sh [--assets-only]' >&2; exit 2; }
 
 sha() {
 	if command -v sha256sum >/dev/null 2>&1; then sha256sum < "$1"; else shasum -a 256 < "$1"; fi | cut -d ' ' -f 1
@@ -28,6 +36,9 @@ fi
 # Physical, absolute path: the script changes directory below.
 dst=$(cd "$dst" && pwd -P)
 list=$dst/.agent-harness-installed
+config=$dst/opencode.jsonc
+config_state=$dst/.agent-harness-workflow-state.json
+skill=${AGENT_HARNESS_UI_SKILL_DIR:-$HOME/.opencode/skills/ui-ux-pro-max}
 
 # The block below the marker in AGENTS.md belongs to other tools (for example
 # Context7). If they changed it since the repository copy was taken, stop, so
@@ -40,6 +51,12 @@ if [ -f "$dst/AGENTS.md" ] && grep -qxF "$marker" "$dst/AGENTS.md"; then
 		echo "install: copy it into the repository first; nothing was changed" >&2
 		exit 1
 	fi
+fi
+
+python3 "$root/tools/manage_workflow_agents.py" check --config "$config" --state "$config_state"
+if [ "$assets_only" = false ]; then
+	python3 "$root/tools/manage_dependencies.py" doctor --config-dir "$dst"
+	python3 "$root/tools/manage_dependencies.py" provision --config-dir "$dst" --skill-dir "$skill"
 fi
 
 cd "$src"
@@ -106,4 +123,11 @@ fi
 
 printf '%s\n' "$new" "$kept" | grep -v '^$' > "$list.harness-tmp" || :
 mv -f "$list.harness-tmp" "$list"
+[ "$status" -eq 0 ] || exit "$status"
+if [ "$assets_only" = false ]; then
+	drawio_command=$(python3 "$root/tools/manage_dependencies.py" command --config-dir "$dst")
+	python3 "$root/tools/manage_workflow_agents.py" apply --config "$config" --state "$config_state" --drawio-command "$drawio_command"
+else
+	python3 "$root/tools/manage_workflow_agents.py" apply --config "$config" --state "$config_state"
+fi
 exit "$status"

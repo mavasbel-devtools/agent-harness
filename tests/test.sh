@@ -12,7 +12,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/agent-harness-test.XXXXXX")
 trap 'chmod -R u+rwx "$work"; rm -rf "$work"' EXIT
 copy="$work/repo"
 mkdir -p "$copy"
-cp -R "$repo/install.sh" "$repo/uninstall.sh" "$repo/opencode" "$copy/"
+cp -R "$repo/install.sh" "$repo/uninstall.sh" "$repo/opencode" "$repo/tools" "$repo/dependencies" "$copy/"
 echo finder > "$copy/opencode/.DS_Store"
 export XDG_CONFIG_HOME="$work/config"
 cfg="$XDG_CONFIG_HOME/opencode"
@@ -27,7 +27,7 @@ check() { # description, then the command that must succeed
 sha() {
 	if command -v sha256sum >/dev/null 2>&1; then sha256sum < "$1"; else shasum -a 256 < "$1"; fi | cut -d ' ' -f 1
 }
-install() { "$run" "$copy/install.sh"; }
+install() { "$run" "$copy/install.sh" --assets-only; }
 uninstall() { "$run" "$copy/uninstall.sh"; }
 all_installed() {
 	for f in $files; do cmp -s "$copy/opencode/$f" "$cfg/$f" || return 1; done
@@ -49,14 +49,22 @@ check "  and creates nothing" test ! -e "$cfg"
 # Install into a config directory holding other files, old versions and an
 # empty skills/ folder that predates the install.
 mkdir -p "$cfg/agents" "$cfg/skills"
-echo other > "$cfg/opencode.jsonc"
+cat > "$cfg/opencode.jsonc" <<'EOF'
+{
+  // User configuration stays intact.
+  "theme": "other",
+}
+EOF
+original_config=$(cat "$cfg/opencode.jsonc")
 echo old > "$cfg/agents/workflow-planner.md"
 sed -n '/^<!-- TOOL-MANAGED BLOCK -->$/,$p' "$copy/opencode/AGENTS.md" | sed '1i\
 old rules' > "$cfg/AGENTS.md"
 check "install succeeds" quiet install
 check "  every file equals the repository copy" all_installed
 check "  the list names every file with its digest" list_matches
-check "  other files are untouched" test "$(cat "$cfg/opencode.jsonc")" = other
+check "  unrelated configuration survives" grep -q '"theme": "other"' "$cfg/opencode.jsonc"
+check "  workflow planner is the default" grep -q '"default_agent": "workflow-planner"' "$cfg/opencode.jsonc"
+check "  built-in plan and build are disabled" test "$(grep -c '"disabled": true' "$cfg/opencode.jsonc")" = 2
 check "  .DS_Store is not installed" test ! -e "$cfg/.DS_Store"
 check "  no temporary file is left" test -z "$(find "$cfg" -name '*.harness-tmp')"
 check "install again succeeds (idempotent)" quiet install
@@ -149,7 +157,7 @@ quiet install
 echo edited >> "$cfg/agents/workflow-builder.md"
 check "uninstall exits 1 when an installed file was edited" fails uninstall
 check "  and keeps the edited file" test -e "$cfg/agents/workflow-builder.md"
-check "  and removes the unedited ones" test ! -e "$cfg/agents/workflow-planner.md"
+check "  and preserves unedited files too" test -e "$cfg/agents/workflow-planner.md"
 check "  and keeps the list" test -e "$list"
 rm "$cfg/agents/workflow-builder.md"
 
@@ -182,6 +190,6 @@ check "  the skill folders are gone" test -z "$(ls -A "$cfg/skills")"
 check "  skills/, which predates the install, stays" test -d "$cfg/skills"
 check "  agents/ stays" test -d "$cfg/agents"
 check "  the list is gone" test ! -e "$list"
-check "  other files are untouched" test "$(cat "$cfg/opencode.jsonc")" = other
+check "  configuration is restored exactly" test "$(cat "$cfg/opencode.jsonc")" = "$original_config"
 check "uninstall again succeeds (nothing to do)" quiet uninstall
-"$repo/tests/test-templates.sh"
+sh "$repo/tests/test-templates.sh"
