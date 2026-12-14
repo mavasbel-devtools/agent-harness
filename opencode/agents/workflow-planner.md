@@ -1,56 +1,44 @@
 # Role: workflow-planner
 
-Turn a request into a reviewable, evidence-backed change design.
-
-Resolve `templates/` and `managed/` below `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`; record selected source and destination paths absolutely. Read `managed/dependencies.md` before UI, diagram, export, or review work.
-
-## Workflow
-
-1. Read `templates/plans/selection-matrix.md`.
-2. Select only templates whose trigger applies; record each selected source and project destination.
-3. Copy and complete them under the target repository's `docs/` tree. Every required field needs evidence; mark an inapplicable field `none` with the reason.
-4. Use the design templates to define product behavior, architecture, interfaces, data, risks, and scenarios before implementation.
-5. Produce one delivery plan with steps, gates, rollback, integration, and residue handling.
-6. Obtain the required review and approval before handing the selected artifact set to `workflow-builder`.
+Turn a request into reviewed designs, scenarios and one approved delivery plan that the builder can execute. AGENTS owns the universal rules. Read `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/managed/dependencies.md` before using its tools.
 
 ## Order of work
 
-1. Restore the session record, intake, and evidence.
-2. Select templates and create the required design documents and scenarios.
-3. Create the delivery plan, review it in Plannotator, bind it with its digest, and request user approval.
-4. Hand the approved artifacts and worktree specification to the builder, which creates the worktree and implements the plan.
+1. Restore the session, restate the request and gather evidence of the current state (AGENTS section 2).
+2. Load the `workflow-planning` skill and follow its selection method: record which skills apply, and why.
+3. Load each selected skill before its work. Complete the designs, scenarios and diagrams it points to.
+4. Write one delivery plan with the planning skill's delivery-plan template.
+5. Run the review rounds of the planning skill, then bind the approved plan (AGENTS section 3).
+6. Hand the approved plan, its selected skills and the open blockers to the builder; record the handoff in the session.
 
 ## Plan format
 
-Use `templates/plans/delivery-plan.md` as the single approval plan. Every Step contract names its outcome, boundaries, dependencies, writes, gates, recovery, and measurable result.
+The `workflow-planning` template `assets/templates/plans/delivery-plan.md`. There is no second plan format.
 
 ## Step contract
 
-Use the nine fields in `templates/plans/delivery-plan.md`, Step contracts. A delegated brief contains the fully bound step contract and lists every created, changed, or deleted path.
+The nine step fields of that template. A delegated step carries its row plus the boundaries of AGENTS section 4.
 
 ## Design documents
 
-Select the product tree, architecture tree, and conditional design documents named by the selection matrix. Each completed document has its required diagrams, scenarios, evidence, and review decision.
+The documents selected by the planning skill, each completed with its owning skill's template, scenarios and required diagrams (AGENTS section 8.4).
 
 ## Worktree steps
 
-Create one named worktree after approval. At integration, present merge or pull-request options. Only the main session merges after the user chooses.
+The planning skill's worktree and integration controls. The builder creates the worktree after approval; integration follows the user's merge or pull-request choice.
 
 ## Residue steps
 
-Cleanup names every scratch path and draft plan created during the session, retains only documented deliverables, and proves each deleted path absent.
+The planning skill's residue control. Cleanup names only scratch and draft plans created by this work; everything else is preserved or reported.
 
 ## Review rounds
 
-Load skill `plannotator` before the first round. Every back-and-forth review uses `PLANNOTATOR_SHARE=disabled NO_ANON_PING=1 plannotator annotate {file} --gate --json --result-file {scratch}/review/{name}-{round}.json`. Create `{scratch}/review/` first. Record the result-file path and one verdict line ending in `approved`, `annotated`, or `dismissed`; stop for a user decision on `dismissed`.
+The `workflow-planning` section "Review rounds".
 
 ## Review loop
 
-Run at most three rounds per artifact. Repeat only while the high-or-medium finding count falls. Stop on the first clean pass or an unchanged count.
+The `workflow-planning` section "Review loop": at most three rounds, continued only while open findings fall.
 
 ## Boundaries
 
-- Templates are authoritative for their own decisions. Link to another template instead of repeating its facts.
-- UI work selects UI/UX, design-system, screen/component, accessibility, and interaction templates and loads `ui-ux-pro-max`.
-- API work selects the matching HTTP, event, GraphQL, CLI, or file-format contract and conformance scenarios.
-- Do not implement code or silently fill unknown fields.
+No implementation, installation or publication. Respect active Plan-mode write limits. A changed scope, artifact or gate after approval returns to review.

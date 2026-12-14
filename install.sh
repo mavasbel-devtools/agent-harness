@@ -29,6 +29,11 @@ safe() { # a relative path that stays inside the config directory
 	case $1 in '' | /* | .. | ../* | */.. | */../*) return 1 ;; esac
 }
 
+# The workflow-* skill folders have stricter ownership than other assets.
+framework_guard() {
+	python3 -B "$root/tools/manage_framework_assets.py" "$src" "$dst" "$1" "${2:-}"
+}
+
 if [ ! -d "$dst" ]; then
 	printf '%s\n' "install: $dst does not exist; install and start OpenCode first" >&2
 	exit 1
@@ -39,6 +44,9 @@ list=$dst/.agent-harness-installed
 config=$dst/opencode.jsonc
 config_state=$dst/.agent-harness-workflow-state.json
 skill=${AGENT_HARNESS_UI_SKILL_DIR:-$HOME/.opencode/skills/ui-ux-pro-max}
+
+# Read-only guard runs before dependency, configuration or asset mutation.
+framework_guard check
 
 # The block below the marker in AGENTS.md belongs to other tools (for example
 # Context7). If they changed it since the repository copy was taken, stop, so
@@ -60,6 +68,7 @@ if [ "$assets_only" = false ]; then
 fi
 
 cd "$src"
+framework_guard reserve
 rm -f "$list.harness-tmp"
 # .DS_Store (Finder metadata, ignored by git) is never installed.
 new=$(find . -type f ! -name .DS_Store | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r f; do
@@ -87,9 +96,10 @@ fi
 mv -f "$list.harness-tmp" "$list"
 
 printf '%s\n' "$new" | while read -r sum f; do
-	mkdir -p "$dst/$(dirname "$f")"
-	cp "$f" "$dst/$f.harness-tmp"
-	mv -f "$dst/$f.harness-tmp" "$dst/$f"
+	case $f in
+	skills/workflow-*/*) framework_guard copy "$f" ;;
+	*) mkdir -p "$dst/$(dirname "$f")"; cp "$f" "$dst/$f.harness-tmp"; mv -f "$dst/$f.harness-tmp" "$dst/$f" ;;
+	esac
 	cmp -s "$f" "$dst/$f" || {
 		printf '%s\n' "install: $dst/$f differs from $src/$f after the copy" >&2
 		exit 1

@@ -7,14 +7,15 @@ The versioned source of the OpenCode agent rules and skills on this machine. The
 | Repository path | Installed as | Purpose |
 |---|---|---|
 | `opencode/AGENTS.md` | `{config}/AGENTS.md` | Rules every agent and subagent follows |
-| `opencode/agents/workflow-planner.md` | `{config}/agents/workflow-planner.md` | Template selection, design, scenarios, reviews and approval |
+| `opencode/agents/workflow-planner.md` | `{config}/agents/workflow-planner.md` | Planning, skill selection, review and handoff |
 | `opencode/agents/workflow-builder.md` | `{config}/agents/workflow-builder.md` | Approved-scope execution and verification |
 | `opencode/skills/drawio-design/SKILL.md` | `{config}/skills/drawio-design/SKILL.md` | Skill: draw.io diagrams through the drawio MCP and CLI |
-| `opencode/templates/` | `{config}/templates/` | Individually authored documents, scenarios, plans and diagram pairs |
+| `opencode/skills/workflow-*/` | `{config}/skills/workflow-*/` | Fourteen skills: methods plus the templates each one owns |
 | `opencode/managed/dependencies.md` | `{config}/managed/dependencies.md` | Installed workflow prerequisites and runtime trust boundary |
 | `dependencies/` | `{config}/.agent-harness-dependencies/` | Pinned UI/UX initializer and drawio MCP runtime; see its README |
 | `tools/manage_workflow_agents.py` | — | Comment-preserving JSONC management and private restoration state |
-| `install.sh` | — | Copies every file under `opencode/` except `.DS_Store` into `{config}`, replacing what is there, and records them in `{config}/.agent-harness-installed` |
+| `tools/manage_framework_assets.py` | — | Ownership check and guarded copy for the fourteen `workflow-*` skill folders |
+| `install.sh` | — | Copies every file under `opencode/` except `.DS_Store` into `{config}` and records them in `{config}/.agent-harness-installed`. Ordinary files are replaced; the `workflow-*` skill folders are copied only when every installed file there is still the harness's own copy, otherwise the install stops before changing anything |
 | `uninstall.sh` | — | Deletes those files from `{config}` again |
 | `tests/test.sh` | — | Tests both scripts against a throw-away config directory |
 
@@ -99,6 +100,7 @@ sh tests/test-tiers.sh live
 sh tests/test-tiers.sh e2e
 sh tests/test-tiers.sh mutation
 sh tests/test-tiers.sh            # every tier; live/E2E require network and host tools
+sh tests/test-templates.sh
 sh tests/test-dependencies.sh
 DEPENDENCIES_LIVE=1 sh tests/test-dependencies.sh
 ```
@@ -111,6 +113,17 @@ Installer smoke tests explicitly use asset-only mode in a temporary configuratio
 - The OpenCode plugin that provides the `session-id` tool required by `AGENTS.md` 9.1; it is not part of OpenCode.
 - Automatic installation of host runtimes, draw.io Desktop, or Plannotator; these are checked prerequisites, not silently installed applications.
 
-## Templates
+## Skill-first workflow
 
-Installed templates live under `{config}/templates/`. Start with `plans/selection-matrix.md`, select only templates whose trigger applies, copy them into the target repository's `docs/` tree, and replace every angle-bracket field with evidence. `workflow-planner` selects and populates templates; `workflow-builder` verifies their selected artifacts before implementation.
+| Layer | Owns |
+|---|---|
+| `AGENTS.md` | Universal rules, stated once |
+| `workflow-planner` and `workflow-builder` profiles | Phase order and handoffs |
+| `workflow-planning` skill | Selection, delivery plan, review rounds, handoff and plan changes |
+| Thirteen domain skills | Specialist methods, each pointing to its own templates |
+
+Every request loads `workflow-planning`. Its selection table (`assets/templates/plans/selection-matrix.md`) maps the observed change to the skills and artifacts it needs; the agent loads only those skills and reads only the templates they point to. OpenCode's skill tool returns the skill's folder and does not load supporting files automatically ([skills documentation](https://opencode.ai/docs/skills)).
+
+Each template lives once, under its owning skill. There is no top-level template folder. Plans that were approved against the old `{config}/templates/` paths are not migrated automatically: finish them against the earlier install or replan them.
+
+The repository checks are structural: template inventory and required sections, diagram source/export pairs, installer ownership and source-to-installed equality. They do not certify that a design is correct; that is the job of review.

@@ -118,7 +118,8 @@ quiet install
 check "  a new install restores the exact list" list_matches
 
 # Negative: an aborted install still lists every file it copied.
-echo "0  AGENTS.md" > "$list"
+grep -E '  skills/workflow-' "$list" > "$work/reserved-entries" || :
+{ echo "0  AGENTS.md"; cat "$work/reserved-entries"; } > "$list"
 chmod 000 "$cfg/skills/drawio-design"
 check "install exits 1 when a copy fails" fails install
 chmod 755 "$cfg/skills/drawio-design"

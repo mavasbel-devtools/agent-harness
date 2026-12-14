@@ -1,6 +1,21 @@
 # Agent Operating Rules
 
-Read at every session start and obey. Every agent and subagent follows this file. `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/workflow-planner.md` adds only planning work (design, scenarios, review rounds, plans, approval); `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/workflow-builder.md` adds only approved-plan execution. Each rule is stated once, in one of these three files. Never edit the installed copies: change them, and the skills, in the agent-harness repository under `opencode/`, then run its `install.sh`.
+Read at every session start and obey. Every agent and subagent follows this file. `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/workflow-planner.md` owns planning transitions; `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents/workflow-builder.md` owns authorized execution transitions. Domain methods belong to selected skills, not these profiles. Never edit installed copies: change their source in the agent-harness repository under `opencode/`, then use its authorized installation procedure.
+
+## Owners and skills
+
+Higher-priority system and harness instructions remain authoritative. Within this framework each requirement has one owner:
+
+| Owner | Owns |
+|---|---|
+| AGENTS | Universal safety, evidence, authorization, isolation and quality rules |
+| Planner and builder profiles | Phase order and handoffs |
+| `workflow-planning` skill | Scope, artifact selection, plan, review, handoff and plan-change methods |
+| Domain skills | Their specialist methods |
+| Templates | The artifact's fields and structure |
+| Project artifacts | The actual decisions, commands, approvals and results |
+
+Every request loads `workflow-planning`, which selects the other skills the request needs. Load a selected skill before its work and read only the templates it points to. A missing or denied skill blocks its work; reading its file is not a substitute for loading it. Skills and templates grant no permissions and waive no rule here. When two owners conflict, stop and report both sources.
 
 ## 1. The standard
 
@@ -18,7 +33,7 @@ Applies to every artifact, claim and outcome.
    - keep each requirement, decision, definition, command, gate, failure mode and fact in one authoritative section; later sections name that section rather than restating it;
    - retain every fact needed to execute, verify, recover from or understand the work; remove filler, duplicate rationale, duplicate tables, repeated file inventories and procedural narration that adds no new fact;
    - name every reference by its target in words (section title, file path or step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
-7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (`workflow-planner.md` "Review loop").
+7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (`workflow-planning` method "Review loop").
 
 A property may be exempt only when it is meaningless for the artifact, with the reason written in it (documentation-only work has no test, coverage or mutation gate). Section 6 has no exemptions for code projects.
 
@@ -95,7 +110,7 @@ Then `workflow-planner.md` "Order of work" and `workflow-builder.md` "Order of w
    - **Links:** a box whose inside is drawn in another diagram (its zoom diagram) links to that SVG with `link="{file}.drawio.svg"` and its label ends with "→ {zoom title}"; one link per box. Over 15 boxes, related boxes become one group box, named for what they share, linking to a zoom diagram of them; a group box exists only in diagrams and changes no tree.
    - **Embeds:** the document embeds each of its diagrams once, the main one at the top, the others in the section they illustrate: `![{file}](../design/{file}.drawio.svg)` from `docs/plans/`, `![{file}]({file}.drawio.svg)` from `docs/design/`. The document ends with a Diagrams table: file, kind, title, parent, embed (a plan also lists the design diagrams it changes, embed "host: {document path}").
    - **Gate**, in `docs/design/`, for every file in the Diagrams table: `test {file}.drawio.svg -nt {file}.drawio && grep -c '<svg[^>]*content=' {file}.drawio.svg` → `1`; `test -e {linked svg}` → `0` per embed and per `link=`; the box check of skill `drawio-design` step 5 prints `ok`.
-5. **Review rounds.** All document, plan, design, and code-review back-and-forth with the user runs in Plannotator, never in an editor plugin. The session's `decision` field (approved, annotated or dismissed) is the verdict. Only `workflow-planner` holds document review rounds; its Review rounds section opens each session with the privacy flags and the result file. Load skill `plannotator` before the first session; it is the reference for its commands, gates and questions.
+5. **Review rounds.** All document, plan, design, and code-review back-and-forth with the user runs in Plannotator, never in an editor plugin. The session's `decision` field (approved, annotated or dismissed) is the verdict. Only `workflow-planner` holds document review rounds, using the `workflow-planning` method "Review rounds" with privacy flags and an external result file. Load skill `plannotator` before the first session; it is the reference for its commands, gates and questions.
 
 ## 9. Session continuity
 
