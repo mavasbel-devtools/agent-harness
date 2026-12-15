@@ -91,7 +91,12 @@ NUMBERS_BAD = "Read section 6.\nItem rule 9.1 here.\nSee AGENTS 9 Sessions.\n"
 # (d) placeholders --------------------------------------------------------------
 
 PLACEHOLDERS_GOOD = "Use {name}, <https://example.org> and a < b > c.\n"
-PLACEHOLDERS_BAD = "Use <name>\nand <replace-with-x>.\n"
+PLACEHOLDERS_BAD = (
+    "Use <name>\n"
+    "  ```gherkin\nWhen <qty>\nThen <total>\n```\n"
+    "and <replace-with-x>.\n"
+    "```sh\nrun <arg>\n```\n"
+)
 
 # (f) links ---------------------------------------------------------------------
 
@@ -276,7 +281,8 @@ NEGATIVE: dict[str, tuple[Check, Corpus, list[str]]] = {
         corpus({"a.md": PLACEHOLDERS_BAD}),
         [
             "(d) a.md:1: placeholder '<name>'; write '{name}'",
-            "(d) a.md:2: placeholder '<replace-with-x>'; write '{replace-with-x}'",
+            "(d) a.md:6: placeholder '<replace-with-x>'; write '{replace-with-x}'",
+            "(d) a.md:8: placeholder '<arg>'; write '{arg}'",
         ],
     ),
     "e": (

@@ -47,6 +47,8 @@ _NUMBERED = re.compile(
     re.IGNORECASE,
 )
 _ANGLE = re.compile(r"<(?![a-z]+://)([A-Za-z][^<>]*)>")
+_GHERKIN_OPEN = re.compile(r"\s*(```|~~~)\s*gherkin\s*$")
+_FENCE_CLOSE = re.compile(r"\s*(```|~~~)\s*$")
 _PLACEHOLDER = re.compile(r"[{<]")
 _LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 _CODE_SPAN = re.compile(r"`[^`]*`")
@@ -196,9 +198,23 @@ def check_placeholders(corpus: Corpus) -> list[str]:
     return [
         _finding("d", path, number, f"placeholder '{match[0]}'; write '{{{match[1]}}}'")
         for path, text in _markdown(corpus)
-        for number, line in enumerate(text.splitlines(), 1)
+        for number, line in _outside_gherkin(text)
         for match in _ANGLE.finditer(line)
     ]
+
+
+def _outside_gherkin(text: str) -> list[tuple[int, str]]:
+    """Numbered lines outside Gherkin fences, whose `<x>` is outline syntax."""
+    lines: list[tuple[int, str]] = []
+    in_gherkin = False
+    for number, line in enumerate(text.splitlines(), 1):
+        if in_gherkin:
+            in_gherkin = not _FENCE_CLOSE.match(line)
+        elif _GHERKIN_OPEN.match(line):
+            in_gherkin = True
+        else:
+            lines.append((number, line))
+    return lines
 
 
 def check_term_variants(corpus: Corpus) -> list[str]:
