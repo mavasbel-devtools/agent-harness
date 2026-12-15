@@ -1,0 +1,4 @@
+# Hash-locked runtime test tool on /usr/bin/python3 3.9.6 (macOS arm64), generated 2026-12-14.
+# Install: /usr/bin/python3 -m venv {venv} && {venv}/bin/pip install --require-hashes --no-deps -r /Users/mavasbel/Dev/repos/devtools/agent-harness/docs/reference/2026-12-14-18-37-python-dev-runtime.txt
+# Source and method: docs/reference/2026-12-14-18-37-python-dev-tools.md
+coverage==7.10.7 --hash=sha256:bc91b314cef27742da486d6839b677b3f2793dfe52b51bbbb7cf736d5c29281c  # coverage-7.10.7-cp39-cp39-macosx_11_0_arm64.whl

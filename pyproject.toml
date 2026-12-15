@@ -25,15 +25,9 @@ ignore = [
 # Keep ISC001 and ISC002 enabled together with the default allow-multiline.
 # Keep E501: the formatter does not guarantee that every line is short enough.
 
-# Exact unittest suites verified by the main session.
 # PT009 requests bare asserts; PT027 requests pytest.raises. Neither is this
 # project's unittest API. Every other lint rule remains enabled for these files.
 [tool.ruff.lint.per-file-ignores]
-"tests/unit/test_skill_validator.py" = ["PT009", "PT027"]
-"tests/component/test_skill_validator.py" = ["PT009", "PT027"]
-"tests/live/test_skill_validator.py" = ["PT009", "PT027"]
-"tests/e2e/test_skill_validator.py" = ["PT009", "PT027"]
-#
 # CPY001: the repository has no copyright-header policy and no named owner;
 # the user approved this exact-file exception instead of inventing one.
 # S603: these tests start only fixed, test-owned argv lists (sys.executable,
