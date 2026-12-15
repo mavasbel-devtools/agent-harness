@@ -34,7 +34,6 @@ ignore = [
 # sh and the helper path) without a shell; there is no untrusted input.
 "tools/manage_framework_assets.py" = ["CPY001"]
 "tests/test_template_contracts.py" = ["CPY001"]
-"tests/unit/test_framework_assets.py" = ["PT009", "PT027", "CPY001"]
 "tests/component/test_framework_distribution.py" = [
     "PT009", "PT027", "CPY001", "S603",
 ]

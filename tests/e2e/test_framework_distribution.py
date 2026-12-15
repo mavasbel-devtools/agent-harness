@@ -115,7 +115,10 @@ class FrameworkDistributionTests(unittest.TestCase):
         self.assertEqual((self.config / "opencode.jsonc").read_bytes(), self.original)
 
     def test_old_main_template_migrates_without_duplicate_store(self) -> None:
-        """Retire the old template store after migration."""
+        """Retire the old template store after migration.
+
+        Scenario: skill-asset-guard/retire-legacy-templates/e2e/positive
+        """
         old = self.old_template()
         self.install()
         self.assertFalse(old.exists())
@@ -134,7 +137,10 @@ class FrameworkDistributionTests(unittest.TestCase):
     def test_edited_old_template_blocks_before_any_new_asset_or_dependency(
         self,
     ) -> None:
-        """Preserve old-template edits before any new publication."""
+        """Preserve old-template edits before any new publication.
+
+        Scenario: skill-asset-guard/retire-legacy-templates/e2e/negative
+        """
         old = self.old_template(edited=True)
         before = old.read_bytes()
         marker = (self.config / ".agent-harness-installed").read_bytes()

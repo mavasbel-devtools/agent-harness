@@ -176,7 +176,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         )
 
     def test_usage_unknown_action_and_empty_check(self) -> None:
-        """Usage and action failures preserve state; both real entries work."""
+        """Usage and action failures preserve state; both real entries work.
+
+        Scenario: skill-asset-guard/check-ownership/e2e/positive
+        """
         for arguments in ([], ["--help"], ["one", "two", "three"]):
             with self.subTest(arguments=arguments):
                 result = self.invoke(arguments)
@@ -227,7 +230,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         self.assertEqual(self.marker.read_bytes(), before)
 
     def test_marker_symlink_and_nonregular_marker_fail(self) -> None:
-        """Ownership evidence cannot be a symlink or a special file."""
+        """Ownership evidence cannot be a symlink or a special file.
+
+        Scenario: skill-asset-guard/check-ownership/e2e/negative
+        """
         foreign = self.put(self.root, "foreign", b"preserve")
         self.marker.symlink_to(foreign)
         self.assert_failure(self.run_helper())
@@ -289,7 +295,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         self.assert_failure(self.run_helper())
 
     def test_owned_tree_unknown_edits_symlinks_and_specials(self) -> None:
-        """Exact marker ownership admits known bytes but never foreign paths."""
+        """Exact marker ownership admits known bytes but never foreign paths.
+
+        Scenario: skill-asset-guard/check-ownership/e2e/negative
+        """
         name = "skills/workflow-data/nested/module.py"
         path = self.put(self.target, name)
         self.own(name)
@@ -357,7 +366,11 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         self.assertEqual(foreign.read_bytes(), b"preserve")
 
     def test_reserve_publish_replace_and_missing_file_recovery(self) -> None:
-        """Real reservation and copy preserve both recorded release digests."""
+        """Real reservation and copy preserve both recorded release digests.
+
+        Scenario: skill-asset-guard/reserve-directories/e2e/positive
+        Scenario: skill-asset-guard/publish-skill-file/e2e/positive
+        """
         name = "skills/workflow-planning/assets/form.md"
         source = self.put(self.source, name)
         self.assertEqual(self.run_helper("reserve").returncode, 0)
@@ -377,7 +390,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         self.assertFalse(Path(str(destination) + ".harness-tmp").exists())
 
     def test_copy_rejects_edit_temporary_collision_and_permission_failure(self) -> None:
-        """Publication failures preserve foreign bytes and recover explicitly."""
+        """Publication failures preserve foreign bytes and recover explicitly.
+
+        Scenario: skill-asset-guard/publish-skill-file/e2e/negative
+        """
         name = "skills/workflow-data/module.py"
         self.put(self.source, name)
         destination = self.put(self.target, name, b"user edit")
@@ -399,7 +415,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         self.assertEqual(destination.read_bytes(), b"original")
 
     def test_os_file_size_limit_cleans_owned_temporary_before_recovery(self) -> None:
-        """A real child-only file-size limit fails writes without disk filling."""
+        """A real child-only file-size limit fails writes without disk filling.
+
+        Scenario: skill-asset-guard/publish-skill-file/e2e/negative
+        """
         name = "skills/workflow-data/module.py"
         self.put(self.source, name, b"more than one byte")
         result = self.run_helper("copy", name, limited=True)
@@ -410,7 +429,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         self.assertEqual((self.target / name).read_bytes(), b"more than one byte")
 
     def test_mid_publication_edit_is_preserved_using_real_fifo_handshake(self) -> None:
-        """Block the source read at the OS boundary, then edit owned bytes."""
+        """Block the source read at the OS boundary, then edit owned bytes.
+
+        Scenario: skill-asset-guard/publish-skill-file/e2e/negative
+        """
         name = "skills/workflow-data/module.py"
         source = self.source / name
         source.parent.mkdir(parents=True)
@@ -482,7 +504,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         raise self.failureException(message)
 
     def test_reservation_rejects_replaced_directory_after_admission(self) -> None:
-        """Replace an admitted folder while the real helper is paused mid-check."""
+        """Replace an admitted folder while the real helper is paused mid-check.
+
+        Scenario: skill-asset-guard/reserve-directories/e2e/negative
+        """
         self.put(self.source, "skills/workflow-data/module.py", b"new release")
         owned = self.put(self.target, "skills/workflow-data/module.py")
         self.own("skills/workflow-data/module.py")
