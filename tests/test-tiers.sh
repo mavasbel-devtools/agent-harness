@@ -7,7 +7,9 @@ cd "$repo"
 
 # Files each tier must cover and mutate (architecture tree, "Coverage and
 # mutation scope summary"), relative to the repository root.
-unit_scope='tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py'
+unit_scope='tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py
+  tools/consistency/__init__.py tools/consistency/corpus.py tools/consistency/headings.py tools/consistency/checks.py
+  tools/consistency/granularity.py tools/consistency/ports.py tools/consistency/service.py tools/consistency/commands.py'
 e2e_scope=${E2E_SCOPE:-'tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py'}
 
 usage() {
