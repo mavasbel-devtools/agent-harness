@@ -1,57 +1,56 @@
 # agent-harness
 
-The versioned source of the OpenCode agent rules and skills on this machine. The installed copies are never edited by hand: change the files here, commit, then run `install.sh`.
+The versioned source of the OpenCode agent rules, profiles and skills on this machine. Never edit the installed copies by hand: change the files here, commit, then run `install.sh`.
+
+`{config}` below is `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`, the global config directory OpenCode reads ([packages/util/src/global-roots.ts](https://github.com/anomalyco/opencode/blob/dev/packages/util/src/global-roots.ts)).
 
 ## Contents
 
-| Repository path | Installed as | Purpose |
+| Repository path | Installed under `{config}` as | Purpose |
 |---|---|---|
-| `opencode/AGENTS.md` | `{config}/AGENTS.md` | Rules every agent and subagent follows |
-| `opencode/agents/workflow-planner.md` | `{config}/agents/workflow-planner.md` | Planning, skill selection, review and handoff |
-| `opencode/agents/workflow-builder.md` | `{config}/agents/workflow-builder.md` | Approved-scope execution and verification |
-| `opencode/skills/drawio-design/SKILL.md` | `{config}/skills/drawio-design/SKILL.md` | Skill: draw.io diagrams through the drawio MCP and CLI |
-| `opencode/skills/workflow-*/` | `{config}/skills/workflow-*/` | Fourteen skills: methods plus the templates each one owns |
-| `opencode/managed/dependencies.md` | `{config}/managed/dependencies.md` | Installed workflow prerequisites and runtime trust boundary |
-| `dependencies/` | `{config}/.agent-harness-dependencies/` | Pinned UI/UX initializer and drawio MCP runtime; see its README |
-| `tools/manage_workflow_agents.py` | — | Comment-preserving JSONC management and private restoration state |
-| `tools/manage_framework_assets.py` | — | Ownership check and guarded copy for the fourteen `workflow-*` skill folders |
-| `install.sh` | — | Copies every file under `opencode/` except `.DS_Store` into `{config}` and records them in `{config}/.agent-harness-installed`. Ordinary files are replaced; the `workflow-*` skill folders are copied only when every installed file there is still the harness's own copy, otherwise the install stops before changing anything |
-| `uninstall.sh` | — | Deletes those files from `{config}` again |
-| `tests/test.sh` | — | Tests both scripts against a throw-away config directory |
-
-`{config}` is `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`, the global config directory OpenCode reads ([packages/util/src/global-roots.ts](https://github.com/anomalyco/opencode/blob/dev/packages/util/src/global-roots.ts)).
+| `opencode/AGENTS.md` | `AGENTS.md` | Rules every agent and subagent follows; its "Owners and skills" section says who owns what |
+| `opencode/agents/workflow-planner.md` | `agents/workflow-planner.md` | Planner profile: designs, plan, review rounds and handoff; may edit only `docs/`, `~/.opencode/plan/` and scratch |
+| `opencode/agents/workflow-builder.md` | `agents/workflow-builder.md` | Builder profile: executes an approved plan and runs the whole gate |
+| `opencode/skills/workflow-*/` | `skills/workflow-*/` | Fourteen skills: methods plus the templates each one owns |
+| `opencode/managed/dependencies.md` | `managed/dependencies.md` | The workflow prerequisites and the runtime trust boundary |
+| `dependencies/package.json`, `dependencies/package-lock.json` | not copied; `provision` builds `.agent-harness-dependencies/` from them | Pinned UI/UX initializer and drawio MCP runtime ([dependencies/README.md](dependencies/README.md)) |
+| `dependencies/python-dev-runtime.txt`, `dependencies/python-dev-tools.txt` | not installed | Hash-locked development tools for the coverage, static and mutation tiers |
+| `tools/manage_dependencies.py` | not installed | Provisions, checks and removes the pinned dependencies; `doctor` checks prerequisites |
+| `tools/manage_framework_assets.py`, `tools/framework_assets/` | not installed | Ownership check and guarded copy for the fourteen `workflow-*` skill folders |
+| `tools/manage_workflow_agents.py` | not installed | Applies and restores the owned `opencode.jsonc` fields, keeping comments, with private restoration state |
+| `tools/common/` | not installed | Ports and adapters shared by the tools |
+| `tools/consistency/`, `tests/test_consistency.py` | not installed | Consistency checker for the rule, skill and template text |
+| `install.sh`, `uninstall.sh` | not installed | Install and uninstall; see Install and Uninstall |
+| `tests/` | not installed | Test runners, test tiers and template contracts; see Test |
+| `pyproject.toml` | not installed | Ruff and mypy settings, targeting the Python 3.9 runtime |
 
 ## Prerequisites
 
 - OpenCode installed and started once, so `{config}` exists.
 - A POSIX `sh`, `find`, `cmp`, `sed` and `shasum` or `sha256sum` (macOS and Linux have them; tested with macOS `/bin/sh` and `dash`, see Test).
-- Python 3.9 or newer and Node.js 20 or newer with npm. The locked dependency graph requires Node 20 even though drawio alone accepts older Node releases.
-- **Plannotator must be installed.** Its `annotate --help` must advertise `--gate`, `--json`, and `--result-file`. The harness does not install or update the standalone binary. Use the [official installation instructions](https://github.com/backnotprop/plannotator#install).
-- **draw.io Desktop CLI must be installed** for SVG/PNG exports; the MCP package does not provide it. Use the [official desktop distribution](https://github.com/jgraph/drawio-desktop/releases).
-
-The normal installation checks these review/export prerequisites without opening review sessions. It never uses a host package manager or changes a preexisting global CLI installation.
+- Python 3.9 or newer, and Node.js 20 or newer with npm. The locked dependency graph needs Node 20, although drawio alone accepts older releases.
+- Plannotator and the draw.io Desktop CLI, as `opencode/managed/dependencies.md` states. The harness checks them and never installs or updates them.
 
 ## Install
 
 ```sh
 sh install.sh
+sh install.sh --assets-only
 ```
 
-Normal installation provisions the packages locked in `dependencies/package-lock.json`, runs the actual UI/UX CLI initializer in isolation, and publishes only `ui-ux-pro-max`. It does not publish the initializer's six sibling skills. Network access is required for initial package resolution; an intact managed installation is checked offline on repeat runs. See `dependencies/README.md` for provenance and limits.
+`install.sh` runs these steps in order and stops at the first failure with a nonzero exit (2 for a wrong argument):
 
-The skill destination defaults to `$HOME/.opencode/skills/ui-ux-pro-max`; set `AGENT_HARNESS_UI_SKILL_DIR` to an absolute alternate path. Matching preexisting skill files are adopted without removal ownership; differing or incomplete existing skills block rather than being overwritten. Existing drawio server configuration is preserved. When absent, a harness-owned entry points directly to the pinned local runtime and is disabled until enabled for diagram work.
+1. **Checks before any change.** Exits 1 when `{config}` is missing. The framework guard checks that every installed file in the `workflow-*` skill folders is still the harness's own copy. The block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` must equal the repository copy; that block belongs to other tools (for example Context7), so copy their change into `opencode/AGENTS.md` and run again. `manage_workflow_agents.py check` confirms that the owned configuration values are unchanged. A failed check changes nothing.
+2. **Dependencies** (skipped with `--assets-only`). `manage_dependencies.py doctor` must report every prerequisite ready; then `provision` installs the packages locked in `dependencies/package-lock.json`, runs the UI/UX initializer in isolation and publishes only `ui-ux-pro-max`, by default to `$HOME/.opencode/skills/ui-ux-pro-max` (set `AGENT_HARNESS_UI_SKILL_DIR` to another absolute path). Network access is needed for the first resolution; an intact installation is checked offline on repeat runs. Details: [dependencies/README.md](dependencies/README.md).
+3. **List.** Before copying, the script adds `{sha256}  {path}` for every file under `opencode/` except `.DS_Store` to `{config}/.agent-harness-installed`, keeping the earlier entries. After an aborted install every file is therefore listed with the digest of whichever copy it holds.
+4. **Copy.** Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file; a leftover `{path}.harness-tmp` is replaced by the next install and deleted by `uninstall.sh`. The `workflow-*` skill folders are copied through the framework guard. Every copy is compared with its source and printed as `installed {path}`.
+5. **Dropped files.** A file an earlier install copied that the repository no longer has is deleted with its empty folders and printed as `removed {path} (no longer in the repository)`. If it was edited after that install, it is kept and stays listed, and the script exits 1 before the configuration step.
+6. **Final list.** The list is rewritten to hold exactly the installed files and any kept dropped files.
+7. **Configuration.** `manage_workflow_agents.py apply` keeps unrelated `opencode.jsonc` fields and comments, sets `default_agent` to `workflow-planner` and disables the built-in `plan` and `build` agents. A normal install also adds a harness-owned drawio MCP entry, disabled, when none exists; an existing entry is kept. See Configuration ownership and recovery.
 
-`sh install.sh --assets-only` explicitly skips dependency provisioning for offline asset-only updates and isolated installer tests; it does not prove that review/diagram dependencies are ready. To check readiness, run `python3 tools/manage_dependencies.py doctor --config-dir "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"`.
+`--assets-only` skips step 2 for offline asset updates and isolated installer tests. It does not prove that the review and diagram tools are ready; check them with `python3 tools/manage_dependencies.py doctor --config-dir "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"`.
 
-- Prints `installed {path}` per file. Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file in place; it may leave a `{path}.harness-tmp`, which the next install replaces and `uninstall.sh` deletes.
-- Writes `{sha256}  {path}` per installed file to `{config}/.agent-harness-installed`, the digest of the installed copy. A file an earlier install copied that the repository no longer has (for example a renamed skill) is deleted, with its empty folders, and printed as `removed {path} (no longer in the repository)`; if it was edited after that install it is kept, stays listed, and the script exits 1.
-- The list is updated before copying, keeping the earlier entries, so after an aborted install every file is listed with the digest of whichever copy it holds; the next complete install writes the exact list. A file that existed before the first install and that the aborted run had not reached yet keeps its own content; `uninstall.sh` then keeps it as edited and exits 1 until a complete install has run.
-- Exits 1 with a message if a copy does not equal its source afterwards.
-- A list entry that is empty, absolute or has a `..` path component is skipped with a message: neither script ever deletes outside `{config}`.
-- Exits 1, changing nothing, when `{config}` is missing.
-- Exits 1, changing nothing, when the block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` differs from the repository copy. That block belongs to other tools (for example Context7); copy their change into `opencode/AGENTS.md` and run again.
-- Preserves unrelated `opencode.jsonc` fields/comments. Fresh installation sets `default_agent` to `workflow-planner` and disables built-in plan/build agents. Private restoration state records original and installed owned values. Preflight rejects changed owned values before asset copying; unrelated edits are retained. Legacy state migration verifies its hashes and retains historical restoration evidence rather than deleting it. Explicitly released fields remain user-owned; see Configuration ownership and recovery.
-- No restart is needed: OpenCode applies a changed global `AGENTS.md` before the next model request ([Instructions, Updates](https://opencode.ai/docs/instructions#updates)) and reloads agents and skills when their files change.
+A list entry that is empty, absolute or has a `..` component is skipped with a message: neither script deletes anything outside `{config}`. No restart is needed: OpenCode applies a changed global `AGENTS.md` before the next model request ([Instructions, Updates](https://opencode.ai/docs/instructions#updates)) and reloads agents and skills when their files change.
 
 ## Uninstall
 
@@ -59,16 +58,18 @@ The skill destination defaults to `$HOME/.opencode/skills/ui-ux-pro-max`; set `A
 sh uninstall.sh
 ```
 
-- Deletes every file listed in `{config}/.agent-harness-installed` whose digest still equals a listed one (so a `git pull` without reinstalling does not matter), any leftover `{config}/.agent-harness-installed.harness-tmp`, any leftover `{path}.harness-tmp`, and the skill folders once empty, printing `removed {path}`; then deletes the list. Files that existed before the first install (for example `AGENTS.md`) were replaced without a backup; uninstall deletes them too, including the tool-managed block of `AGENTS.md`. `skills/`, `agents/` and `{config}` itself stay. An unsafe list entry (empty, absolute or with a `..` path component) is skipped and makes the script exit 1.
-- Preflights installed files, owned configuration and dependency artifacts before removal. A modified owned file/value blocks the operation; the list and installation are preserved for investigation.
-- Without the list (never installed), it prints that and exits 0.
-- Restores owned configuration fields, preserving unrelated edits, and removes only dependency artifacts the harness created whose digests still match. Adopted skills, existing MCP checkouts, global CLIs, Desktop and Plannotator survive. Without unrelated edits or explicit ownership release, configuration restoration is byte-for-byte.
+1. Without `{config}/.agent-harness-installed` (never installed) it deletes a leftover `.agent-harness-installed.harness-tmp`, says there is nothing to remove and exits 0.
+2. **Preflight.** If any listed file was edited after the install, or an entry is unsafe, the script names it and exits 1 before removing anything; the list and the installation stay for investigation. A file counts as unedited when its digest equals any of its listed digests, so a `git pull` without reinstalling does not matter. Then the owned configuration values and, when present, the dependency artifacts are checked.
+3. **Restore.** `manage_workflow_agents.py restore` returns the owned configuration fields to their recorded originals and keeps unrelated edits; without unrelated edits or an explicit release the file is restored byte for byte. `manage_dependencies.py remove` deletes only the dependency artifacts the harness created whose digests still match. Adopted skills, existing MCP checkouts, global CLIs, draw.io Desktop and Plannotator stay.
+4. **Delete.** Every listed file, each leftover `{path}.harness-tmp`, and every folder left empty (for example `managed/` and the skill folders) are deleted and printed as `removed {path}`; then the list is deleted. `skills/`, `agents/` and `{config}` itself stay.
+
+Files that existed before the first install, such as `AGENTS.md`, were replaced without a backup; uninstall deletes them too, including the tool-managed block of `AGENTS.md`.
 
 ## Configuration ownership and recovery
 
-The helper owns only its declared fields, not the whole JSONC document. Installation and removal preflight that ownership. Other programs must not write the same configuration concurrently with an operation; the helper's lock coordinates harness operations, not arbitrary editors.
+`tools/manage_workflow_agents.py` owns only its declared fields, not the whole JSONC document; install and uninstall preflight that ownership. Its lock coordinates harness operations only, so no other program may write the same configuration during an operation.
 
-If both formerly managed built-in `disabled` fields were deliberately removed, the operator can explicitly relinquish them while preserving their historical restoration evidence:
+If both formerly managed built-in `disabled` fields were deliberately removed, the operator can release them while keeping their restoration evidence:
 
 ```sh
 python3 tools/manage_workflow_agents.py release-absent-builtins \
@@ -76,9 +77,9 @@ python3 tools/manage_workflow_agents.py release-absent-builtins \
   --state "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/.agent-harness-workflow-state.json"
 ```
 
-This action changes private ownership state only. Both fields must be absent, the other owned fields must match, and legacy hashes must validate. Subsequent install/uninstall leaves the released fields untouched, including later custom values. It is not a general drift override.
+This changes the private ownership state only. Both fields must be absent, the other owned fields must match, and legacy hashes must validate. Later installs and uninstalls leave the released fields alone, including later custom values. It is not a general drift override.
 
-Apply and restore persist a private transaction journal before changing configuration. If interrupted, preserve the state, lock and any atomic-write evidence. After the original process has exited, run:
+Apply and restore write a private transaction journal before changing the configuration. If one is interrupted, keep the state, the lock and any atomic-write evidence, and after the original process has exited run:
 
 ```sh
 python3 tools/manage_workflow_agents.py recover \
@@ -86,44 +87,38 @@ python3 tools/manage_workflow_agents.py recover \
   --state "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/.agent-harness-workflow-state.json"
 ```
 
-Recovery completes only the already-recorded operation and only when the configuration matches a recorded before/after image. It proves a recorded lock owner's PID no longer exists before replacing that lock. A live/unverifiable owner, unknown edit, corrupted journal or unfinished atomic file blocks recovery for manual inspection. Do not delete evidence to bypass the check or publish its contents: private state can contain original configuration secrets. The shell asset-copy phase remains per-file recoverable, not whole-installation atomic.
+Recovery completes only the recorded operation, and only when the configuration matches a recorded before or after image. It replaces a lock only after proving that the recorded owner's process no longer exists. A live or unverifiable owner, an unknown edit, a corrupted journal or an unfinished atomic file blocks recovery for manual inspection. Never delete evidence to bypass the check, and never publish it: the private state can hold original configuration secrets. The asset copy is recoverable per file, not atomic for the whole installation.
 
 ## Test
 
 ```sh
-sh tests/test.sh
-TEST_SHELL=dash sh tests/test.sh   # both scripts under dash
-PATH=/usr/bin:/bin sh tests/test.sh   # shasum instead of sha256sum (macOS)
+sh tests/test.sh                        # install.sh and uninstall.sh in a temporary config directory
+TEST_SHELL=dash sh tests/test.sh        # both scripts under dash
+PATH=/usr/bin:/bin sh tests/test.sh     # shasum instead of sha256sum (macOS)
 sh tests/test-tiers.sh unit
 sh tests/test-tiers.sh component
 sh tests/test-tiers.sh live
 sh tests/test-tiers.sh e2e
-sh tests/test-tiers.sh mutation
-sh tests/test-tiers.sh            # every tier; live/E2E require network and host tools
+sh tests/test-tiers.sh static           # ruff format, ruff check and mypy over every tracked Python file; pip-audit of both locks
+sh tests/test-tiers.sh coverage unit    # also: coverage e2e
+sh tests/test-tiers.sh mutation unit    # also: mutation e2e
+sh tests/test-tiers.sh                  # every tier; live and e2e need network and host tools
 sh tests/test-templates.sh
+python3 -B tests/test_consistency.py
 sh tests/test-dependencies.sh
 DEPENDENCIES_LIVE=1 sh tests/test-dependencies.sh
 ```
 
-Installer smoke tests explicitly use asset-only mode in a temporary configuration directory. The default dependency test run reports live/E2E skips; `DEPENDENCIES_LIVE=1` exercises pinned packages, the real UI/UX CLI and full normal installer/uninstaller composition in isolation. Failures exit nonzero. The template gate checks exact inventory, per-file semantic contracts and source/export correspondence, with planted negative controls. These checks are not a substitute for substantive per-file review. Existing mutation smoke scripts exercise a small fixed mutant set; they do not establish exhaustive mutation coverage.
+The static, coverage and mutation tiers need the development tool environments named by `PYTHON_TOOLS_VENV` and `PYTHON_RUNTIME_VENV`, installed from `dependencies/python-dev-*.txt`; `sh tests/test-tiers.sh help` prints the usage. The coverage and mutation tiers measure the gates of `opencode/AGENTS.md` section 6.3 100 % gates over the file lists in `tests/test-tiers.sh`. The template gate checks the exact inventory, per-file contracts and that each diagram export embeds its source, with planted negative controls. These checks are structural; they do not certify that a design is correct, which is the job of review.
 
 ## Not included
 
 - Credentials and unrelated machine-specific MCP configuration.
-- The OpenCode plugin that provides the `session-id` tool required by `AGENTS.md` 9.1; it is not part of OpenCode.
-- Automatic installation of host runtimes, draw.io Desktop, or Plannotator; these are checked prerequisites, not silently installed applications.
+- The OpenCode plugin that provides the `session-id` tool that `opencode/AGENTS.md` section 9.1 Session id requires; it is not part of OpenCode.
+- Automatic installation of host runtimes, draw.io Desktop or Plannotator; these are checked prerequisites.
 
-## Skill-first workflow
+## Skills and templates
 
-| Layer | Owns |
-|---|---|
-| `AGENTS.md` | Universal rules, stated once |
-| `workflow-planner` and `workflow-builder` profiles | Phase order and handoffs |
-| `workflow-planning` skill | Selection, delivery plan, review rounds, handoff and plan changes |
-| Thirteen domain skills | Specialist methods, each pointing to its own templates |
+Who owns what is stated once, in `opencode/AGENTS.md` "Owners and skills". Every request loads `workflow-planning`; its selection table, `opencode/skills/workflow-planning/assets/templates/plans/selection-matrix.md`, maps the observed change to the skills and artifacts it needs. OpenCode's skill tool returns the skill's folder and does not load supporting files automatically ([skills documentation](https://opencode.ai/docs/skills)).
 
-Every request loads `workflow-planning`. Its selection table (`assets/templates/plans/selection-matrix.md`) maps the observed change to the skills and artifacts it needs; the agent loads only those skills and reads only the templates they point to. OpenCode's skill tool returns the skill's folder and does not load supporting files automatically ([skills documentation](https://opencode.ai/docs/skills)).
-
-Each template lives once, under its owning skill. There is no top-level template folder. Plans that were approved against the old `{config}/templates/` paths are not migrated automatically: finish them against the earlier install or replan them.
-
-The repository checks are structural: template inventory and required sections, diagram source/export pairs, installer ownership and source-to-installed equality. They do not certify that a design is correct; that is the job of review.
+Each template lives once, under its owning skill's `assets/templates/`; there is no top-level template folder. Plans approved against the old `{config}/templates/` paths are not migrated: finish them against the earlier install or replan them.

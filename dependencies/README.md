@@ -34,18 +34,17 @@ An existing directory without a valid ownership manifest, changed owned content,
 
 ## Integration
 
-Preflight existing ownership using `check` before source copies. Run `provision` before changing unrelated installation assets. The normal harness installer runs strict `doctor` before provisioning; missing review/export prerequisites block normal installation. For a fresh drawio entry, the configuration manager uses the `command` JSON in V2 `mcp.servers.drawio` with `type: "local"` and `disabled: true`, leaving activation explicit. Preserve existing drawio entries rather than replacing them. This helper does not own any configuration fields.
+`install.sh` runs strict `doctor` and then `provision` before it copies any asset; a missing review or export prerequisite blocks a normal installation. `uninstall.sh` runs `check` before it restores the configuration, and `remove` after it; both run only when `.agent-harness-dependencies` exists. For a fresh drawio entry, the configuration manager uses the `command` JSON in V2 `mcp.servers.drawio` with `type: "local"` and `disabled: true`, leaving activation explicit. Preserve existing drawio entries rather than replacing them. This helper does not own any configuration fields.
 
 `check` exit status reports ownership safety, not prerequisite readiness. A missing desktop application or Plannotator must not prevent safe uninstall; `doctor` is the strict readiness gate. `remove` needs Python only and never contacts npm or starts an MCP server.
 
 ## Prerequisites
 
 - Python 3.9 or newer.
-- Node.js **20 or newer** and npm for provisioning. Although drawio declares Node >=18, the locked graph contains a Node >=20 dependency. Missing executables produce an error, not an operating-system installation.
-- **draw.io Desktop must be installed** for the harness's diagram export workflow. It is not supplied by the MCP. `doctor` checks `drawio --version`; export/layout capability still requires the real diagram gates. See the [official desktop project](https://github.com/jgraph/drawio-desktop).
-- **Plannotator must be installed** for review workflows. `doctor` checks its version and `plannotator annotate --help` for `--gate`, `--json`, and `--result-file`, with `PLANNOTATOR_UPDATE_CHECK=0`. These probes open no review UI. Follow the [official installation documentation](https://github.com/backnotprop/plannotator#install) or select a binary from [official releases](https://github.com/backnotprop/plannotator/releases). The helper never executes a downloaded installation script or installs Plannotator itself.
+- Node.js **20 or newer** and npm for provisioning. Although drawio declares Node >=18, the locked graph contains a Node >=20 dependency. A missing executable is reported as an error; nothing is installed on the host.
+- draw.io Desktop and Plannotator, as `opencode/managed/dependencies.md` states; the MCP package does not supply draw.io Desktop.
 
-Desktop and Plannotator are reported by `check`/`doctor`, not required merely to provision packages. No package manager, `sudo`, or host modification is performed automatically.
+`doctor` runs only version and help probes, with `PLANNOTATOR_UPDATE_CHECK=0` and `DRAWIO_DISABLE_UPDATE=true`, so no review UI or browser opens. It checks `node` (20 or newer), `npm`, `drawio`, `plannotator` and Python, and requires `plannotator annotate --help` to list `--gate`, `--json` and `--result-file`. It does not check `--require-approval` (`tools/manage_dependencies.py:335`); check that flag by hand as `opencode/managed/dependencies.md` states. A passing `doctor` does not prove export or layout: the real diagram gates do. Provisioning itself needs only Python, Node and npm. The helper never runs a downloaded installation script, a package manager or `sudo`.
 
 ## Pinning boundary
 
@@ -60,4 +59,4 @@ sh tests/test-dependencies.sh
 DEPENDENCIES_LIVE=1 sh tests/test-dependencies.sh
 ```
 
-The first command runs isolated unit/component checks and explicitly skips live/E2E downloads. The second runs all four tiers, including actual npm installation, actual upstream CLI initialization, ordinary skill search with bytecode writing enabled, MCP catalog/page operations and a missing-file negative, an empty-cache offline npm failure, and the complete helper CLI lifecycle. Regression tests reject unknown cache content and forged bytecode, simulate `EXDEV` for every rename, inject intervening empty destinations, and recover interrupted root/skill publication. E2E uses fake desktop/Plannotator probes; real host readiness is a separate `doctor` check. Tests use `TMPDIR` for disposable directories and never touch the live OpenCode configuration or skill. These tests do not establish 100% coverage or mutation scores.
+The first command runs isolated unit/component checks and explicitly skips the live and e2e downloads. The second runs all four tiers, including real npm installation, real upstream CLI initialization, ordinary skill search with bytecode writing enabled, MCP catalog/page operations and a missing-file negative, an empty-cache offline npm failure, and the complete helper CLI lifecycle. Regression tests reject unknown cache content and forged bytecode, simulate `EXDEV` for every rename, inject intervening empty destinations, and recover interrupted root/skill publication. The e2e tier uses fake draw.io Desktop and Plannotator probes; real host readiness is a separate `doctor` check. Tests use `TMPDIR` for disposable directories and never touch the live OpenCode configuration or skill. These tests do not establish 100% coverage or mutation scores.
