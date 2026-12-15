@@ -36,10 +36,12 @@ Use an authorized dedicated test environment with cost and duration caps. Stop f
 
 ## Required diagrams
 
-Require `Context: search workload` showing load generator, system under test, real dependencies and observer with measurement boundaries and no shared production traffic. Require `Sequence: catalogue search` marking latency start/end and deadline at each participating boundary. Follow AGENTS.md section 8.4 timestamped source/SVG names in docs/design, 15-box limit, one file per diagram, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Context: search workload` showing load generator, system under test, real dependencies and observer with measurement boundaries and no shared production traffic. Require `Sequence: catalogue search` marking latency start/end and deadline at each participating boundary.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The performance owner binds exact environment preflight, load, sample-validation, threshold-evaluation and cleanup commands with absolute working directory, configuration digest and report paths. Commands and project thresholds are **unbound**. Pass requires valid sample population, every prebound threshold met for steady/boundary/recovery, overload behavior within safety policy, correctness mismatches 0 and cleanup counts 0; verification commands exit 0. Unapproved objectives or missing samples block a performance claim.
 
-Bind section 8.4 checks: fresh export/source count 1, target checks exit 0, box check `ok`. This experiment does not replace unit/e2e coverage or mutation gates; documentation authoring itself has none.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. This experiment does not replace unit/e2e coverage or mutation gates; documentation authoring itself has none.

@@ -10,7 +10,7 @@ Select when collection, retention, archival, export, restoration, or deletion ch
 
 | Copy/location | Acquisition and writer | Recipients | Retention clock/start | Deletion mechanism | Verification |
 |---|---|---|---|---|---|
-| <primary/cache/log/backup/export> | <event/owner> | <roles/processors> | <duration/event> | <action> | <evidence> |
+| {primary/cache/log/backup/export} | {event/owner} | {roles/processors} | {duration/event} | {action} | {evidence} |
 
 ## Transition rules
 
@@ -22,13 +22,13 @@ For every sharing path, record originating data class, receiving party, permitte
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram showing lifecycle states, clocks, legal-hold guards, failure states, and disposal proof. Add a **flowchart** tracing copies and deletion propagation through stores, processors, logs, and backups.
 
-Create a **state** main diagram showing lifecycle states, clocks, legal-hold guards, failure states, and disposal proof. Add a **flowchart** tracing copies and deletion propagation through stores, processors, logs, and backups. Apply AGENTS.md section 8.4 storage, export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Disposal and restoration gates
 
-Bind retention-clock, deletion-propagation, and backup-restore tests to inspected project commands. Record absolute working directory, exact command, definition path:line, test clock/fixtures, expected exit/output. Require exit 0, zero expired accessible copies after the stated deadline, holds preserved, and zero resurrected deleted records after restore. If checks do not exist, block execution pending their named implementation. Record section 8.4 diagram gate commands/results.
+Bind retention-clock, deletion-propagation, and backup-restore tests to inspected project commands. Record absolute working directory, exact command, definition path:line, test clock/fixtures, expected exit/output. Require exit 0, zero expired accessible copies after the stated deadline, holds preserved, and zero resurrected deleted records after restore. If checks do not exist, block execution pending their named implementation. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

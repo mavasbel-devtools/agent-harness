@@ -14,7 +14,7 @@ Explicitly load `ui-ux-pro-max`. Search one observable outcome at a time: for ex
 
 | Task/element | Criterion or platform requirement | Keyboard/input behavior | Name/role/state/announcement | Manual method | Expected result |
 |---|---|---|---|---|---|
-| <target> | <verified requirement> | <steps> | <semantics> | <AT/device steps> | <binary observation> |
+| {target} | {verified requirement} | {steps} | {semantics} | {AT/device steps} | {binary observation} |
 
 Specify focus entry/order/return, error identification and summary, contrast measurements, zoom/reflow/text resizing, reduced motion, media alternatives, authentication, and pointer/gesture alternatives as applicable. Record actual tested values rather than copying mobile-only targets onto web controls.
 
@@ -24,13 +24,13 @@ For each failed criterion, record affected task, user impact, reproducible evide
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of keyboard/assistive task navigation, error recovery, and escape paths. Add a **state** diagram for focus and announcements across modal, validation, or asynchronous states.
 
-Create a **flowchart** main diagram of keyboard/assistive task navigation, error recovery, and escape paths. Add a **state** diagram for focus and announcements across modal, validation, or asynchronous states. Apply AGENTS.md section 8.4 storage/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Automated and manual gates
 
-Bind the real accessibility test command and report validator from project definitions: absolute working directory, exact invocation, definition path:line, matrix, expected exit/output. Require exit 0 and zero unresolved target-level findings. For manual tasks, record literal steps, expected observation, observed result, tester, and evidence; bind their result-record check to a real command requiring every row pass. Missing checks or untested matrix entries block conformance claims. Record section 8.4 diagram gates.
+Bind the real accessibility test command and report validator from project definitions: absolute working directory, exact invocation, definition path:line, matrix, expected exit/output. Require exit 0 and zero unresolved target-level findings. For manual tasks, record literal steps, expected observation, observed result, tester, and evidence; bind their result-record check to a real command requiring every row pass. Missing checks or untested matrix entries block conformance claims. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

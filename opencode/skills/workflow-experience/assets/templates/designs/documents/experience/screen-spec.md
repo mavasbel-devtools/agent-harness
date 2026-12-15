@@ -14,7 +14,7 @@ Describe regions in visual and semantic reading order, headings/landmarks, prima
 
 | Screen state | Data condition | Visible regions/copy source | Enabled actions | Focus/announcement | Exit |
 |---|---|---|---|---|---|
-| <initial/loading/empty/ready/error/denied> | <condition> | <layout and content reference> | <actions> | <behavior> | <transition> |
+| {initial/loading/empty/ready/error/denied} | {condition} | {layout and content reference} | {actions} | {behavior} | {transition} |
 
 ## Guidance verification
 
@@ -22,13 +22,13 @@ Load `ui-ux-pro-max` explicitly. Search one focused outcome such as obscured foc
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram of screen states and route/action guards. Add a **flowchart** for entry, primary task, back navigation, and recovery. Include annotated wireframes as supplemental visual evidence.
 
-Create a **state** main diagram of screen states and route/action guards. Add a **flowchart** for entry, primary task, back navigation, and recovery. Include annotated wireframes as supplemental visual evidence. Apply AGENTS.md section 8.4 supported diagram kinds, storage, source/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Screen acceptance gates
 
-Bind actual route/E2E, screenshot comparison, and accessibility commands from project definitions, with absolute working directory, exact invocation, definition path:line, viewport/theme/locale matrix, and expected exit/output. Require exit 0, zero unexplained screenshot changes, clipped critical content, missing states, or unreachable actions. Missing tools are planned checks and block execution until present. Record section 8.4 diagram gates.
+Bind actual route/E2E, screenshot comparison, and accessibility commands from project definitions, with absolute working directory, exact invocation, definition path:line, viewport/theme/locale matrix, and expected exit/output. Require exit 0, zero unexplained screenshot changes, clipped critical content, missing states, or unreachable actions. Missing tools are planned checks and block execution until present. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

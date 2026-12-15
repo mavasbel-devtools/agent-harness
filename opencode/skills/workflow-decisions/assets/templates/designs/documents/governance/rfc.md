@@ -20,17 +20,17 @@ Compare the proposal, a simpler alternative, and no change against explicit crit
 
 | Decision question | Options | Needed evidence | Accountable reviewer | Resolution |
 |---|---|---|---|---|
-| <question> | <choices> | <proof> | <role> | <pending/decision and rationale> |
+| {question} | {choices} | {proof} | {role} | {pending/decision and rationale} |
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** main diagram showing affected parties and changed boundaries. Add an **architecture** diagram for the proposed mechanism and a **sequence** per proposed use case including refusal and recovery.
 
-Create a **context** main diagram showing affected parties and changed boundaries. Add an **architecture** diagram for the proposed mechanism and a **sequence** per proposed use case including refusal and recovery. Apply AGENTS.md section 8.4 storage, source/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Decision-readiness gates
 
-Bind proposal experiments/prototypes and evidence checks to existing project commands, with absolute working directory, exact invocation, definition path:line, and expected exit/output. Require exit 0, every decision question resolved or explicitly blocking, and all stated feasibility thresholds met. Missing experiments are named planned work, not runnable placeholders. Record section 8.4 diagram commands/results and Plannotator verdict before marking accepted; acceptance leads to an ADR where durable rules result.
+Bind proposal experiments/prototypes and evidence checks to existing project commands, with absolute working directory, exact invocation, definition path:line, and expected exit/output. Require exit 0, every decision question resolved or explicitly blocking, and all stated feasibility thresholds met. Missing experiments are named planned work, not runnable placeholders. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams) and Plannotator verdict before marking accepted; acceptance leads to an ADR where durable rules result.
 
 ## Negative requirements
 

@@ -37,10 +37,12 @@ Run each row independently, including when the runner changes row order. Key quo
 
 ## Required diagrams
 
-Require a flowchart titled `Flowchart: delivery quote partitions`: input validity decision, negative rejection, threshold decision, paid delivery and free delivery, with edge conditions matching every row. Use only this one level of decision detail. Apply AGENTS.md section 8.4: timestamped main .drawio and .drawio.svg under docs/design, supplementary kind/scope names, one diagram per file, at most 15 boxes, exact tree names, working zoom links and one embed per diagram. Finish the adopted document with the Diagrams table (file, kind, title, parent, embed).
+Require a flowchart titled `Flowchart: delivery quote partitions`: input validity decision, negative rejection, threshold decision, paid delivery and free delivery, with edge conditions matching every row. Use only this one level of decision detail.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The project test owner must bind an exact outline-runner command, absolute working directory, row selectors, evidence report and cleanup command. They are **unbound** here; no placeholder is executable. Pass requires every example row executed once with its own tag, every assertion matched and exit 0; zero skipped or missing rows; and zero retained quote fixtures. Map each row to applicable test tiers and record reasons for excluded tiers and failure modes.
 
-Bind section 8.4 diagram commands to concrete filenames: SVG newer than source and embedded source count 1; target-existence checks exit 0; drawio-design box check prints `ok`. Unknown policy or command bindings block adoption. Documentation-only template changes have no runtime coverage or mutation gate; adopted code keeps its required tier gates.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams on the concrete diagram files of the adopted document. Unknown policy or command bindings block adoption. Documentation-only template changes have no runtime coverage or mutation gate; adopted code keeps its required tier gates.

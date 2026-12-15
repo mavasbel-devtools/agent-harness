@@ -4,7 +4,7 @@ Preserve enough verified state for another session to resume without repeating c
 
 ## Record selection and identity
 
-Select at intake when no current record exists, or update the existing record on resume/handover. The completed file is docs/sessions/{session_id}.md with heading `Session {session_id}`. Resolve the active ID with the session-id tool. Subagents do not create or update session records; their launcher records their returns. Follow AGENTS.md section 9 rather than creating a second competing history.
+Select at intake when no current record exists, or update the existing record on resume/handover. The completed file is docs/sessions/{session_id}.md with heading `Session {session_id}`. Resolve the active ID with the session-id tool. Subagents do not create or update session records; their launcher records their returns. Follow `AGENTS.md` section 9 Session continuity rather than creating a second competing history.
 
 ## Status
 
@@ -20,13 +20,13 @@ Record request/intake scope, approval source, bound plan/digest, review result p
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram of session phase transitions, approval guards, blocked/parked states, and closure. Do not misplace diagrams in docs/sessions.
 
-Create a **state** main diagram of session phase transitions, approval guards, blocked/parked states, and closure. Store it in docs/design and reference it from the record; AGENTS.md section 8.4 governs filenames, exports, embeds, inventory, and gates. Do not misplace diagrams in docs/sessions.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Continuity and closure gates
 
-Bind the actual session-record consistency and residue checks to inspected project definitions: absolute working directory, exact command, definition path:line, expected exit/output. Require exit 0, ledger/status counts equal, all completed gates evidenced, changed paths complete, and no unaccounted owned residue. Record section 8.4 diagram commands/results. If no checker exists, name the planned check and block validated-closure claims until implemented.
+Bind the actual session-record consistency and residue checks to inspected project definitions: absolute working directory, exact command, definition path:line, expected exit/output. Require exit 0, ledger/status counts equal, all completed gates evidenced, changed paths complete, and no unaccounted owned residue. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams). If no checker exists, name the planned check and block validated-closure claims until implemented.
 
 ## Final status and negative requirements
 

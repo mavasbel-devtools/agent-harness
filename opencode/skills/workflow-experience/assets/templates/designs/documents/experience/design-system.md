@@ -14,7 +14,7 @@ Load `ui-ux-pro-max` explicitly. For a new system, use its design-system search 
 
 | Primitive | Semantic token/meaning | Component binding | Theme values | Unit/constraint | Source |
 |---|---|---|---|---|---|
-| <value> | <role> | <component part/state> | <light/dark/other> | <rule> | <provenance> |
+| {value} | {role} | {component part/state} | {light/dark/other} | {rule} | {provenance} |
 
 Define typography scales/fallbacks, spacing/layout scales, radius/elevation, icon family/semantics, contrast pairs, motion purpose/duration/easing, and reduced-motion alternatives. Explain primitive → semantic → component references, override precedence, and allowed exceptions with owners. Link component specifications for behavior.
 
@@ -26,13 +26,13 @@ Inventory consuming components, deprecated tokens, replacements, migration order
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create an **architecture** main diagram of primitive, semantic, and component token layers, theme bindings, and override direction. Add a **flowchart** of master/page resolution and invalid-token rejection. Visual swatches are supplemental.
 
-Create an **architecture** main diagram of primitive, semantic, and component token layers, theme bindings, and override direction. Add a **flowchart** of master/page resolution and invalid-token rejection. Visual swatches are supplemental. Apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## System consistency gates
 
-Bind real token-reference validation, contrast, and cross-theme visual commands with absolute working directory, exact invocation, definition path:line, fixture scope, expected exit/output. Require exit 0, zero unresolved/cyclic tokens, all declared contrast targets met, zero unauthorized hardcoded exceptions, and approved visual baselines across themes. Missing checks block execution until implemented. Record section 8.4 diagram gates.
+Bind real token-reference validation, contrast, and cross-theme visual commands with absolute working directory, exact invocation, definition path:line, fixture scope, expected exit/output. Require exit 0, zero unresolved/cyclic tokens, all declared contrast targets met, zero unauthorized hardcoded exceptions, and approved visual baselines across themes. Missing checks block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

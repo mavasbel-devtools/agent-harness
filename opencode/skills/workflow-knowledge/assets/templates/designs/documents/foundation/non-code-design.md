@@ -14,7 +14,7 @@ List sections in reading order, the decision each supports, mandatory facts, aut
 
 | Requested item | Deliverable location | Observable acceptance | Source evidence | Verifier |
 |---|---|---|---|---|
-| <item> | <absolute path/section> | <binary criterion> | <path/URL> | <role> |
+| {item} | {absolute path/section} | {binary criterion} | {path/URL} | {role} |
 
 ## Revision and recovery
 
@@ -24,13 +24,13 @@ Define reversal of publication: who may withdraw or replace the artifact, the pr
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** diagram identifying reader, deliverable, source authorities, and receiving workflow. For a procedure, add a **flowchart** with decisions and failure exits.
 
-Create a **context** diagram identifying reader, deliverable, source authorities, and receiving workflow. For a procedure, add a **flowchart** with decisions and failure exits. Apply AGENTS.md section 8.4 even though this is non-code work: main diagram, source/export, embeds, inventory, and gates are required.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Publication gates
 
-Bind the actual document/link/format validator and export inspection command, with absolute working directory, exact invocation, source definition path:line or installed tool evidence, and expected exit/output. Require exit 0, zero missing requested items, broken links, unverified factual claims, or private identifiers. If no validator exists, specify the planned check and block publication until it runs. Record the section 8.4 diagram commands/results. Tests, coverage, and mutation are exempt only because no code is changed; write that reason in the completed artifact.
+Bind the actual document/link/format validator and export inspection command, with absolute working directory, exact invocation, source definition path:line or installed tool evidence, and expected exit/output. Require exit 0, zero missing requested items, broken links, unverified factual claims, or private identifiers. If no validator exists, specify the planned check and block publication until it runs. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams). Tests, coverage, and mutation are exempt only because no code is changed; write that reason in the completed artifact.
 
 ## Negative requirements
 

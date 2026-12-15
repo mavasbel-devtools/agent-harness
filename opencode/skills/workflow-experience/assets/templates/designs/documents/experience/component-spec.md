@@ -14,7 +14,7 @@ Specify inputs, slots, defaults, controlled/uncontrolled ownership if applicable
 
 | Current state | Pointer/key/assistive event | Guard | Next state | Emitted event | Focus and announcement |
 |---|---|---|---|---|---|
-| <state> | <event> | <condition> | <state> | <payload/order> | <behavior> |
+| {state} | {event} | {condition} | {state} | {payload/order} | {behavior} |
 
 Include disabled, hovered, focused, pressed, selected/expanded, pending, invalid, and failed states where meaningful. Define repeated activation, animation interruption, cleanup/unmount, and reduced-motion behavior.
 
@@ -26,13 +26,15 @@ Explicitly load `ui-ux-pro-max`; choose one outcome-specific domain query for th
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram of control states, events, guards, and disabled/error transitions. Add a **sequence** per component use case showing consumer events, focus, and asynchronous resolution.
 
-Create a **state** main diagram of control states, events, guards, and disabled/error transitions. Add a **sequence** per component use case showing consumer events, focus, and asynchronous resolution. Supplement with anatomy drawings; apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Add anatomy drawings where the states alone do not show the layout.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Component acceptance gates
 
-Bind real interaction, visual, and accessibility test commands from source definitions. Record absolute working directory, exact command, definition path:line, variant/input/theme matrix, expected exit/output. Require exit 0, every transition exercised, correct event count/order, zero focus/semantic defects, and zero unexplained visual differences. Missing tests block execution until implemented. Record section 8.4 diagram gates.
+Bind real interaction, visual, and accessibility test commands from source definitions. Record absolute working directory, exact command, definition path:line, variant/input/theme matrix, expected exit/output. Require exit 0, every transition exercised, correct event count/order, zero focus/semantic defects, and zero unexplained visual differences. Missing tests block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

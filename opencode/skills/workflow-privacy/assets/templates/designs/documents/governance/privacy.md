@@ -10,7 +10,7 @@ Select for personal-data collection, inference, sharing, retention, location, or
 
 | Element including inferred data | Source | Necessary purpose | Confirmed legal basis | Recipients/location | Retention/deletion reference |
 |---|---|---|---|---|---|
-| <element> | <origin> | <why needed> | <evidence and verifier> | <parties/regions> | <lifecycle section> |
+| {element} | {origin} | {why needed} | {evidence and verifier} | {parties/regions} | {lifecycle section} |
 
 ## Rights and consent mechanics
 
@@ -22,13 +22,13 @@ Record risk event, harm to individuals, likelihood/severity evidence, minimizati
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of personal-data collection, transformation, stores, processors, recipients, and deletion paths; label purposes and location boundaries. Add a **state** diagram for consent/rights processing when applicable.
 
-Create a **flowchart** main diagram of personal-data collection, transformation, stores, processors, recipients, and deletion paths; label purposes and location boundaries. Add a **state** diagram for consent/rights processing when applicable. Store all diagram sources/exports in the design directory and follow AGENTS.md section 8.4 embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Privacy proof gates
 
-Bind data-minimization, redaction, rights, and deletion-propagation checks to real project commands. Record absolute working directory, exact command, definition path:line, synthetic fixtures, expected exit/output. Require exit 0, zero unauthorized disclosures, excluded fields absent, and every rights request within the confirmed deadline. Missing checks or legal confirmation block approval. Record section 8.4 diagram commands/results.
+Bind data-minimization, redaction, rights, and deletion-propagation checks to real project commands. Record absolute working directory, exact command, definition path:line, synthetic fixtures, expected exit/output. Require exit 0, zero unauthorized disclosures, excluded fields absent, and every rights request within the confirmed deadline. Missing checks or legal confirmation block approval. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

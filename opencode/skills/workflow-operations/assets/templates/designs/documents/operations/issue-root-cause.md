@@ -14,7 +14,7 @@ State exact input fixture, setup, working directory, command/action sequence, ex
 
 | Hypothesis | Predicted observation | Discriminating check | Observed result | Supported/rejected/unknown |
 |---|---|---|---|---|
-| <cause> | <prediction> | <bound command> | <evidence> | <decision> |
+| {cause} | {prediction} | {bound command} | {evidence} | {decision} |
 
 ## Confirmed cause and repair boundary
 
@@ -22,13 +22,13 @@ Explain the failing invariant, exact source/dependency boundary, why the evidenc
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **sequence** main diagram of the failing use case, showing the first divergent event and failure propagation. Add a **flowchart** of diagnostic decisions when several hypotheses were tested.
 
-Create a **sequence** main diagram of the failing use case, showing the first divergent event and failure propagation. Add a **flowchart** of diagnostic decisions when several hypotheses were tested. Apply AGENTS.md section 8.4 supported kinds, storage, source/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Reproduction and regression gates
 
-Bind the real reproduction, positive control, regression test, and affected gate to inspected definitions; record absolute working directory, exact command, definition path:line, fixtures, expected exit/output. Require reproduction to fail with the specific original symptom before repair, then regression/controls exit 0 with zero new failures after repair. Missing checks keep the issue unverified until implemented. Record section 8.4 diagram gates.
+Bind the real reproduction, positive control, regression test, and affected gate to inspected definitions; record absolute working directory, exact command, definition path:line, fixtures, expected exit/output. Require reproduction to fail with the specific original symptom before repair, then regression/controls exit 0 with zero new failures after repair. Missing checks keep the issue unverified until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

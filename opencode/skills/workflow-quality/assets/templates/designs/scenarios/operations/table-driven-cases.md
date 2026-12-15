@@ -36,10 +36,12 @@ Use a non-delivering test destination, never a real on-call channel. Reset confi
 
 ## Required diagrams
 
-Require `Flowchart: alert route precedence` showing maintenance guard first, validity rejection, criticality and owner-availability decisions with the four terminal routes. Edge predicates must match the table; no new rule may exist only in the diagram. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, main/supplementary names, one file per diagram, 15-box limit, exact tree names, zoom links and once-only embeds. End with the Diagrams table (file, kind, title, parent, embed).
+Require `Flowchart: alert route precedence` showing maintenance guard first, validity rejection, criticality and owner-availability decisions with the four terminal routes. Edge predicates must match the table; no new rule may exist only in the diagram.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The rule owner binds exact table-expansion, evaluation, predicate-mutation-negative and cleanup commands with absolute working directory, input table, selectors and evidence report. Commands are **unbound**. Pass requires eight distinct valid combinations, zero uncovered or multiply selected outcomes, expected routes/counts for every case, the mutated maintenance predicate rejected with the discriminating tuple recorded, restored config digest equal and cleanup counts 0; verification runners exit 0. Missing policy or domain bindings blocks completion.
 
-Bind section 8.4 concrete checks: fresh SVG with embedded source count 1, target checks exit 0 and box check `ok`. Template documentation has no runtime coverage/mutation gate; adopted rules retain applicable unit/e2e requirements.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Template documentation has no runtime coverage/mutation gate; adopted rules retain applicable unit/e2e requirements.

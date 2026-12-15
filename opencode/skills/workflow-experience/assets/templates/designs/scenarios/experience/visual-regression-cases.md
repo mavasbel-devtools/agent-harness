@@ -35,10 +35,12 @@ Use fresh profiles and run-owned output directories; do not overwrite the canoni
 
 ## Required diagrams
 
-Require `Flowchart: visual baseline decision` showing readiness, capture, stability/comparison, regression rejection and separately approved baseline update. Include guards preventing auto-approval and masked-required-content acceptance. Screenshots remain evidence, not a new diagram kind. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one diagram per file, 15-box limit, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Flowchart: visual baseline decision` showing readiness, capture, stability/comparison, regression rejection and separately approved baseline update. Include guards preventing auto-approval and masked-required-content acceptance. Screenshots remain evidence, not a new diagram kind.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The visual test owner binds exact capture, comparison, manifest-validation, baseline-integrity and cleanup commands with absolute working directories, capture selectors, tolerance configuration and evidence paths. These are **unbound**. Pass requires every capture present, stability and unchanged positive control within tolerance, intentional hidden-total negative rejected, zero unreviewed differences, zero unapproved baseline edits and cleanup counts 0; verifiers exit 0. Missing approved baselines, environment pins or tolerances blocks the visual result.
 
-Bind concrete section 8.4 checks: fresh export/source count 1, target checks exit 0, box check `ok`. Documentation authoring itself has no runtime coverage/mutation gate; visual comparison does not replace adopted code's required test tiers.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Documentation authoring itself has no runtime coverage/mutation gate; visual comparison does not replace adopted code's required test tiers.

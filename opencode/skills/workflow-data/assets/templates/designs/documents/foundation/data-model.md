@@ -10,13 +10,13 @@ Select for new or changed persisted structures, relationships, queries, or consi
 
 | Entity | Business meaning | Primary key | Lifecycle owner |
 |---|---|---|---|
-| <entity> | <fact> | <key and generation> | <owner> |
+| {entity} | {fact} | {key and generation} | {owner} |
 
 ## Attribute domains
 
 | Entity.attribute | Type/unit | Nullability | Domain/check | Default and source | Classification |
 |---|---|---|---|---|---|
-| <field> | <type/unit> | <rule> | <range/format> | <value or no default> | <data class> |
+| {field} | {type/unit} | {rule} | {range/format} | {value or no default} | {data class} |
 
 ## Relationships and transactions
 
@@ -26,17 +26,17 @@ Record source/target keys, minimum/maximum cardinality, uniqueness, foreign-key 
 
 | Query/use case | Access path/index | Dataset scale evidence | Ordering/pagination | Consistency | Bound |
 |---|---|---|---|---|---|
-| <query> | <index or justified scan> | <measurement> | <stable rule> | <level> | <limit> |
+| {query} | {index or justified scan} | {measurement} | {stable rule} | {level} | {limit} |
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **data model** diagram with entities, keys, cardinalities, and ownership. Add a **state** diagram when persisted status constrains updates.
 
-Create a **data model** diagram with entities, keys, cardinalities, and ownership. Add a **state** diagram when persisted status constrains updates. Use AGENTS.md section 8.4 for source/export, naming, embeds, links, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Integrity gates
 
-Bind schema validation, integrity fixtures, concurrent-write tests, and query-plan checks to real project commands; record absolute working directory, exact command, definition path:line, dataset, and expected exit/output. Require exit 0, zero violated constraints, and query bounds met on the declared dataset. Missing commands block execution until implemented. Run and record section 8.4 diagram gates.
+Bind schema validation, integrity fixtures, concurrent-write tests, and query-plan checks to real project commands; record absolute working directory, exact command, definition path:line, dataset, and expected exit/output. Require exit 0, zero violated constraints, and query bounds met on the declared dataset. Missing commands block execution until implemented. Run the diagram gate of `AGENTS.md` section 8.4 Diagrams and record its results.
 
 ## Negative requirements
 

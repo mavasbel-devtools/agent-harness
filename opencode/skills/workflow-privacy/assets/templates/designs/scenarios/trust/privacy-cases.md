@@ -34,10 +34,12 @@ Keep tests in an authorized non-customer environment with run-specific subject a
 
 ## Required diagrams
 
-Require `Context: recommendation data destinations` with reader, collection boundary, profile store, recommender, telemetry and export/backup destinations; label each transferred field set and purpose. Require `State: recommendation consent` with disabled, enabled, withdrawn and deletion-pending/completed states, effective processing cutoff and deletion guard. Apply AGENTS.md section 8.4 timestamped main/supplementary source/SVG pairs in docs/design, one diagram per file, 15-box limit, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Context: recommendation data destinations` with reader, collection boundary, profile store, recommender, telemetry and export/backup destinations; label each transferred field set and purpose. Require `State: recommendation consent` with disabled, enabled, withdrawn and deletion-pending/completed states, effective processing cutoff and deletion guard.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The privacy/data owners bind exact lifecycle runner, payload/log sentinel scan, subject inventory, processor verification, controlled-clock and cleanup commands with absolute working directories, case tags and sanitized report paths. Commands and policy times are **unbound**. Pass requires every lifecycle case satisfied, unauthorized fields/sentinels/disclosures 0, post-cutoff processing 0, deletion within bound deadlines at every inventoried destination, unrelated-subject digest unchanged and zero undeclared residue; verifiers exit 0. Unknown processor behavior, lawful-purpose decision or retention rule blocks the corresponding claim.
 
-Bind concrete section 8.4 checks: fresh export/source count 1, target checks exit 0, box check `ok`. Map cases to policy clauses and applicable tiers. Template authoring has no runtime coverage/mutation run; implemented processing retains its code gates.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Map cases to policy clauses and applicable tiers. Template authoring has no runtime coverage/mutation run; implemented processing retains its code gates.

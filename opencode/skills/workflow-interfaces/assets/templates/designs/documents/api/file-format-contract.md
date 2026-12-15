@@ -12,7 +12,7 @@ Define magic/version markers, character encoding, byte order if relevant, line e
 
 | Record/field | Syntax/type | Semantic constraint | Default/absence | Reader error |
 |---|---|---|---|---|
-| <element> | <grammar> | <domain> | <meaning> | <location/code> |
+| {element} | {grammar} | {domain} | {meaning} | {location/code} |
 
 ## Read/write transactions
 
@@ -20,13 +20,13 @@ State parser resource bounds, streaming rules, atomic write/replace strategy, pe
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram for detect → parse → validate → use/write → commit, with corruption and unsupported-version exits. Add a **data model** diagram of record relationships when references span records.
 
-Create a **flowchart** main diagram for detect → parse → validate → use/write → commit, with corruption and unsupported-version exits. Add a **data model** diagram of record relationships when references span records. Apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Corpus gates
 
-Bind actual parser/schema validation and round-trip fixture commands: absolute working directory, exact command, definition path:line, valid/invalid corpus, expected exit/output. Require test-runner exit 0, all valid files accepted, all invalid files rejected with defined location/code, and semantic round trips equal; canonical bytes must match where promised. Missing tools block execution until their named checks exist. Record section 8.4 diagram commands/results.
+Bind actual parser/schema validation and round-trip fixture commands: absolute working directory, exact command, definition path:line, valid/invalid corpus, expected exit/output. Require test-runner exit 0, all valid files accepted, all invalid files rejected with defined location/code, and semantic round trips equal; canonical bytes must match where promised. Missing tools block execution until their named checks exist. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

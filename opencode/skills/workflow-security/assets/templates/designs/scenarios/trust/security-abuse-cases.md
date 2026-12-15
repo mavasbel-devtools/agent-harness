@@ -31,10 +31,12 @@ Restrict tests to owned synthetic resources and allowlisted endpoints. Abort if 
 
 ## Required diagrams
 
-Require `Context: report trust boundaries` showing attacker-controlled client, trusted identity source, report service and tenant data boundary with editable/trusted data distinguished. Require `Sequence: read tenant report` showing identity verification, tenant authorization before data release, allow and denied branches. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one diagram per file, 15-box limit, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Context: report trust boundaries` showing attacker-controlled client, trusted identity source, report service and tenant data boundary with editable/trusted data distinguished. Require `Sequence: read tenant report` showing identity verification, tenant authorization before data release, allow and denied branches.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The security owner binds exact authorized test runner, allowlist preflight, independent integrity/access query, audit/redaction verifier and cleanup commands with absolute working directories, case tags and report paths. Commands are **unbound**. Pass requires legitimate access succeeds, all abuse rows denied as bound, leaked sentinels 0, unauthorized reads/writes 0, protected digest unchanged, required audit events present, exposed credentials 0 and cleanup counts 0; verification runners exit 0. Unknown authorization policy or absent test permission blocks execution.
 
-Bind concrete section 8.4 checks: fresh export/source count 1, target checks exit 0, box check `ok`. Map each abuse to the threat and applicable tiers; documentation-only authoring has no runtime coverage/mutation gate, while adopted code retains its gates.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Map each abuse to the threat and applicable tiers; documentation-only authoring has no runtime coverage/mutation gate, while adopted code retains its gates.

@@ -33,10 +33,12 @@ Observer records measured detection, acknowledgement and recovery durations, pas
 
 ## Required diagrams
 
-Require `Flowchart: stalled worker response` showing verify alarm, scope check, diagnose, approved restart, recovery validation, escalation and abort/restore branches. Require `Sequence: stalled worker drill` showing injector, alarm, responder and worker with detection and recovery timing boundaries. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one diagram per file, 15-box limit, exact node names, zoom links and once-only embeds; finish with the Diagrams table (file, kind, title, parent, embed).
+Require `Flowchart: stalled worker response` showing verify alarm, scope check, diagnose, approved restart, recovery validation, escalation and abort/restore branches. Require `Sequence: stalled worker drill` showing injector, alarm, responder and worker with detection and recovery timing boundaries.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The commander binds exact preflight, pause, alarm-query, restart/resume, job-reconciliation and cleanup commands, absolute working directories, allowlisted targets and evidence paths. These commands are **unbound**. Pass requires healthy controls before/after, measured timings within approved objectives, seeded jobs completed once, refused out-of-scope action, zero out-of-scope impact and zero unrestored controls/residue; verification commands exit 0. Injection requires separate explicit authorization even after binding.
 
-Bind section 8.4 diagram checks: fresh export/source count 1, all link/embed checks exit 0, box check `ok`. This operational exercise has no source coverage/mutation gate by itself; changed automation still requires its code gates.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. This operational exercise has no source coverage/mutation gate by itself; changed automation still requires its code gates.

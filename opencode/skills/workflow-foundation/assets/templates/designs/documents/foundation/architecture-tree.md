@@ -10,7 +10,7 @@ Select for code work that adds or changes responsibilities, dependencies, or com
 
 | Exact node name | Parent | Kind | Responsibility | Absolute source path | Use case | Unit/E2E source scope |
 |---|---|---|---|---|---|---|
-| <name used unchanged in code> | <parent> | <core/port/adapter/composition root> | <single purpose> | <path> | <scenario> | <included files> |
+| {name used unchanged in code} | {parent} | {core/port/adapter/composition root} | {single purpose} | {path} | {scenario} | {included files} |
 
 The domain core depends on no external system. Inbound adapters use inbound ports; outbound adapters implement outbound ports. Each adapter is one module at the port level. Port arguments and returns use abstraction types. Name the one composition root and its wiring responsibilities.
 
@@ -20,13 +20,13 @@ Record source node, target node, compile/runtime direction, reason, and forbidde
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create an **architecture** main diagram showing core, ports, adapters, external systems, composition root, and directed dependencies. Add a **context** diagram if external boundaries change.
 
-Create an **architecture** main diagram showing core, ports, adapters, external systems, composition root, and directed dependencies. Add a **context** diagram if external boundaries change. Apply AGENTS.md section 8.4, including unchanged node names, zoom diagrams, exports, embeds, inventory, and binary diagram gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Dependency and allocation gates
 
-Bind the repository dependency checker and source-inventory/scenario checker before approval: absolute working directory, exact command, definition path:line, expected exit and report. Missing tools require a named planned check and block execution until it exists. Required results: exit 0, zero forbidden edges, zero unassigned modules/use cases, and unloaded files included as zero in coverage scope. Record diagram commands and results from AGENTS.md section 8.4.
+Bind the repository dependency checker and source-inventory/scenario checker before approval: absolute working directory, exact command, definition path:line, expected exit and report. Missing tools require a named planned check and block execution until it exists. Required results: exit 0, zero forbidden edges, zero unassigned modules/use cases, and unloaded files included as zero in coverage scope. Record diagram commands and results from `AGENTS.md` section 8.4 Diagrams.
 
 ## Negative requirements
 

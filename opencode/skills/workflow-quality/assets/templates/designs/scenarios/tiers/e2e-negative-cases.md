@@ -28,10 +28,12 @@ Limit fault routes and access changes to the run's resources. Register restorati
 
 ## Required diagrams
 
-Require `Sequence: upload document` showing entry point, composition root, metadata store and object adapter with each failure boundary and absence of publication. Require `State: upload recovery` with idle, transferring, ready, failed, cancelled and retry states; label cleanup and no-late-success guard. Follow AGENTS.md section 8.4 source/SVG naming in docs/design, one file per diagram, 15-box maximum, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: upload document` showing entry point, composition root, metadata store and object adapter with each failure boundary and absence of publication. Require `State: upload recovery` with idle, transferring, ready, failed, cancelled and retry states; label cleanup and no-late-success guard.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The e2e/fault owner binds exact baseline, injection, fault-observation, negative-runner, restoration and inventory commands with absolute working directories, case tags and evidence paths. These are **unbound**. Pass requires control succeeds before/after, every selected rejection is asserted by a runner exiting 0, expected side effects exactly match, no late completion, restored-fault count 0, residue count 0 and granularity missing count 0. Run every selected negative case inside the host E2E suite's own measurement: the host suite must still report exact 100% E2E-only line coverage and exact 100% E2E-only branch coverage over its assigned scope (unloaded files count as 0%, no rounding, no tier merging) and an exact 100% E2E-only mutation score; these negative cases supply failure evidence and never replace those gates.
 
-Bind concrete section 8.4 diagram checks: fresh SVG/source count 1, target checks exit 0 and box check `ok`. Unknown limits or unsafe fault controls block the affected case. Runtime gates are inapplicable only to authoring this documentation template.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Unknown limits or unsafe fault controls block the affected case. Runtime gates are inapplicable only to authoring this documentation template.

@@ -46,10 +46,12 @@ Assign a run-specific identity and idempotency-key prefix. Stop request workers,
 
 ## Required diagrams
 
-Require `Sequence: create note` with caller, HTTP inbound adapter, application port, note store port and store adapter; show validation, authentication, create, replay and rejection paths at the contract boundary. When pagination applies, add `Sequence: list notes` showing caller, list entry point and store boundary, initial/continuation requests, final-page termination and invalid-cursor rejection before data release. Use one sequence for each additional use case. Follow AGENTS.md section 8.4 naming/source/SVG rules in docs/design, one file per diagram, at most 15 boxes, unchanged tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: create note` with caller, HTTP inbound adapter, application port, note store port and store adapter; show validation, authentication, create, replay and rejection paths at the contract boundary. When pagination applies, add `Sequence: list notes` showing caller, list entry point and store boundary, initial/continuation requests, final-page termination and invalid-cursor rejection before data release. Use one sequence for each additional use case.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 Commands are **unbound** until the API owner records the exact conformance runner, contract revision input, operation selector, absolute working directory, report output and cleanup checker. Pass means every matrix row and selected boundary passes, zero undocumented status/schema/header deviations, exact side-effect counts, redaction checks pass and cleanup finds zero residue; verification commands exit 0. Map scenario tags to applicable component/live/e2e tests and preserve required tier gates.
 
-Bind section 8.4 diagram checks with concrete filenames: export newer than source, embedded source count 1, link/embed target checks exit 0, box check `ok`. Missing contract decisions block conformance claims. Template documentation alone has no runtime coverage or mutation gate.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing contract decisions block conformance claims. Template documentation alone has no runtime coverage or mutation gate.

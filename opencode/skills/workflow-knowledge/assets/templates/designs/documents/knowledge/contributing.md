@@ -20,13 +20,13 @@ Map code, contracts, data, UI, docs, and operational changes to the relevant for
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram for intake → isolated change → local gates → review → approval → integration, including failed-check and rejected-review branches. Add a **context** diagram for contributor/reviewer/CI permissions when distinct.
 
-Create a **flowchart** main diagram for intake → isolated change → local gates → review → approval → integration, including failed-check and rejected-review branches. Add a **context** diagram for contributor/reviewer/CI permissions when distinct. Apply AGENTS.md section 8.4 storage/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Contributor-path gates
 
-Bind actual development bootstrap, documented-command consistency, policy/link, and validation commands from inspected definitions. Record absolute working directory, exact invocation, definition path:line, supported environment, expected exit/output. Require exit 0, fresh contributor setup succeeds, no missing command/tier, and policy agrees with source authorities. Missing tools block verified-workflow claims until implemented. Record section 8.4 diagram gates.
+Bind actual development bootstrap, documented-command consistency, policy/link, and validation commands from inspected definitions. Record absolute working directory, exact invocation, definition path:line, supported environment, expected exit/output. Require exit 0, fresh contributor setup succeeds, no missing command/tier, and policy agrees with source authorities. Missing tools block verified-workflow claims until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

@@ -14,19 +14,19 @@ Name the actual composition root and dependencies, provisioning source, syntheti
 
 | Step | Actor action/input | Expected external response | Durable effect | Evidence capture |
 |---|---|---|---|---|
-| <step> | <literal fixture/action> | <observable result> | <state> | <trace/screenshot/query> |
+| {step} | {literal fixture/action} | {observable result} | {state} | {trace/screenshot/query} |
 
 Define polling deadline, terminal assertions, cleanup, and failure evidence. Cover invalid input, missing access, malformed dependency response, dependency outage, boundary, timeout, and cancellation with observable state preservation/recovery.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **sequence** main diagram per use case from actor through real entry adapter, core, outbound adapters, and dependencies, including negative branches. Add a **context** diagram for provisioned services and evidence collection.
 
-Create a **sequence** main diagram per use case from actor through real entry adapter, core, outbound adapters, and dependencies, including negative branches. Add a **context** diagram for provisioned services and evidence collection. Apply AGENTS.md section 8.4 naming/storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Independent E2E gates
 
-Bind real provision/readiness, E2E, E2E-only coverage, E2E-only mutation, granularity, and teardown commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, source scope, expected exit/output, and baseline/result. Require exit 0, all journey/negative assertions passing, exact 100% line coverage and exact 100% branch coverage over the assigned E2E scope including unloaded assigned files measured from this E2E run alone with no rounding or tier merging, and exact 100% E2E-only mutation under AGENTS.md section 6. Teardown must prove owned resources absent. Missing commands block execution until implemented. Record section 8.4 diagram gates.
+Bind real provision/readiness, E2E, E2E-only coverage, E2E-only mutation, granularity, and teardown commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, source scope, expected exit/output, and baseline/result. Require exit 0, all journey/negative assertions passing, exact 100% line coverage and exact 100% branch coverage over the assigned E2E scope including unloaded assigned files measured from this E2E run alone with no rounding or tier merging, and exact 100% E2E-only mutation under `AGENTS.md` section 6 Code. Teardown must prove owned resources absent. Missing commands block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

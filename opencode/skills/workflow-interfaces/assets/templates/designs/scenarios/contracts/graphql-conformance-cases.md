@@ -43,10 +43,12 @@ Use run-owned records and identity; reset resolver counters and caches per case.
 
 ## Required diagrams
 
-Require `Sequence: shelf card query` showing caller, validation, execution entry point, shelf resolver port and curator resolver port; mark validation short-circuit, access denial, nullable error path and required-field failure propagation. Each additional operation use case gets its own sequence. Apply AGENTS.md section 8.4 naming, source/SVG pairs in docs/design, one file per diagram, at most 15 boxes, unchanged node names, zoom links and once-only embeds. End with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: shelf card query` showing caller, validation, execution entry point, shelf resolver port and curator resolver port; mark validation short-circuit, access denial, nullable error path and required-field failure propagation. Each additional operation use case gets its own sequence.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The API owner binds exact schema/operation verification and execution commands, absolute working directory, operation selectors, envelope assertions, report path and cleanup checker. These are **unbound**, not executable placeholders. Pass requires all operation rows match bound envelopes and call/write counts, zero schema drift, zero leaked sensitive fields, budget rejection observed and cleanup counts zero; verification commands exit 0. Map each case to applicable test tiers and retain their gates.
 
-Bind section 8.4 diagram checks: fresh SVG/source count 1, all link/embed targets exist with exit 0, box check `ok`. Unknown schema or nullability policy blocks execution. Template documentation has no runtime coverage/mutation requirement; adopted code retains it.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Unknown schema or nullability policy blocks execution. Template documentation has no runtime coverage/mutation requirement; adopted code retains it.

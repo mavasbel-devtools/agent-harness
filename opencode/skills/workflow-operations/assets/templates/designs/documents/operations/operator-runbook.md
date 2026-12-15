@@ -14,19 +14,19 @@ List read-only checks in order. For each record absolute working directory/envir
 
 | Step/outcome | Preconditions/authorization | Exact bound command | Expected exit/output | Stop condition | Undo/compensation |
 |---|---|---|---|---|---|
-| <action> | <checks/role> | <literal command after binding> | <binary result> | <signal> | <safe recovery> |
+| {action} | {checks/role} | {literal command after binding} | {binary result} | {signal} | {safe recovery} |
 
 Bind commands from inspected scripts or verified tools; cite definition path:line or fetched documentation. Missing commands block use, not a prompt to invent an executable. Define irreversible steps, required user approval, retry maximum, evidence redaction, and handover if a step fails.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of symptom checks, diagnosis branches, mitigation, stop/escalation, undo, and recovery verification. Add a **sequence** per operator use case spanning operator, control plane, service, and verification.
 
-Create a **flowchart** main diagram of symptom checks, diagnosis branches, mitigation, stop/escalation, undo, and recovery verification. Add a **sequence** per operator use case spanning operator, control plane, service, and verification. Apply AGENTS.md section 8.4 source/export, storage, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Drill and closure gates
 
-Bind an actual nonproduction drill and recovery-check command with absolute working directory, definition path:line, exact invocation, expected exit/output. Require exit 0, symptom cleared, user journey restored, data invariant preserved, and owned drill resources absent. Record observed duration, operator, evidence, and section 8.4 diagram command/results. A procedure not safely rehearsed remains unverified.
+Bind an actual nonproduction drill and recovery-check command with absolute working directory, definition path:line, exact invocation, expected exit/output. Require exit 0, symptom cleared, user journey restored, data invariant preserved, and owned drill resources absent. Record observed duration, operator, evidence, and the diagram gate results (`AGENTS.md` section 8.4 Diagrams). A procedure not safely rehearsed remains unverified.
 
 ## Negative requirements
 

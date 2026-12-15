@@ -10,7 +10,7 @@ Select for a schema, query, mutation, subscription, resolver, or graph ownership
 
 | Named operation | Consumer goal | Document/variables fixture | Authorization | Result/error fixture |
 |---|---|---|---|---|
-| <operation> | <goal> | <absolute paths> | <object/field policy> | <paths> |
+| {operation} | {goal} | {absolute paths} | {object/field policy} | {paths} |
 
 Define nullability, scalar semantics, default versus omitted arguments, pagination/order, mutation idempotency, subscription lifetime, and authorization order. Specify error-as-data versus GraphQL errors and null propagation on downstream failure.
 
@@ -20,13 +20,13 @@ Record batching/cache scope, representative query count, depth/complexity bounds
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** main diagram for consumers, graph/subgraphs, ownership, and downstream trust boundaries. Create a **sequence** per changed use case showing resolver calls, authorization, batching, downstream failure, and error propagation.
 
-Create a **context** main diagram for consumers, graph/subgraphs, ownership, and downstream trust boundaries. Create a **sequence** per changed use case showing resolver calls, authorization, batching, downstream failure, and error propagation. Apply AGENTS.md section 8.4 storage/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Schema and execution gates
 
-Bind installed SDL validation, operation conformance, schema compatibility, and query-trace commands to inspected project definitions. Record absolute working directory, exact command, source path:line, fixtures, and expected exit/output. Require exit 0, zero unintended breaking changes, exact result/error fixtures, rejected over-budget queries, and no N+1 calls in the declared trace. Missing tooling blocks execution until implemented. Record section 8.4 diagram commands/results.
+Bind installed SDL validation, operation conformance, schema compatibility, and query-trace commands to inspected project definitions. Record absolute working directory, exact command, source path:line, fixtures, and expected exit/output. Require exit 0, zero unintended breaking changes, exact result/error fixtures, rejected over-budget queries, and no N+1 calls in the declared trace. Missing tooling blocks execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

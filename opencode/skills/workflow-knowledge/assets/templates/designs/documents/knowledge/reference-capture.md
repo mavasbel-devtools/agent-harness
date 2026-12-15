@@ -14,7 +14,7 @@ Record absolute raw capture path, media type/encoding, retrieval status, SHA-256
 
 | Claim used | Exact excerpt or measurement | Source location | Version/applicability | Consumer section |
 |---|---|---|---|---|
-| <fact> | <verbatim/measurement> | <line/page/query> | <scope> | <destination> |
+| {fact} | {verbatim/measurement} | {line/page/query} | {scope} | {destination} |
 
 ## Freshness and replacement
 
@@ -22,13 +22,13 @@ Name source owner, refresh trigger, expiry condition, superseding capture, and a
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of source → raw capture → hash → extraction → consumer claim, with retrieval, integrity, and applicability failure exits.
 
-Create a **flowchart** main diagram of source → raw capture → hash → extraction → consumer claim, with retrieval, integrity, and applicability failure exits. Apply AGENTS.md section 8.4 design-directory diagram storage, source/export, embeds, inventory, and gates even when the capture lives in docs/reference.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Integrity gates
 
-For the completed capture, bind the actual absolute capture path and separate sidecar path. Generate the sidecar with `shasum -a 256` applied to the capture, recording its creation command and expected digest. Hash generation alone is not an integrity gate: bind the exact comparison command `shasum -a 256 -c` with the real sidecar path as its argument. Require exit 0 and an `OK` result for every named capture; digest mismatch, missing capture, or malformed sidecar must fail nonzero. Bind any project excerpt/link validator to an inspected definition, recording absolute working directory, exact command, definition path:line, and expected exit/output. Require zero mismatched hashes, unsourced claims, or missing extraction ranges. Missing checks block verified-capture claims until present. Record section 8.4 diagram gates.
+For the completed capture, bind the actual absolute capture path and separate sidecar path. Generate the sidecar with `shasum -a 256` applied to the capture, recording its creation command and expected digest. Hash generation alone is not an integrity gate: bind the exact comparison command `shasum -a 256 -c` with the real sidecar path as its argument. Require exit 0 and an `OK` result for every named capture; digest mismatch, missing capture, or malformed sidecar must fail nonzero. Bind any project excerpt/link validator to an inspected definition, recording absolute working directory, exact command, definition path:line, and expected exit/output. Require zero mismatched hashes, unsourced claims, or missing extraction ranges. Missing checks block verified-capture claims until present. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

@@ -1,26 +1,33 @@
 # Review rounds control
 
-Use for document, plan, design and code-review back-and-forth with the user. Load `plannotator`; only the planner holds document rounds, and the main session retains questions and approval.
+Use for the document, plan, design and code-review rounds with the user. The procedure and its single Plannotator command are skill `workflow-planning` "Review rounds"; the stop rules are its "Review loop": at most three rounds per artifact, ending at the first clean pass (`AGENTS.md` section 11 Terms). Only the planner holds document rounds; main keeps the user questions and the approval.
 
-Before opening a round, verify the installed **Workflow dependency contract** at `{config}/managed/dependencies.md`: Plannotator must be installed and its help must advertise the required gate/result flags. Missing binary, missing skill or incompatible capability blocks review; never invent an approval result.
+Before the first round, read the installed dependency contract `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/managed/dependencies.md` and run its Plannotator readiness check. A missing binary, a missing skill or a missing flag blocks review; never invent an approval result.
 
 ## Review session
-| Round | Artifact | Privacy flags | Reviewer | Finding counts | Decision file |
-|---|---|---|---|---|---|
-| <n> | <path> | <flags> | <role> | H:<n> M:<n> L:<n> | <path> |
+| Round | Artifact and version | Privacy flags | Reviewer | Finding counts | Result file | Decision |
+|---|---|---|---|---|---|---|
+| {n} | {absolute path and digest or commit} | {flags} | {role} | high {n}, medium {n}, low {n} | {absolute path, outside the artifact and outside `{scratch}`} | {approved, annotated or dismissed} |
 
-## Round procedure and stopping rule
-Create `{scratch}/review/` first. Open each round using `PLANNOTATOR_SHARE=disabled NO_ANON_PING=1 plannotator annotate {file} --gate --json --result-file {scratch}/review/{name}-{round}.json`. Record absolute artifact/result paths and a verdict line ending in `approved`, `annotated`, or `dismissed` from the result's `decision` field.
-
-A clean pass has zero high and medium findings and all runnable gates green, with an approved Plannotator decision when rounds close. Run at most three rounds per artifact. Repeat only while high-or-medium findings fall; stop at the first clean pass or unchanged count. There is no requirement for two consecutive clean rounds in the current planner. Review approval and the plan's version-bound user authorization are distinct evidence requirements, not two clean reviews; record both in the delivery plan.
+1. Record a new absolute result path before each round. Its parent directory exists and the file does not.
+2. List every result file in the plan's `Retained` table.
+3. Copy the verdict from the result's `decision` field. Startup output or prose is never a verdict.
+4. Review approval and the user's approval of the plan version are two separate pieces of evidence; record both.
 
 ## Finding closure
-| Finding | Correction | Re-run gate | Result |
-|---|---|---|---|
-| <finding> | <change> | <gate> | <result> |
+| Finding | Severity | Correction | Re-run gate | Result |
+|---|---|---|---|---|
+| {finding} | {high, medium or low} | {change} | {gate} | {result} |
 
-## Required diagram
-Use a **state** diagram of draft → annotated/corrected → approved or dismissed/blocked, including unchanged-count and three-round stops. Source/SVG belong in `docs/design/`; follow AGENTS section 8.4 naming, max-15/zoom links, embeds, Diagrams table and export/link/box gates.
+## Required diagrams
+
+In a plan, this control adds the stage **review rounds** to the plan diagram and draws no diagram of its own (skill `workflow-diagrams` "Plan diagram exception"). Inside a standalone design document, draw a **state** diagram: draft → annotated → corrected → approved, or dismissed, with the stops for an unchanged count and for the third round.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Gate
-`<review-result-validator>` → exit `0`, missing/stale results `0`, high/medium findings `0`, closing decision `approved`. Complete the command before approval. Negative cases: absent/malformed decision, annotated result, dismissed result, stale gates and non-improving findings all prevent approval binding. On dismissed, stop for the user's decision; on other failure return corrections to the planner. Recovery reopens the affected artifact under a new round only within the stopping rule, preserves prior evidence and invalidates stale authorization; never silently change a decision file.
+Command `{review-result-validator}` → expected exit `0`, missing or stale result files `0`, high and medium findings `0`, last decision `approved`. Replace the placeholder with the concrete command before approval.
+
+1. Negative cases: an absent or malformed decision, an annotated result, a dismissed result, stale gates and a finding count that does not fall. Each one fails the gate and prevents the approval binding.
+2. A dismissed decision stops for the user's decision. Any other failure returns the corrections to the planner.
+3. Recovery opens a new round only within the review loop, keeps the earlier result files and invalidates a stale authorization. A result file is never edited.

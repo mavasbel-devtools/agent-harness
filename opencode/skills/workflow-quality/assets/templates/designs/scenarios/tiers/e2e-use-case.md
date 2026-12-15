@@ -30,10 +30,12 @@ Use a run-specific tenant, job prefix and artifact prefix. Cancel unfinished job
 
 ## Required diagrams
 
-Require `Sequence: export reading list` with user entry point, real composition root, export domain, store and artifact dependency adapters; show request, asynchronous completion, download authorization and denial before job creation. Use exact tree-node names and one sequence per use case. Follow AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, main/supplementary names, 15-box limit, zoom links and once-only embeds. End with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: export reading list` with user entry point, real composition root, export domain, store and artifact dependency adapters; show request, asynchronous completion, download authorization and denial before job creation. Use exact tree-node names and one sequence per use case.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 Commands are **unbound** until the e2e owner records exact launch/readiness, seed, journey, inventory, teardown, coverage and mutation commands with absolute working directories, deployed revision, selectors and report paths. Pass requires every checkpoint and negative assertion, real-dependency evidence, no skipped use cases, zero cleanup residue and exit 0. E2E alone must reach exact 100% line and exact 100% branch coverage over every architecture-assigned source file, including unloaded files counted as 0% with no rounding and no merging of other tiers, and an exact 100% E2E-only mutation score: (killed + timeout) / (killed + timeout + survived + no coverage), with inline proof for equivalent exclusions and a reported nonempty scope. Granularity reports zero missing use cases or negatives.
 
-Bind concrete section 8.4 checks: fresh export/source count 1, target checks exit 0, box check `ok`. Missing access or measurement bindings blocks completion. This documentation template itself has no runtime coverage/mutation run.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing access or measurement bindings blocks completion. This documentation template itself has no runtime coverage/mutation run.

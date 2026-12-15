@@ -10,7 +10,7 @@ Select for changed dependencies, retry/recovery behavior, availability objective
 
 | Fault and injection point | Detection signal/deadline | Containment | User-visible degradation | Recovery/compensation | State invariant |
 |---|---|---|---|---|---|
-| <fault> | <signal/time> | <boundary> | <behavior> | <bounded action> | <rule> |
+| {fault} | {signal/time} | {boundary} | {behavior} | {bounded action} | {rule} |
 
 Specify timeout budgets, cancellation propagation, retry eligibility/ceiling/backoff, idempotency/deduplication, circuit thresholds, queue bounds, fail-open/closed choices, and reconciliation. Justify every process/store/cache/queue from a use case or measured constraint. Define restoration order and when manual intervention is required.
 
@@ -20,13 +20,13 @@ Record isolated environment, synthetic data, injection command authority, abort 
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram for healthy/degraded/isolated/recovering states with guards, deadlines, and failed-recovery exits. Add a **sequence** per fault-affected use case showing fault, containment, retries, and compensation; add a **context** diagram of blast-radius boundaries.
 
-Create a **state** main diagram for healthy/degraded/isolated/recovering states with guards, deadlines, and failed-recovery exits. Add a **sequence** per fault-affected use case showing fault, containment, retries, and compensation; add a **context** diagram of blast-radius boundaries. Apply AGENTS.md section 8.4 storage/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Fault-injection gates
 
-Bind actual injection, invariant/reconciliation, recovery timing, and cleanup commands to inspected definitions. Record absolute working directory, exact command, definition path:line, safe environment, expected exit/output. Require test-runner exit 0, every injected fault detected, bounds respected, zero duplicate/lost committed effects beyond approved objectives, and recovery within its limit. Missing checks block execution until implemented. Record section 8.4 diagram gates.
+Bind actual injection, invariant/reconciliation, recovery timing, and cleanup commands to inspected definitions. Record absolute working directory, exact command, definition path:line, safe environment, expected exit/output. Require test-runner exit 0, every injected fault detected, bounds respected, zero duplicate/lost committed effects beyond approved objectives, and recovery within its limit. Missing checks block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

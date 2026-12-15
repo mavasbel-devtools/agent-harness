@@ -14,7 +14,7 @@ State the problem, inspected facts, non-negotiable constraints, and excluded dec
 
 | Option including no change | Drivers satisfied | Evidence | Cost/risk | Reason chosen or rejected |
 |---|---|---|---|---|
-| <option> | <drivers> | <path/URL/measurement> | <tradeoff> | <decision reason> |
+| {option} | {drivers} | {path/URL/measurement} | {tradeoff} | {decision reason} |
 
 ## Adopted rule and consequences
 
@@ -22,13 +22,13 @@ Write the exact rule and its scope. Separate positive, negative, and neutral con
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** main diagram of the decision's actors, affected boundary, and external constraints. Add an **architecture** diagram when internal dependency direction changes, contrasting chosen and preserved edges. Even a local decision needs its main diagram.
 
-Create a **context** main diagram of the decision's actors, affected boundary, and external constraints. Add an **architecture** diagram when internal dependency direction changes, contrasting chosen and preserved edges. Even a local decision needs its main diagram. Follow AGENTS.md section 8.4 files/exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Confirmation gate
 
-Bind a project architecture/conformance command or evidence-check command to a real inspected definition: absolute working directory, exact invocation, source path:line, expected exit/output, owner, and confirmation date. Required result: exit 0 and the adopted invariant holds on the named scope. If confirmation is future work, mark the decision unconfirmed and block claims of validation until the command exists/runs. Record section 8.4 diagram gates.
+Bind a project architecture/conformance command or evidence-check command to a real inspected definition: absolute working directory, exact invocation, source path:line, expected exit/output, owner, and confirmation date. Required result: exit 0 and the adopted invariant holds on the named scope. If confirmation is future work, mark the decision unconfirmed and block claims of validation until the command exists/runs. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

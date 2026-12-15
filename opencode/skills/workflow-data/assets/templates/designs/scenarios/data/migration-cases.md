@@ -33,10 +33,12 @@ Rehearse only in a disposable, access-isolated copy using synthetic data. Fence 
 
 ## Required diagrams
 
-Require `State: address migration` with legacy, expanded, backfilling, quarantined, ready, cutover and contracted states; label checkpoints, cutover guard and restore-only boundary. Require `Data model: address versions` showing old/new fields, identifier preservation and quarantine linkage. Apply AGENTS.md section 8.4: timestamped source/SVG pairs in docs/design, main document basename and supplementary kind/scope names, one diagram per file, at most 15 boxes, unchanged tree names, zoom links and once-only embeds. Finish with the Diagrams table (file, kind, title, parent, embed).
+Require `State: address migration` with legacy, expanded, backfilling, quarantined, ready, cutover and contracted states; label checkpoints, cutover guard and restore-only boundary. Require `Data model: address versions` showing old/new fields, identifier preservation and quarantine linkage.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The migration owner must bind exact backup/restore, migration/resume, old/new reader verification, reconciliation and cleanup commands, absolute working directories and evidence locations. These are **unbound**, not shell instructions. Pass requires zero unexplained row differences, zero duplicates or lost originals, matching restored digest, compatible readers during the window, unresolved quarantine blocking cutover, recovery within the approved objective, and zero owned residue; verification commands exit 0. A negative test passes only when its expected rejection is asserted by a successful test runner.
 
-Bind section 8.4 export freshness/source-count command (count 1), target checks (exit 0) and box check (`ok`). Unknown loss policy, recovery objective or bindings block execution. Documentation template authoring has no runtime coverage/mutation gate; adopted migration code keeps applicable tier gates and scenario tags.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Unknown loss policy, recovery objective or bindings block execution. Documentation template authoring has no runtime coverage/mutation gate; adopted migration code keeps applicable tier gates and scenario tags.

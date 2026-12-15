@@ -14,7 +14,7 @@ Define deployment/configuration/secrets ownership, readiness versus liveness, st
 
 | User objective | Indicator/query | Alert threshold/window | Severity/owner | Runbook | Recovery proof |
 |---|---|---|---|---|---|
-| <objective> | <verified source> | <bound> | <role> | <absolute path> | <signal> |
+| {objective} | {verified source} | {bound} | {role} | {absolute path} | {signal} |
 
 Separate symptoms from causes, actionable paging from dashboards, and sensitive telemetry from public status. Define log/trace correlation, retention, redaction, and evidence collection during dependency failures.
 
@@ -24,13 +24,13 @@ Bind each availability or reliability objective to its error budget: eligible ev
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** main diagram of service, dependencies, operators, telemetry, and alert routes. Add a **flowchart** for detect → triage → mitigate → verify → escalate/close. Use a **state** diagram for deployment/health transitions when they affect readiness.
 
-Create a **context** main diagram of service, dependencies, operators, telemetry, and alert routes. Add a **flowchart** for detect → triage → mitigate → verify → escalate/close. Use a **state** diagram for deployment/health transitions when they affect readiness. Apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Operational readiness gates
 
-Bind actual readiness, alert-fire/recover, deployment rollback, restore, and drift checks to inspected project definitions. Record absolute working directory, exact command, definition path:line, safe environment, expected exit/output. Require exit 0, every critical symptom routed to an owned runbook, failed dependencies reflected in health, and rollback/restore within approved limits. Missing checks block readiness until implemented. Record section 8.4 diagram gates.
+Bind actual readiness, alert-fire/recover, deployment rollback, restore, and drift checks to inspected project definitions. Record absolute working directory, exact command, definition path:line, safe environment, expected exit/output. Require exit 0, every critical symptom routed to an owned runbook, failed dependencies reflected in health, and rollback/restore within approved limits. Missing checks block readiness until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

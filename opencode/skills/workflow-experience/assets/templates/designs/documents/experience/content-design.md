@@ -10,7 +10,7 @@ Select when labels, instructions, errors, notifications, onboarding, or localiza
 
 | Message key/location | Trigger/state | User question answered | Exact proposed copy | Action/recovery | Accessible delivery |
 |---|---|---|---|---|---|
-| <key> | <condition> | <question> | <copy and variable rules> | <next step> | <visible/announcement timing> |
+| {key} | {condition} | {question} | {copy and variable rules} | {next step} | {visible/announcement timing} |
 
 Define voice for normal versus high-stakes situations, consistent action verbs, dates/numbers/units, pluralization, safe interpolation, text expansion, fallback locale, and ownership of translations. Link authoritative error conditions and state specs rather than inventing system behavior in prose.
 
@@ -20,13 +20,13 @@ Load `ui-ux-pro-max` explicitly for interface content. Use a focused semantic-ou
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram mapping task decisions to messages, actions, and recovery. Add a **state** diagram when async notifications must be ordered or deduplicated.
 
-Create a **flowchart** main diagram mapping task decisions to messages, actions, and recovery. Add a **state** diagram when async notifications must be ordered or deduplicated. Apply AGENTS.md section 8.4 sources/exports, storage, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Content acceptance gates
 
-Bind actual message-key, localization/interpolation, and UI-state test commands to inspected project definitions. Record absolute working directory, exact command, definition path:line, locales/fixtures, expected exit/output. Require exit 0, zero missing keys/placeholders, zero incorrect recovery actions or private identifiers, and all declared expansion/announcement cases passing. Missing checks block execution until implemented. Record section 8.4 diagram commands/results.
+Bind actual message-key, localization/interpolation, and UI-state test commands to inspected project definitions. Record absolute working directory, exact command, definition path:line, locales/fixtures, expected exit/output. Require exit 0, zero missing keys/placeholders, zero incorrect recovery actions or private identifiers, and all declared expansion/announcement cases passing. Missing checks block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

@@ -33,10 +33,12 @@ Create new values per test; reset port fakes if the bound behavior uses them. Re
 
 ## Required diagrams
 
-For this stateful example require `State: lockout transition`: unlocked with failure count, locked and rejected-input outcome; label success reset, failure increment, threshold crossing and locked-state self-loop. For a stateless unit record `none` with the reason that the branch ledger fully describes it; this does not exempt its host design's required diagram. Apply AGENTS.md section 8.4 source/SVG naming in docs/design, one file per diagram, 15-box limit, exact tree names, zoom links and once-only embeds. End the adopted document with the Diagrams table (file, kind, title, parent, embed), or a reasoned none row.
+For this stateful example require `State: lockout transition`: unlocked with failure count, locked and rejected-input outcome; label success reset, failure increment, threshold crossing and locked-state self-loop. For a stateless unit record `none` with the reason that the branch ledger fully describes it; this does not exempt its host design's required diagram.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The test owner binds exact unit, coverage, mutation, order-independence and I/O-detection commands with absolute working directory, source-file inventory, selectors and report paths. Commands are **unbound** here. Require exit 0, every ledger row passing, zero I/O, zero missing scenarios, 100% line and branch coverage over all assigned unit source files including unloaded files, and 100% unit mutation score: (killed + timeout) / (killed + timeout + survived + no coverage). Equivalent exclusions require inline proof; report counts and a nonempty mutation scope rather than silently dividing by zero.
 
-Bind section 8.4 concrete diagram checks when selected: fresh SVG/source count 1, all target checks exit 0 and box check `ok`. Missing command bindings block completion. Runtime gates do not execute for this documentation-only template edit; they are mandatory for its adopted code scope.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing command bindings block completion. Runtime gates do not execute for this documentation-only template edit; they are mandatory for its adopted code scope.

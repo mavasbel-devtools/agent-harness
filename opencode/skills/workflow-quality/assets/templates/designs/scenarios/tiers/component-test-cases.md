@@ -27,10 +27,12 @@ Use in-memory state unique to each test; prohibit real network/filesystem calls.
 
 ## Required diagrams
 
-Require `Architecture: receipt component boundary` showing the tested inbound port, SendReceipt domain, order-store and delivery outbound ports, with test fakes clearly outside the domain; no fake-specific production abstraction. Require `Sequence: send receipt` for read, validate, deliver and marker write, including failure preventing the marker. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, main/supplementary names, 15-box limit, exact architecture names, zoom links and once-only embeds. End with the Diagrams table (file, kind, title, parent, embed).
+Require `Architecture: receipt component boundary` showing the tested inbound port, SendReceipt domain, order-store and delivery outbound ports, with test fakes clearly outside the domain; no fake-specific production abstraction. Require `Sequence: send receipt` for read, validate, deliver and marker write, including failure preventing the marker.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 Commands are **unbound**. The component owner records exact runner, feature tags, absolute working directory, report path, I/O guard and task-leak checker. Pass requires all cases and interaction assertions pass, unexpected calls 0, live I/O 0, pending tasks 0, scenario-granularity missing count 0 and exit 0. Keep unit and live evidence separate; a green fake-based run is not live verification. Bind each case to its feature and applicable tier entries.
 
-Bind section 8.4 diagram checks: fresh SVG with embedded source count 1, all target checks exit 0 and box check `ok`. Missing bindings block completion. Coverage and mutation gates apply at their mandated unit/e2e tiers; documentation template authoring has no runtime gate.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing bindings block completion. Coverage and mutation gates apply at their mandated unit/e2e tiers; documentation template authoring has no runtime gate.

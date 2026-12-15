@@ -31,10 +31,12 @@ Run mutations in an isolated copy, one tier at a time; never leave mutated produ
 
 ## Required diagrams
 
-Require `Flowchart: mutation adjudication` showing original-suite pass, classify survivor/no coverage/timeout, derive discriminating input, original-pass/mutant-fail check, equivalent-proof review and remeasurement. This is a flowchart, not an invented mutation diagram kind. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one diagram per file, 15-box limit, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Flowchart: mutation adjudication` showing original-suite pass, classify survivor/no coverage/timeout, derive discriminating input, original-pass/mutant-fail check, equivalent-proof review and remeasurement. This is a flowchart, not an invented mutation diagram kind.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The test owner binds exact original-suite, targeted-mutant, full-unit and full-e2e mutation commands with absolute working directories, file inventories, test selectors and machine-readable reports. Commands are **unbound**. Require original tests pass, every ledger mutation has a verified kill or approved inline equivalence proof, surviving count 0 and no-coverage count 0 after exclusions. Measure each tier alone: score = (killed + timeout) / (killed + timeout + survived + no coverage), require 100%, report all counts and nonempty scope. Require unit and e2e line/branch coverage 100% over their complete assigned inventories, source digest unchanged, cleanup proved and verification commands exit 0. Missing instrumentation or commands blocks the score claim.
 
-Bind section 8.4 diagram checks: fresh SVG/source count 1, target checks exit 0, box check `ok`. Authoring this documentation does not itself execute mutation tests; adopted code must meet the gates above.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Authoring this documentation does not itself execute mutation tests; adopted code must meet the gates above.

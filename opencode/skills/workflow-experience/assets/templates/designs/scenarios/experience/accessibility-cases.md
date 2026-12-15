@@ -34,10 +34,12 @@ Use a fresh browser profile and run-owned address namespace; avoid real email de
 
 ## Required diagrams
 
-Require `Flowchart: accessible signup recovery` with entry, named email field, validation, submitting, success and correctable error; annotate focus destination and announcement at each outcome. A screenshot is supporting evidence, not a substitute diagram kind. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one file per diagram, 15-box limit, exact tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Flowchart: accessible signup recovery` with entry, named email field, validation, submitting, success and correctable error; annotate focus destination and announcement at each outcome. A screenshot is supporting evidence, not a substitute diagram kind.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The accessibility owner binds exact automated evaluation, task-runner, inventory and cleanup commands with absolute working directories, environment selectors and report paths. Manual rows bind a named reviewer, scripted procedure, evidence path and an exact report-verifier command; manual review is not an executable placeholder. Commands and numeric targets are **unbound**. Pass requires all task observations in every supported environment, zero violated selected requirements, measured values within bound limits, complete signed manual evidence, exactly one subscription on positive flow, zero on rejected flows and cleanup counts 0; report verifiers exit 0. An automated-only run cannot close unperformed manual rows.
 
-Bind section 8.4 concrete checks: fresh SVG/source count 1, target checks exit 0, box check `ok`. Template documentation has no runtime coverage/mutation run; changed UI retains its code gates.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Template documentation has no runtime coverage/mutation run; changed UI retains its code gates.

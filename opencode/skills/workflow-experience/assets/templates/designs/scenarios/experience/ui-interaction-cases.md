@@ -35,10 +35,12 @@ Start each case from original name Fern and a fresh session. Cancel delayed resp
 
 ## Required diagrams
 
-Require `State: rename collection dialog` with closed, editing, dirty, saving and error states; label cancel, validation failure, retry, success and duplicate-submit guard. Require `Sequence: rename collection` showing user, UI entry point, application port and persistence boundary with the one-write assertion and failure return. Apply AGENTS.md section 8.4 timestamped source/SVG pairs in docs/design, one file per diagram, 15-box limit, unchanged tree names, zoom links and once-only embeds; finish with the Diagrams table (file, kind, title, parent, embed).
+Require `State: rename collection dialog` with closed, editing, dirty, saving and error states; label cancel, validation failure, retry, success and duplicate-submit guard. Require `Sequence: rename collection` showing user, UI entry point, application port and persistence boundary with the one-write assertion and failure return.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The UI test owner binds exact interaction runner, browser/environment matrix, request observer, persistence verifier and cleanup commands with absolute working directories, case selectors and evidence paths. Commands are **unbound**. Pass requires every transition's text/focus/announcement and side-effect assertions, zero duplicate or late requests, all configured viewport cases passing, zero missing tagged cases and cleanup counts 0; verification commands exit 0. Unbound cancellation or dismissal behavior blocks those cases.
 
-Bind concrete section 8.4 checks: fresh export/source count 1, target checks exit 0 and box check `ok`. Documentation-only authoring has no runtime coverage/mutation gate; adopted UI code keeps applicable tier gates.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Documentation-only authoring has no runtime coverage/mutation gate; adopted UI code keeps applicable tier gates.

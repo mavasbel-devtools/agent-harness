@@ -10,7 +10,7 @@ Select after an outage, degradation, security event, or near miss requiring lear
 
 | Timestamp/time source | Observed event | Evidence path/URL | Decision/action | User effect |
 |---|---|---|---|---|
-| <time> | <fact> | <immutable record> | <action/owner> | <impact> |
+| {time} | {fact} | {immutable record} | {action/owner} | {impact} |
 
 ## Causal analysis
 
@@ -20,17 +20,17 @@ Separate initiating trigger, root causes, contributing conditions, detection gap
 
 | Action | Prevent/mitigate/detect | Cause addressed | Owner | Due date | Binary verification | Tracking link |
 |---|---|---|---|---|---|---|
-| <action> | <type> | <cause> | <role/person> | <date> | <bound check> | <issue> |
+| {action} | {type} | {cause} | {role/person} | {date} | {bound check} | {issue} |
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of the causal chain, control failures, detection, mitigation, and recovery; label evidence-backed versus unresolved edges. Add a **sequence** for each reconstructed failed use case when cross-service order matters. A diagram is required, not optional for short incidents.
 
-Create a **flowchart** main diagram of the causal chain, control failures, detection, mitigation, and recovery; label evidence-backed versus unresolved edges. Add a **sequence** for each reconstructed failed use case when cross-service order matters. A diagram is required, not optional for short incidents. Apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Evidence and prevention gates
 
-Bind actual timeline/impact reconciliation and regression/drill commands to inspected definitions. Record absolute working directory, exact command, definition path:line, evidence window, expected exit/output. Require exit 0, zero unexplained count/time discrepancies, all causal assertions sourced, and recurrence fixture detected/prevented by the assigned action. Pending actions remain open, not validated. Missing checks block closure claims until implemented. Record section 8.4 diagram gates.
+Bind actual timeline/impact reconciliation and regression/drill commands to inspected definitions. Record absolute working directory, exact command, definition path:line, evidence window, expected exit/output. Require exit 0, zero unexplained count/time discrepancies, all causal assertions sourced, and recurrence fixture detected/prevented by the assigned action. Pending actions remain open, not validated. Missing checks block closure claims until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

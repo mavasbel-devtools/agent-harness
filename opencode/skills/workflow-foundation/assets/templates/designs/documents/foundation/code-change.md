@@ -10,7 +10,7 @@ Select for an implementation change, including a defect correction or refactor. 
 
 | Entry condition | Current observable result | Required result | Preserved invariant | Evidence/scenario |
 |---|---|---|---|---|
-| <input and state> | <reproduced result> | <new result> | <what cannot change> | <path/run> |
+| {input and state} | {reproduced result} | {new result} | {what cannot change} | {path/run} |
 
 ## Implementation boundary
 
@@ -20,17 +20,17 @@ Define rollback separately from forward repair: trigger, authorized owner, last 
 
 ## Test allocation
 
-Assign behavior/branch tests to unit, feature tests with port fakes to component, real dependency tests to live, and real composition-root use cases to E2E. Include negatives in each covering tier. Write unit/component/live with each feature; write and run E2E last. Apply AGENTS.md section 6 coverage, mutation, and granularity requirements without waivers.
+Assign behavior/branch tests to unit, feature tests with port fakes to component, real dependency tests to live, and real composition-root use cases to E2E. Include negatives in each covering tier. Write unit/component/live with each feature; write and run E2E last. Apply `AGENTS.md` section 6 Code coverage, mutation, and granularity requirements without waivers.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create an **architecture** diagram showing changed and preserved nodes and dependency edges. Create a **sequence** per changed use case with success, dependency failure, and recovery branches.
 
-Create an **architecture** diagram showing changed and preserved nodes and dependency edges. Create a **sequence** per changed use case with success, dependency failure, and recovery branches. Store, export, embed, inventory, and validate under AGENTS.md section 8.4.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Regression gates
 
-Bind actual formatter, static checks, affected test commands, and the whole gate to their source definitions. Each binding records absolute working directory, exact command, expected exit/output, baseline, and post-change result. Expected: exit 0, zero new failures, all mapped scenarios present, unit/E2E line and branch coverage 100%, and separate unit/E2E mutation scores 100%. A missing command is blocked with its implementation owner, never a fictional executable. Run the section 8.4 diagram commands too.
+Bind actual formatter, static checks, affected test commands, and the whole gate to their source definitions. Each binding records absolute working directory, exact command, expected exit/output, baseline, and post-change result. Expected: exit 0, zero new failures, all mapped scenarios present, unit/E2E line and branch coverage 100%, and separate unit/E2E mutation scores 100%. A missing command is blocked with its implementation owner, never a fictional executable. Also run the diagram gate of `AGENTS.md` section 8.4 Diagrams.
 
 ## Negative requirements and handoff
 

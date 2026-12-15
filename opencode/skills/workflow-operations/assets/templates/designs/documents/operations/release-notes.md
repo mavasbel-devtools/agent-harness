@@ -20,13 +20,13 @@ List reproducible known issues, affected scope, safe workaround, owner/tracking 
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram of supported version/rollout transitions, compatibility guards, rollback, and unsupported/irreversible paths. Add a **context** diagram if a release changes consumer-facing boundaries.
 
-Create a **state** main diagram of supported version/rollout transitions, compatibility guards, rollback, and unsupported/irreversible paths. Add a **context** diagram if a release changes consumer-facing boundaries. Apply AGENTS.md section 8.4 storage/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Publication gates
 
-Bind actual release-manifest/version reconciliation, link validation, and upgrade-smoke commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, version fixtures, expected exit/output. Require exit 0, every published claim present in the target release, all action links valid, and supported upgrade/rollback smoke cases passing. Missing commands block publication until implemented; never invent an upgrade command. Record section 8.4 diagram gates.
+Bind actual release-manifest/version reconciliation, link validation, and upgrade-smoke commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, version fixtures, expected exit/output. Require exit 0, every published claim present in the target release, all action links valid, and supported upgrade/rollback smoke cases passing. Missing commands block publication until implemented; never invent an upgrade command. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

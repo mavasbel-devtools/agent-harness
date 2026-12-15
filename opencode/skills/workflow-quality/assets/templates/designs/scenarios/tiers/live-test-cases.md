@@ -32,10 +32,12 @@ Restrict writes and deletes to the approved prefix. Track every created resource
 
 ## Required diagrams
 
-Require `Sequence: object adapter round trip` with test caller, outbound port, production adapter, credential boundary and real dependency; show write/read/delete and permission/deadline error mapping. Require one sequence per additional dependency use case. Follow AGENTS.md section 8.4 timestamped source/SVG names in docs/design, one diagram per file, 15-box maximum, exact tree names, zoom links and once-only embeds. End with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: object adapter round trip` with test caller, outbound port, production adapter, credential boundary and real dependency; show write/read/delete and permission/deadline error mapping. Require one sequence per additional dependency use case.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The dependency owner binds exact identity preflight, live runner, resource inventory and cleanup commands with absolute working directories, environment allowlist, selectors, reports and approved cost/deadline values. Commands are **unbound** here. Pass requires verified test endpoint/account, all selected cases pass, no skipped required faults, exact byte/error assertions, spending within cap, zero owned resources/transfers and exit 0. Tag every dependency use case and negative; unit/component results cannot replace these gates.
 
-Bind concrete section 8.4 diagram checks: fresh export/source count 1, target checks exit 0, box check `ok`. Unavailable access, cap or fault route is a named blocker. Documentation itself has no runtime coverage/mutation gate; adopted unit/e2e suites keep theirs.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Unavailable access, cap or fault route is a named blocker. Documentation itself has no runtime coverage/mutation gate; adopted unit/e2e suites keep theirs.

@@ -27,10 +27,12 @@ Use a run-owned provider state and isolated consumer inbox. Acknowledge or disca
 
 ## Required diagrams
 
-Require `Sequence: parcel ready delivery` with provider, event outbound port/adapter, transport, consumer inbound adapter and consumer; show published event revision, consumer decode, valid display and invalid-message rejection without collection. Use exact architecture node names when bound. Apply AGENTS.md section 8.4 timestamped main and supplementary source/SVG naming in docs/design, one diagram per file, 15-box limit, zoom links and one embed per diagram. Finish with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: parcel ready delivery` with provider, event outbound port/adapter, transport, consumer inbound adapter and consumer; show published event revision, consumer decode, valid display and invalid-message rejection without collection. Use exact architecture node names when bound.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The integration owner binds exact consumer verification and candidate-provider verification commands, version-pair selectors, absolute working directories, immutable contract inputs and report paths. They are **unbound** here. Pass means every supported pair passes, incompatible fixtures are detected by the verifier, no unsupported pair is silently accepted, evidence identifies both artifact digests, and cleanup count is zero; verification commands exit 0. Do not treat an expected incompatibility as an unexplained failing test run. Map tags to applicable test tiers.
 
-Bind concrete section 8.4 commands: fresh SVG with source count 1, linked/embedded target checks exit 0 and box check `ok`. Missing consumer expectations or provider evidence blocks compatibility. Documentation authoring is exempt from runtime coverage/mutation; adopted implementation is not.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing consumer expectations or provider evidence blocks compatibility. Documentation authoring is exempt from runtime coverage/mutation; adopted implementation is not.

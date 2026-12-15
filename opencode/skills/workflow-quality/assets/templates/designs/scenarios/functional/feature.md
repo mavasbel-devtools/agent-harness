@@ -46,10 +46,12 @@ Give each example its own member/title namespace and reset clock and ledgers bet
 
 ## Required diagrams
 
-Require a sequence diagram titled `Sequence: reserve library copy`: member, reservation entry point, reservation domain, inventory port and notification port; show stock check, atomic reservation, notification after success, and unavailable return without notification. Use one sequence per additional use case, not one combined diagram. Follow section 8.4 of the adopting repository's AGENTS.md: timestamped source and SVG in docs/design, main source named for the document, other sources suffixed by kind and scope, one diagram per file, at most 15 boxes, unchanged tree-node names, zoom links and once-only embeds. End the completed document with the Diagrams table (file, kind, title, parent, embed).
+Require a sequence diagram titled `Sequence: reserve library copy`: member, reservation entry point, reservation domain, inventory port and notification port; show stock check, atomic reservation, notification after success, and unavailable return without notification. Use one sequence per additional use case, not one combined diagram.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 Commands are **unbound**, not executable placeholders. Before execution, the project test owner records each exact command, absolute working directory, suite/tag selector, report path and expected exit status. Bind acceptance execution (all selected examples pass, exit 0), scenario granularity (zero missing cases/negatives/tier mappings, exit 0), and cleanup (zero owned records, exit 0). Record the source rule, test tag and each applicable unit/component/live/e2e test beside every example; the tier owners retain their coverage and mutation gates. A missing binding blocks completion.
 
-Bind the diagram gate to the concrete section 8.4 commands: fresh SVG with embedded source count 1, every embed/zoom target exists with exit 0, and the drawio-design box check prints `ok`. Template authoring itself has no runtime coverage or mutation gate because it changes documentation only; the adopted feature does.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Template authoring itself has no runtime coverage or mutation gate because it changes documentation only; the adopted feature does.

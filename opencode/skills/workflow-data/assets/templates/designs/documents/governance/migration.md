@@ -10,7 +10,7 @@ Select when existing data, protocol consumers, configurations, or runtime traffi
 
 | Source fact | Target fact | Conversion rule | Invalid/unmappable handling | Reconciliation proof |
 |---|---|---|---|---|
-| <field/state> | <field/state> | <deterministic rule> | <quarantine/reject> | <count/checksum/invariant> |
+| {field/state} | {field/state} | {deterministic rule} | {quarantine/reject} | {count/checksum/invariant} |
 
 Define stable identifiers, ordering, deduplication, replay/idempotency, checkpoints, batching bounds, writer coordination, and handling of writes during backfill. Bind fixture provenance and clock assumptions to evidence.
 
@@ -20,13 +20,13 @@ Specify expand, backfill, reconcile, switch readers/writers, observe, and contra
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **state** main diagram for migration stages, guards, checkpoints, rollback, and irreversibility. Add a **data model** diagram of source/target correspondence and a **sequence** per cutover use case showing concurrent reads/writes and failure.
 
-Create a **state** main diagram for migration stages, guards, checkpoints, rollback, and irreversibility. Add a **data model** diagram of source/target correspondence and a **sequence** per cutover use case showing concurrent reads/writes and failure. Apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Rehearsal gates
 
-Bind dry-run, reconciliation, compatibility, interrupted-resume, and restore commands to inspected project definitions. Record absolute working directory, exact invocation, definition path:line, safe environment, and expected exit/output. Require exit 0, zero unexplained losses/duplicates, all invariants preserved, mixed-version cases passing, and restore within the approved bound. Missing checks block cutover until implemented. Record section 8.4 diagram gates.
+Bind dry-run, reconciliation, compatibility, interrupted-resume, and restore commands to inspected project definitions. Record absolute working directory, exact invocation, definition path:line, safe environment, and expected exit/output. Require exit 0, zero unexplained losses/duplicates, all invariants preserved, mixed-version cases passing, and restore within the approved bound. Missing checks block cutover until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

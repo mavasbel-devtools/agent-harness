@@ -34,10 +34,12 @@ Use a run-owned datastore namespace with no shared customer records. Release bar
 
 ## Required diagrams
 
-Require `Data model: transfer integrity` showing Account, Transfer and LedgerEntry, keys, ownership and debit/credit relationships with cardinalities and uniqueness. Require `Sequence: concurrent transfer` showing both callers, transaction boundary and the serialization/conflict point that prevents overdraft; show commit and rejected contender. Follow AGENTS.md section 8.4 for timestamped main and kind/scope supplementary .drawio/.drawio.svg pairs in docs/design, one diagram per file, at most 15 boxes, exact tree names, zoom links and once-only embeds. End the adopted document with the Diagrams table (file, kind, title, parent, embed).
+Require `Data model: transfer integrity` showing Account, Transfer and LedgerEntry, keys, ownership and debit/credit relationships with cardinalities and uniqueness. Require `Sequence: concurrent transfer` showing both callers, transaction boundary and the serialization/conflict point that prevents overdraft; show commit and rejected contender.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 Datastore and test commands are **unbound**. The data owner records exact setup, schedule-runner, invariant-query, corruption-injection, restore and cleanup commands with absolute working directories, selectors and report paths. Pass means every schedule matches its final oracle, each constraint violation is rejected, deliberate corruption is detected before restore, restored digest matches, final reconciliation difference is 0, duplicate/orphan/negative-balance counts are 0, open transactions are 0, cleanup rows are 0, and each verification command exits 0. Bind scenario tags to applicable unit, component, live and e2e tests; a fake store cannot prove live transaction behavior.
 
-Bind concrete section 8.4 diagram commands: fresh export and embedded source count 1, all link/embed checks exit 0, box check `ok`. Missing engine-specific isolation evidence or command bindings blocks completion. Runtime coverage/mutation is exempt only for this documentation template, not adopted persistence code.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing engine-specific isolation evidence or command bindings blocks completion. Runtime coverage/mutation is exempt only for this documentation template, not adopted persistence code.

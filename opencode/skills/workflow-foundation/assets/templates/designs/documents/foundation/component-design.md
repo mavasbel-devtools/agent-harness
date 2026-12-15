@@ -12,7 +12,7 @@ For each operation, state inputs, preconditions, validation order, state reads/w
 
 | Owned state | Initial value/source | Allowed writer | Invariant | Lifetime |
 |---|---|---|---|---|
-| <state> | <value/evidence> | <operation> | <rule> | <scope> |
+| {state} | {value/evidence} | {operation} | {rule} | {scope} |
 
 ## Port interactions
 
@@ -20,13 +20,13 @@ Reference existing ports and their contracts. Specify call order, deadlines, can
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create an **architecture** diagram of the component, its ports, and callers. Add a **state** diagram for owned mutable state, with guards and terminal states; add a **sequence** per component use case showing failure and cleanup.
 
-Create an **architecture** diagram of the component, its ports, and callers. Add a **state** diagram for owned mutable state, with guards and terminal states; add a **sequence** per component use case showing failure and cleanup. Apply AGENTS.md section 8.4 to every source/export, embed, link, inventory, and gate.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Component proof
 
-Bind actual unit and component commands from the project, recording absolute working directory, exact invocation, definition path:line, and expected output. Require exit 0, every operation/branch and negative covered, and zero invariant violations. Bind changed-file unit mutation: expected 100% score under AGENTS.md section 6. If absent, identify the planned check and block running until implemented. Record section 8.4 diagram gate commands/results.
+Bind actual unit and component commands from the project, recording absolute working directory, exact invocation, definition path:line, and expected output. Require exit 0, every operation/branch and negative covered, and zero invariant violations. Bind changed-file unit mutation: expected 100% score under `AGENTS.md` section 6 Code. If absent, identify the planned check and block running until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Failure obligations
 

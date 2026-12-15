@@ -14,19 +14,19 @@ Explicitly load `ui-ux-pro-max` before choosing guidance. Use a design-system se
 
 | Task step | User intent/input | System feedback | Success transition | Recovery/escape | Measurement |
 |---|---|---|---|---|---|
-| <step> | <intent> | <perceivable response> | <next state> | <error/back/cancel> | <criterion> |
+| {step} | {intent} | {perceivable response} | {next state} | {error/back/cancel} | {criterion} |
 
 Explain navigation hierarchy, information priority, progressive disclosure, focus movement, data preservation, and confirmation for irreversible actions. Link screen/component authorities for layout and state details.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of the user journey with decision points, success, back/cancel, and recovery. Add a **state** diagram for asynchronous interaction states and a **sequence** per use case for user/system feedback. Wireframes may supplement these but do not replace required diagrams.
 
-Create a **flowchart** main diagram of the user journey with decision points, success, back/cancel, and recovery. Add a **state** diagram for asynchronous interaction states and a **sequence** per use case for user/system feedback. Wireframes may supplement these but do not replace required diagrams. Use AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Usability gates
 
-Bind real interaction/E2E and accessibility commands to inspected project definitions: absolute working directory, exact command, definition path:line, devices/input modes, expected exit/output. Require exit 0, all task scenarios passing, no trapped or lost focus, and measured success/time/error limits met. Define the evaluation sample and numeric limits with user evidence before approval. Missing tests block execution until implemented. Record section 8.4 diagram gates.
+Bind real interaction/E2E and accessibility commands to inspected project definitions: absolute working directory, exact command, definition path:line, devices/input modes, expected exit/output. Require exit 0, all task scenarios passing, no trapped or lost focus, and measured success/time/error limits met. Define the evaluation sample and numeric limits with user evidence before approval. Missing tests block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

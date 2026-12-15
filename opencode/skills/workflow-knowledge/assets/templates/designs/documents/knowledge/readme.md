@@ -18,17 +18,19 @@ Organize overview, quick start, configuration, usage, architecture links, test c
 
 | Claim/command | Authoritative source | Validation environment | Owner | Review trigger |
 |---|---|---|---|---|
-| <claim> | <absolute path:line/URL> | <version/platform> | <role> | <change> |
+| {claim} | {absolute path:line/URL} | {version/platform} | {role} | {change} |
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** main diagram showing users, project boundary, key external dependencies, and entry points. Add a **flowchart** if first-run setup has meaningful decisions or recovery.
 
-Create a **context** main diagram showing users, project boundary, key external dependencies, and entry points. Add a **flowchart** if first-run setup has meaningful decisions or recovery. Apply AGENTS.md section 8.4 source/export, design-directory storage, embeds, inventory, and gates; point the published README to the canonical diagram rather than duplicating it.
+The published README links to the diagram in `docs/design/` instead of copying it.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Fresh-reader gates
 
-Bind actual clean-environment setup/smoke, documentation-link, and command-consistency checks to inspected project definitions. Record absolute working directory, literal commands, definition path:line, environment, expected exit/output. Require exit 0, first result reproduced, every documented command available, one README command per test tier, and zero broken links. Missing checks block verified-setup claims until implemented. Record section 8.4 diagram gates.
+Bind actual clean-environment setup/smoke, documentation-link, and command-consistency checks to inspected project definitions. Record absolute working directory, literal commands, definition path:line, environment, expected exit/output. Require exit 0, first result reproduced, every documented command available, one README command per test tier, and zero broken links. Missing checks block verified-setup claims until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

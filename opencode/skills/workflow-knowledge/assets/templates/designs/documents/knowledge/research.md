@@ -14,19 +14,19 @@ Record search queries, repositories/data sources, inclusion/exclusion criteria, 
 
 | Question | Claim | Known/inferred/unknown | Evidence and method | Counterevidence/limitation | Decision consequence |
 |---|---|---|---|---|---|
-| <question> | <answer> | <status/basis> | <path/URL> | <limitation> | <effect> |
+| {question} | {answer} | {status/basis} | {path/URL} | {limitation} | {effect} |
 
 Compare alternatives against the same criteria. State what evidence would change the recommendation, who verifies unanswered points, and when source age or system changes require refresh. Keep recommendations distinct from adopted decisions.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **context** main diagram of the research question, candidate systems, stakeholders, and evidence boundaries. Add a **flowchart** for the selection/elimination method where it affects conclusions.
 
-Create a **context** main diagram of the research question, candidate systems, stakeholders, and evidence boundaries. Add a **flowchart** for the selection/elimination method where it affects conclusions. Apply AGENTS.md section 8.4 design-directory source/export, embeds, inventory, and gates; the completed research record may be published in docs/research.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Evidence integrity gates
 
-Bind actual citation/link/hash and experiment-reproduction checks from inspected project definitions. Record absolute working directory, exact command, definition path:line, corpus/fixtures, expected exit/output. Require exit 0, every factual claim traceable, captured hashes matching, and reproduced experiments within declared limits. Missing checks block verified-conclusion claims until implemented. Record section 8.4 diagram gates.
+Bind actual citation/link/hash and experiment-reproduction checks from inspected project definitions. Record absolute working directory, exact command, definition path:line, corpus/fixtures, expected exit/output. Require exit 0, every factual claim traceable, captured hashes matching, and reproduced experiments within declared limits. Missing checks block verified-conclusion claims until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

@@ -14,19 +14,19 @@ For each task, provide starting state, safe sample input, exact action, visible 
 
 | Observable problem | Safe diagnostic step | User recovery | When to stop | Support evidence to collect |
 |---|---|---|---|---|
-| <symptom> | <action> | <steps> | <condition> | <redacted evidence> |
+| {symptom} | {action} | {steps} | {condition} | {redacted evidence} |
 
 Explain cancellation, undo limits, data retention, permission requests, and irreversible confirmation before the relevant action. Provide accessible alternatives for interactions and text equivalents for screenshots.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram of the task from prerequisites through decisions, success, cancellation, and recovery. Add a **state** diagram when users must understand persisted statuses.
 
-Create a **flowchart** main diagram of the task from prerequisites through decisions, success, cancellation, and recovery. Add a **state** diagram when users must understand persisted statuses. Apply AGENTS.md section 8.4 source/export, design-directory storage, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Walkthrough validation gates
 
-Bind actual task-smoke/E2E and guide-link/example checks to inspected project definitions. Record absolute working directory, exact command, definition path:line, supported environment, example fixtures, expected exit/output. Require exit 0, worked example reproduces the stated result, recovery cases pass, and all links/screenshots match the declared version. Missing checks block validated-guide claims until implemented. Record section 8.4 diagram gates.
+Bind actual task-smoke/E2E and guide-link/example checks to inspected project definitions. Record absolute working directory, exact command, definition path:line, supported environment, example fixtures, expected exit/output. Require exit 0, worked example reproduces the stated result, recovery cases pass, and all links/screenshots match the declared version. Missing checks block validated-guide claims until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

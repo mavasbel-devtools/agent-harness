@@ -33,10 +33,12 @@ Record each fault's start/stop, hypothesis outcome, attempt count, deadline/reso
 
 ## Required diagrams
 
-Require `Sequence: checkout payment recovery` with caller, checkout domain, payment adapter and payment dependency; show lost reply after commit, reconciliation and same-key retry. Require `State: payment outcome` with pending, paid, failed and cancelled states and allowed reconciliation transitions. Apply AGENTS.md section 8.4 timestamped main/supplementary source/SVG pairs in docs/design, 15-box limit, one file per diagram, unchanged tree names, zoom links and once-only embeds; end with the Diagrams table (file, kind, title, parent, embed).
+Require `Sequence: checkout payment recovery` with caller, checkout domain, payment adapter and payment dependency; show lost reply after commit, reconciliation and same-key retry. Require `State: payment outcome` with pending, paid, failed and cancelled states and allowed reconciliation transitions.
+
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Project-command bindings and binary gates
 
 The resilience owner binds exact preflight, fault injection/observation, workload, reconciliation, restoration and cleanup commands with absolute working directories and report paths. These and project safety thresholds are **unbound**. Pass requires all invariants, attempts/deadlines/resources within bound limits, recovery within objective, duplicate charges 0, unresolved outcomes 0 and active faults/residue 0; verifier exits 0 even when it asserts expected application failure. Missing authorized fault route blocks that case, never converts it to a fake live result.
 
-Bind concrete section 8.4 checks: fresh export/source count 1, target checks exit 0, box check `ok`. Tag cases by fault and applicable tier; this experiment does not replace code coverage/mutation gates. Template documentation alone has no runtime gate.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Tag cases by fault and applicable tier; this experiment does not replace code coverage/mutation gates. Template documentation alone has no runtime gate.

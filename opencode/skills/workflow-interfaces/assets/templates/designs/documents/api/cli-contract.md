@@ -12,7 +12,7 @@ Record subcommands, positional ordering, flag aliases/types/repetition, required
 
 | Invocation/use case | Preconditions | stdout bytes/schema | stderr diagnostics | Exit code | Side effects |
 |---|---|---|---|---|---|
-| <literal example after binding> | <state> | <stable output> | <message> | <integer> | <effects> |
+| {literal example after binding} | {state} | {stable output} | {message} | {integer} | {effects} |
 
 ## Terminal and automation policy
 
@@ -20,13 +20,13 @@ Specify TTY versus non-TTY behavior, prompts, confirmation, machine-readable mod
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram for argument/config precedence, validation, execution, output, and exit selection. Add a **sequence** per command use case for stdin, port effects, interruption, and cleanup.
 
-Create a **flowchart** main diagram for argument/config precedence, validation, execution, output, and exit selection. Add a **sequence** per command use case for stdin, port effects, interruption, and cleanup. Apply AGENTS.md section 8.4 source/export, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Executable conformance gates
 
-Bind the real executable path and project CLI test command from inspected build/test definitions. Record absolute working directory, exact command and literal arguments, definition path:line, fixture, expected exit, exact stream expectations, and effects. Require the positive, malformed argument, denied access, pipe, non-TTY, and interruption cases to match; test-runner exit 0 and zero fixture mismatches. Missing commands block execution until implemented. Record section 8.4 diagram commands/results.
+Bind the real executable path and project CLI test command from inspected build/test definitions. Record absolute working directory, exact command and literal arguments, definition path:line, fixture, expected exit, exact stream expectations, and effects. Require the positive, malformed argument, denied access, pipe, non-TTY, and interruption cases to match; test-runner exit 0 and zero fixture mismatches. Missing commands block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

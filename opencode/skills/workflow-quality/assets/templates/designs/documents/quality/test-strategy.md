@@ -25,17 +25,17 @@ A test oracle is the authority that determines the expected result. For each sce
 
 ## Coverage and mutation authority
 
-Assign every source file to unit/E2E measurement scope using architecture nodes; files never loaded count as 0%. Require 100% line and branch coverage separately for unit and E2E, and separate 100% mutation scores using the AGENTS.md section 6 formula. Mutate changed files with unit during build and whole scope separately with unit/E2E at final gate. Every survivor needs a killing test or a proven-equivalent inline ignore. Generate granularity checks from scenario tags.
+Assign every source file to unit/E2E measurement scope using architecture nodes; files never loaded count as 0%. Require 100% line and branch coverage separately for unit and E2E, and separate 100% mutation scores using the `AGENTS.md` section 6 Code formula. Mutate changed files with unit during build and whole scope separately with unit/E2E at final gate. Every survivor needs a killing test or a proven-equivalent inline ignore. Generate granularity checks from scenario tags.
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create an **architecture** main diagram showing each tier's real composition, port fakes, and external boundaries. Add a **flowchart** of build-time versus final gate order and failure stops.
 
-Create an **architecture** main diagram showing each tier's real composition, port fakes, and external boundaries. Add a **flowchart** of build-time versus final gate order and failure stops. Apply AGENTS.md section 8.4 storage, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Bound test commands
 
-Before approval, bind one README command per tier plus granularity, coverage, mutation, formatter/static checks to real definitions. Record absolute working directory, exact command, definition path:line, scope, expected exit/output, baseline/result. Require exit 0, zero skipped required scenarios, all coverage/mutation targets met, and zero granularity gaps. Missing commands remain blocked until implemented. Record section 8.4 diagram commands/results.
+Before approval, bind one README command per tier plus granularity, coverage, mutation, formatter/static checks to real definitions. Record absolute working directory, exact command, definition path:line, scope, expected exit/output, baseline/result. Require exit 0, zero skipped required scenarios, all coverage/mutation targets met, and zero granularity gaps. Missing commands remain blocked until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

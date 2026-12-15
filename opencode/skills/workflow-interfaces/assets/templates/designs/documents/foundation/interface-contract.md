@@ -12,7 +12,7 @@ Identify producer and consumer roles per operation, including reversed roles for
 
 | Operation | Input abstraction and constraints | Return abstraction | Preconditions | Postconditions |
 |---|---|---|---|---|
-| <name> | <types/units/ranges> | <type/meaning> | <caller obligation> | <provider guarantee> |
+| {name} | {types/units/ranges} | {type/meaning} | {caller obligation} | {provider guarantee} |
 
 Distinguish absent, empty, zero, and unknown values. Define ownership of mutable data, ordering, concurrency, consistency, idempotency, deadlines, and cancellation. State whether effects can occur before an error.
 
@@ -22,13 +22,13 @@ Enumerate each error type, observable cause, retry permission, remaining side ef
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **sequence** main diagram per use case showing caller, port, provider, successful effects, error, cancellation, and timeout. Add a **context** diagram when the boundary spans ownership domains.
 
-Create a **sequence** main diagram per use case showing caller, port, provider, successful effects, error, cancellation, and timeout. Add a **context** diagram when the boundary spans ownership domains. Follow AGENTS.md section 8.4 for files, exports, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Conformance gates
 
-Bind provider and consumer conformance commands to inspected project definitions: absolute working directory, exact command, source path:line, expected exit/output. Require exit 0, every operation/error exercised on both sides, zero incompatible changes against the named baseline. Missing checks are planned work and block execution until present. Record the section 8.4 diagram commands/results.
+Bind provider and consumer conformance commands to inspected project definitions: absolute working directory, exact command, source path:line, expected exit/output. Require exit 0, every operation/error exercised on both sides, zero incompatible changes against the named baseline. Missing checks are planned work and block execution until present. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

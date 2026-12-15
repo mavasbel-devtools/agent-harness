@@ -10,9 +10,9 @@ Select when requirements/scenarios, architecture scope, suites, or platforms cha
 
 | Capability/use case | Scenario tag/name | Positive/negative kind | Required tiers | Suite/test path | Environment variant | Gate/result evidence |
 |---|---|---|---|---|---|---|
-| <exact capability> | <scenario identity> | <success/failure condition> | <unit/component/live/E2E> | <absolute path> | <variant> | <bound command/run> |
+| {exact capability} | {scenario identity} | {success/failure condition} | {unit/component/live/E2E} | {absolute path} | {variant} | {bound command/run} |
 
-Expand negatives into actual cases, not a checkbox. Record invalid input, access, malformed response, dependency failure, boundary, timeout, and cancellation per covering tier. Explain genuinely inapplicable tier relationships with architecture evidence; do not waive AGENTS.md section 6 for code scope.
+Expand negatives into actual cases, not a checkbox. Record invalid input, access, malformed response, dependency failure, boundary, timeout, and cancellation per covering tier. Explain genuinely inapplicable tier relationships with architecture evidence; do not waive `AGENTS.md` section 6 Code for code scope.
 
 ## Reconciliation rules
 
@@ -22,13 +22,13 @@ Record every coverage gap with the missing requirement/tier/variant, affected us
 
 ## Required diagrams
 
-Retain this design's editable .drawio source and matching .drawio.svg export; apply AGENTS.md section 8.4.
+Create a **flowchart** main diagram for requirement/scenario enumeration → tier expansion → suite mapping → report reconciliation → fail/pass. Show missing/orphan/duplicate branches.
 
-Create a **flowchart** main diagram for requirement/scenario enumeration → tier expansion → suite mapping → report reconciliation → fail/pass. Show missing/orphan/duplicate branches. Apply AGENTS.md section 8.4 source/export, storage, embeds, inventory, and gates.
+Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Matrix integrity gate
 
-Bind the actual tag-generated granularity/report check with absolute working directory, exact command, definition path:line, inputs, expected exit/output. Require exit 0, zero missing/duplicate/orphan mappings, zero absent negative/tier obligations, and reported counts equal enumerated source counts. Bind a deliberately removed scenario mapping fixture: its validator must fail nonzero, proving missing coverage is detected. Missing checks block execution until implemented. Record section 8.4 diagram gates.
+Bind the actual tag-generated granularity/report check with absolute working directory, exact command, definition path:line, inputs, expected exit/output. Require exit 0, zero missing/duplicate/orphan mappings, zero absent negative/tier obligations, and reported counts equal enumerated source counts. Bind a deliberately removed scenario mapping fixture: its validator must fail nonzero, proving missing coverage is detected. Missing checks block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 
