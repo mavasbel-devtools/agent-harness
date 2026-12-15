@@ -1,16 +1,61 @@
 ---
 name: workflow-quality
-description: Design independent scenarios, four test tiers, oracles, granularity, coverage and mutation evidence. Use for changed code and test behavior, including negative cases and separate unit/E2E exact measurements.
+description: >-
+  Design independent scenarios, the four test tiers, oracles, granularity, coverage and mutation evidence. Use for
+  changed code and test behaviour, including negative cases and separate exact unit and e2e measurements. Not for the
+  execution controls of the plan (use `workflow-planning`) or for fault and load drills (use `workflow-reliability`).
 ---
 
-# Independent behavioral proof
+# Independent behavioural proof
 
-Establish what falsifies a behavior claim before measuring implementation. Planning owns execution controls; this skill owns methods, source inventories and oracles. Read [measurement discipline](references/measurement.md).
+Establish what would disprove a behaviour claim before measuring the implementation.
+This skill owns the methods, source inventories and oracles; `workflow-planning` owns the execution controls.
 
-1. Inspect product use cases, architecture-assigned files, dependencies, test commands and existing fixtures. Missing inventories or executable definitions block measurement; do not lower requirements to available reports.
-2. Complete [test strategy](assets/templates/designs/documents/quality/test-strategy.md), [test matrix](assets/templates/designs/documents/quality/test-matrix.md) and [quality scenarios](assets/templates/designs/documents/foundation/quality-scenarios.md). Reconcile every behavior/use case, positive/negative, tier and gate through scenario tags.
-3. Choose [feature](assets/templates/designs/scenarios/functional/feature.md), [outline](assets/templates/designs/scenarios/functional/scenario-outline.md) or [table cases](assets/templates/designs/scenarios/operations/table-driven-cases.md) for the specification. Keep finite concrete Examples for outline parameters; adopt worked examples with explicit replacement/acceptance links. Expected answers come from independent domain rules, not implementation output.
-4. Allocate [unit](assets/templates/designs/scenarios/tiers/unit-test-cases.md), [component](assets/templates/designs/scenarios/tiers/component-test-cases.md) and [live](assets/templates/designs/scenarios/tiers/live-test-cases.md) per feature; use [E2E design](assets/templates/designs/documents/quality/e2e-test-design.md), [E2E journey](assets/templates/designs/scenarios/tiers/e2e-use-case.md) and [E2E negatives](assets/templates/designs/scenarios/tiers/e2e-negative-cases.md) last through the real composition root. Preserve the dependency rules of each tier.
-5. Use [mutation design](assets/templates/designs/documents/quality/mutation-testing.md) and [killing cases](assets/templates/designs/scenarios/quality/mutation-killing-cases.md) to expose weak assertions. Run unit and E2E separately over their complete assigned source inventories, including unloaded files. Link planning's E2E/mutation/quality controls instead of copying lifecycle rules.
+## When to use
 
-Bind real project test, coverage, mutation and granularity commands and check the six measurements in measurement discipline. Use `workflow-diagrams` where selected designs require models. Stop on missing tests, skips, survivors, incomplete source/operator inventory or mixed-tier results. Add an independent discriminating assertion or a proven inline equivalent exclusion; preserve failed evidence and return changed scope to planning. Access/environment failures remain blockers, never non-code exemptions.
+- Any code change, and any change to test behaviour.
+
+## Inputs
+
+- The product use cases, the files the architecture tree assigns to each tier, dependencies, test commands and existing fixtures.
+- [Measurement discipline](references/measurement.md): the six exact measurements.
+- `AGENTS.md` section 6 Code, which states the tiers and the 100 % gates.
+- Two templates keep folder names from an earlier layout (`documents/foundation/`, `scenarios/operations/`); their paths stay because the template contracts list them.
+
+## Steps
+
+1. Inspect the use cases, the assigned files, dependencies, test commands and fixtures.
+   Missing inventories or executable definitions block measurement; never lower a requirement to match the available reports.
+2. Complete the [test strategy](assets/templates/designs/documents/quality/test-strategy.md), [test matrix](assets/templates/designs/documents/quality/test-matrix.md)
+   and [quality scenarios](assets/templates/designs/documents/foundation/quality-scenarios.md).
+   Reconcile every use case, positive and negative case, tier and gate through the scenario tags.
+3. Choose the [feature](assets/templates/designs/scenarios/functional/feature.md), [scenario outline](assets/templates/designs/scenarios/functional/scenario-outline.md)
+   or [table cases](assets/templates/designs/scenarios/operations/table-driven-cases.md) for the specification.
+   - Keep finite concrete Examples for outline parameters; adopt worked examples with explicit replacement and acceptance links.
+   - Expected answers come from independent domain rules, never from implementation output.
+4. Allocate the [unit](assets/templates/designs/scenarios/tiers/unit-test-cases.md), [component](assets/templates/designs/scenarios/tiers/component-test-cases.md)
+   and [live](assets/templates/designs/scenarios/tiers/live-test-cases.md) cases per feature.
+   Use the [e2e design](assets/templates/designs/documents/quality/e2e-test-design.md), [e2e journey](assets/templates/designs/scenarios/tiers/e2e-use-case.md)
+   and [e2e negatives](assets/templates/designs/scenarios/tiers/e2e-negative-cases.md) last, through the real composition root.
+   Keep the dependency rules of each tier.
+5. Use the [mutation design](assets/templates/designs/documents/quality/mutation-testing.md) and the [killing cases](assets/templates/designs/scenarios/quality/mutation-killing-cases.md)
+   to expose weak assertions. Run unit and e2e separately over their complete assigned source inventories, files never loaded included.
+6. Link the planning e2e, mutation and test-and-quality controls instead of copying their rules.
+7. Get the diagrams the selected designs require from `workflow-diagrams`.
+
+## Gate
+
+- The plan binds the real test, coverage, mutation and granularity commands, each with its expected output.
+- The six measurements of measurement discipline hold exactly.
+
+## Stop and recovery
+
+- Stop on missing tests, skips, survivors, an incomplete source or operator inventory, or mixed-tier results.
+- Add an independent discriminating assertion, or an inline equivalence exclusion with its proof.
+- Preserve failed evidence and return changed scope to planning.
+- Access and environment failures stay blockers, never non-code exemptions.
+
+## Outputs
+
+- The completed quality documents and adopted tier scenarios, at the destinations recorded in the plan.
+- The bound test, coverage, mutation and granularity gates in the plan.
