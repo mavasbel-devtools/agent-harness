@@ -1,10 +1,83 @@
-<mxfile host="app.diagrams.net"><diagram id="page-1" name="Page-1"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1169" pageHeight="827"><root>
-<mxCell id="0"/><mxCell id="1" parent="0"/>
-<mxCell id="title" value="Flowchart: &amp;lt;scope&amp;gt;" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="260" y="20" width="520" height="40" as="geometry"/></mxCell>
-<mxCell id="legend" value="Replace labels and add only the notation needed for this diagram." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1"><mxGeometry x="80" y="90" width="880" height="30" as="geometry"/></mxCell>
-<mxCell id="first" value="Start" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="100" y="220" width="180" height="80" as="geometry"/></mxCell>
-<mxCell id="second" value="Decision" style="shape=rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="220" width="180" height="80" as="geometry"/></mxCell>
-<mxCell id="third" value="Outcome" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="740" y="220" width="180" height="80" as="geometry"/></mxCell>
-<mxCell id="edge-1" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="first" target="second"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="edge-2" value="stores" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="second" target="third"><mxGeometry relative="1" as="geometry"/></mxCell>
-</root></mxGraphModel></diagram></mxfile>
+<mxfile host="Electron">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=20;" value="Flowchart: {scope}" vertex="1">
+          <mxGeometry height="40" width="400" x="3" as="geometry" y="70" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;" value="Rounded ends are start and outcomes, rectangles steps, the diamond a decision whose branches read yes and no. Add &lt;code&gt;link=&lt;/code&gt; once the zoom diagram exists." vertex="1">
+          <mxGeometry height="60" width="400" x="3" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="trigger" parent="1" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;" value="{trigger}" vertex="1">
+          <mxGeometry height="50" width="160" x="123.5" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="step" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="{step}" vertex="1">
+          <mxGeometry height="60" width="160" x="123.5" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="question" parent="1" style="shape=mxgraph.flowchart.decision;whiteSpace=wrap;html=1;" value="{question}?" vertex="1">
+          <mxGeometry height="100" width="180" x="113" y="311" as="geometry" />
+        </mxCell>
+        <mxCell id="yes_step" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="{step if yes}" vertex="1">
+          <mxGeometry height="60" width="160" x="12" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="recovery" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="{recovery}" vertex="1">
+          <mxGeometry height="60" width="160" x="234" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="outcome" parent="1" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;" value="{outcome}" vertex="1">
+          <mxGeometry height="50" width="160" x="12" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" parent="1" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;" value="{stop}" vertex="1">
+          <mxGeometry height="50" width="160" x="234" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" edge="1" parent="1" source="trigger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=#ffffff;curved=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="step" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="203.5" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n2" edge="1" parent="1" source="step" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=#ffffff;curved=0;exitX=0.5;exitY=1;entryX=0.5028;entryY=0;" target="question" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="203.5" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yes" edge="1" parent="1" source="question" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;curved=0;entryX=0.5;entryY=0;" target="yes_step" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="35.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="102" y="361" />
+              <mxPoint x="92" y="361" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="no" edge="1" parent="1" source="question" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=0;entryX=0.5;entryY=0;" target="recovery" value="no">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="35.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="304" y="361" />
+              <mxPoint x="314" y="361" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n3" edge="1" parent="1" source="yes_step" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=#ffffff;curved=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="outcome" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="92" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n4" edge="1" parent="1" source="recovery" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=#ffffff;curved=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="stop" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="314" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

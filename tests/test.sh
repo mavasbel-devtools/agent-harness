@@ -120,9 +120,9 @@ check "  a new install restores the exact list" list_matches
 # Negative: an aborted install still lists every file it copied.
 grep -E '  skills/workflow-' "$list" > "$work/reserved-entries" || :
 { echo "0  AGENTS.md"; cat "$work/reserved-entries"; } > "$list"
-chmod 000 "$cfg/skills/drawio-design"
+chmod 000 "$cfg/agents"
 check "install exits 1 when a copy fails" fails install
-chmod 755 "$cfg/skills/drawio-design"
+chmod 755 "$cfg/agents"
 check "  every repository file is already listed" test "$(printf '%s\n' $files | grep -cvxF -f "$(cut -c67- "$list" > "$work/paths" && echo "$work/paths")")" = 0
 quiet install
 

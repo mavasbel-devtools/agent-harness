@@ -59,3 +59,9 @@ skill-asset-guard/retire-legacy-templates/e2e/negative	e2e/test_framework_distri
 skill-asset-guard/retire-legacy-templates/e2e/positive	e2e/test_framework_distribution.py::test_old_main_template_migrates_without_duplicate_store
 skill-asset-guard/retire-legacy-templates/unit/negative	unit/test_framework_assets_preflight.py::test_retired_root_and_unknown_descendants_fail
 skill-asset-guard/retire-legacy-templates/unit/positive	unit/test_framework_assets_preflight.py::test_owned_retired_directory_and_file_are_accepted
+template-contracts/box-check/unit/negative	unit/test_box_check.py::test_sixteen_boxes_nested_and_missing_mxcell_reported
+template-contracts/box-check/unit/positive	unit/test_box_check.py::test_one_to_fifteen_boxes_ok
+template-contracts/self-test-controls/unit/negative	unit/test_template_contracts_diagrams.py::test_each_fixture_reports_its_assertion
+template-contracts/self-test-controls/unit/positive	unit/test_template_contracts_diagrams.py::test_templates_pass_their_notation
+template-contracts/validate-library/unit/negative	unit/test_template_contracts_contracts.py::test_inventory_findings
+template-contracts/validate-library/unit/positive	unit/test_template_contracts_contracts.py::test_valid_library
