@@ -9,16 +9,15 @@ hyphenation. No heading names are prescribed.
 
 import itertools
 import re
-
-# Runtime import: an `if TYPE_CHECKING:` block would only add an equivalent
-# mutant (`if not TYPE_CHECKING:`) to the mutation tier.
-from collections.abc import Iterator  # noqa: TC003
 from pathlib import Path
-from typing import Optional, cast
+from typing import TYPE_CHECKING, Optional, cast
 
 from tools.common.ports import FileSystem
 from tools.template_contracts.diagrams import BoxCounter, validate_diagrams
 from tools.template_contracts.resources import DIAGRAM_README, read_manifest
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from collections.abc import Iterator
 
 # Limits of the content checks.
 SHARED_INVARIANT_MAX_WORDS = 75
@@ -32,9 +31,6 @@ GENERIC_HEADERS = frozenset(
     for second in ("value", "detail", "details", "description")
 )
 METADATA_MIN_ROWS = 3
-# Membership, not ==: a one-character string is a cached object in CPython,
-# so an `is` mutant of `== "-"` would be equivalent.
-NO_REQUIREMENT = frozenset({"-"})
 SCHEMA_FIELDS = ["path", "artifacts", "gate", "negative", "diagram"]
 CONTENT_FIELDS = ["path", "required-semantics"]
 
@@ -232,7 +228,9 @@ def contract_errors(
             "provide usable fields/instructions"
         )
     for field, patterns in contracts.items():
-        if field == "path" or patterns in NO_REQUIREMENT:
+        if field == "path":
+            continue
+        if patterns == "-":  # pragma: no mutate  equivalent: Eq_Is: "-" is cached
             continue
         scope = diagram_scope if field == "diagram" else normalized
         for pattern in patterns.split(";"):

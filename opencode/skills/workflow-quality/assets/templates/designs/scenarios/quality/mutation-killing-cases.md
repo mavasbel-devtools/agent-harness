@@ -4,7 +4,7 @@ Turn surviving code mutations into precise assertions, distinguishing valid surv
 
 ## Selection trigger and scope
 
-Select when a unit or e2e mutation report has survivors or no-coverage mutations, or a changed behavior needs a killing test. Bind absolute report/source/test paths, source revision, mutation-tool configuration and architecture-assigned file inventory. Example policy: a voucher is valid strictly before its expiry, never at expiry.
+Select when a unit-plus-component mutation report has survivors or no-coverage mutations, or a changed behavior needs a killing test. Bind absolute report/source/test paths, source revision, mutation-tool configuration and architecture-assigned file inventory. Example policy: a voucher is valid strictly before its expiry, never at expiry.
 
 ## Mutation investigation ledger
 
@@ -23,7 +23,7 @@ Supply fixed times before/at/after expiry, synthetic valid/revoked vouchers, fre
 
 ## Equivalence review
 
-For a claimed equivalent mutation, provide a proof over all allowed inputs and the exact inline ignore location beside that proof. Reviewer approval and the excluded operator/location must appear in evidence. Difficulty reaching a branch, flaky timing or an unimplemented assertion is not equivalence. Unloaded assigned files count as uncovered, not excluded.
+For a claimed equivalent mutation, provide a proof over all allowed inputs and the exact inline `# pragma: no mutate` location beside that proof. Reviewer approval and the excluded operator/location must appear in evidence. Difficulty reaching a branch, flaky timing or an unimplemented assertion is not equivalence. Unloaded assigned files count as uncovered, not excluded.
 
 ## Isolation and cleanup
 
@@ -37,6 +37,6 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 ## Project-command bindings and binary gates
 
-The test owner binds exact original-suite, targeted-mutant, full-unit and full-e2e mutation commands with absolute working directories, file inventories, test selectors and machine-readable reports. Commands are **unbound**. Require original tests pass, every ledger mutation has a verified kill or approved inline equivalence proof, surviving count 0 and no-coverage count 0 after exclusions. Measure each tier alone: score = (killed + timeout) / (killed + timeout + survived + no coverage), require 100%, report all counts and nonempty scope. Require unit and e2e line/branch coverage 100% over their complete assigned inventories, source digest unchanged, cleanup proved and verification commands exit 0. Missing instrumentation or commands blocks the score claim.
+The test owner binds exact original-suite, targeted-mutant and full-scope mutation commands with absolute working directories, file inventories, test selectors and machine-readable reports. Commands are **unbound**. Require original tests pass, every ledger mutation has a verified kill or approved inline `# pragma: no mutate` equivalence proof, surviving count 0 and no-coverage count 0 after exclusions. Run the unit and component suites together as the killing tests: score = (killed + timeout) / (killed + timeout + survived + no coverage), require 100%, report all counts and nonempty scope. E2E has no mutation gate. Require e2e line/branch coverage 100% over its complete assigned inventory, source digest unchanged, cleanup proved and verification commands exit 0. Missing instrumentation or commands blocks the score claim.
 
 Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Authoring this documentation does not itself execute mutation tests; adopted code must meet the gates above.

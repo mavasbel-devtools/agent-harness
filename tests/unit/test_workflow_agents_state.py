@@ -599,6 +599,34 @@ class StateRuleTests(Case):
             seal(amend(released, pre_release_state=dumps(legacy()))), absent
         )
 
+    def test_versions_beside_the_supported_ones_are_rejected(self) -> None:
+        """Version 0, and a history version true, never pass as a supported one."""
+        current, valid = owned()
+        with self.assertRaisesRegex(
+            ConfigError, "^legacy configuration state has invalid fields$"
+        ):
+            config.validate_legacy_evidence(amend(legacy(), version=0))
+        self.invalid(
+            {"version": 0}, current, message="^unsupported configuration state version$"
+        )
+        with self.assertRaisesRegex(
+            ConfigError, "^configuration transaction state is invalid$"
+        ):
+            config.validate_transaction(seal(amend(transaction(), version=0)))
+        absent = current
+        for path in RELEASABLE_PATHS:
+            absent = set_field(absent, path, None)
+        history = dumps(amend(legacy(), version=True))
+        released = amend(
+            valid,
+            released_paths=[list(path) for path in RELEASABLE_PATHS],
+            pre_release_state=history,
+        )
+        with self.assertRaisesRegex(
+            ConfigError, "^legacy configuration state has invalid fields$"
+        ):
+            config.validate_state(seal(released), absent)
+
     def test_transactions_accept_valid_images_and_reject_malformed_images(self) -> None:
         """Journal envelopes, images and evidence are checked."""
         valid = transaction()

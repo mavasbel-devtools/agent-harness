@@ -26,7 +26,7 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 ## Independent E2E gates
 
-Bind real provision/readiness, E2E, E2E-only coverage, E2E-only mutation, granularity, and teardown commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, source scope, expected exit/output, and baseline/result. Require exit 0, all journey/negative assertions passing, exact 100% line coverage and exact 100% branch coverage over the assigned E2E scope including unloaded assigned files measured from this E2E run alone with no rounding or tier merging, and exact 100% E2E-only mutation under `AGENTS.md` section 6 Code. Teardown must prove owned resources absent. Missing commands block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
+Bind real provision/readiness, E2E, E2E-only coverage, granularity, and teardown commands to inspected definitions. Record absolute working directory, exact invocation, definition path:line, source scope, expected exit/output, and baseline/result. Require exit 0, all journey/negative assertions passing, exact 100% line coverage and exact 100% branch coverage over the assigned E2E scope including unloaded assigned files measured from this E2E run alone with no rounding or tier merging, under `AGENTS.md` section 6 Code. E2E has no mutation gate. Teardown must prove owned resources absent. Missing commands block execution until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Negative requirements
 

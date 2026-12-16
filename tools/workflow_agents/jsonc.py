@@ -5,21 +5,11 @@
 from __future__ import annotations
 
 import json
-import operator
 import re
 from dataclasses import dataclass
 from typing import cast
 
 from tools.workflow_agents.errors import ConfigError
-
-
-def same(left: object, right: object) -> bool:
-    """Return left == right.
-
-    Comparing through a call keeps `==` on small integers and interned strings
-    from yielding the equivalent `is` mutant.
-    """
-    return cast("bool", operator.eq(left, right))
 
 
 def decode(text: str) -> object:
@@ -96,7 +86,7 @@ class JsoncParser:
 
     def at(self, kind: str) -> bool:
         """Return whether the next token is of the kind."""
-        return same(self.token().kind, kind)
+        return self.token().kind == kind
 
     def token(self) -> Token:
         """Return the next token without consuming it."""

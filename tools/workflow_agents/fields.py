@@ -11,7 +11,6 @@ from tools.workflow_agents.jsonc import (
     ObjectValue,
     Value,
     decode,
-    same,
 )
 
 MANAGED_DEFAULT = "workflow-planner"
@@ -133,7 +132,10 @@ def semantic(raw: str) -> object:
         " ".join(
             raw[token.start : token.end]
             for token, after in zip(tokens, following)
-            if not same(token.kind, ",") or after not in CLOSERS
+            # Every other token kind sorts after "," and one-character strings
+            # are cached objects, so `>` and `is not` give the same result.
+            # pragma: no mutate  equivalent: NotEq_Gt, NotEq_IsNot: see above
+            if token.kind != "," or after not in CLOSERS
         )
     )
 

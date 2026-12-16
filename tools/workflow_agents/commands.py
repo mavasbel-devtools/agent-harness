@@ -3,17 +3,16 @@
 """The command line: ACTION --config PATH --state PATH [drawio options]."""
 
 import argparse
-
-# Imported at run time: a TYPE_CHECKING block would add an `if not` mutant
-# that is equivalent.
-from collections.abc import Sequence  # noqa: TC003
 from pathlib import Path
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from tools.common.ports import Console
 from tools.workflow_agents.errors import ConfigError, RecoveryError
 from tools.workflow_agents.jsonc import decode
 from tools.workflow_agents.ports import WorkflowConfigUseCases
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from collections.abc import Sequence
 
 ACTIONS = (
     "check",

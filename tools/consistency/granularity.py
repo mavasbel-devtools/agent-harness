@@ -96,10 +96,12 @@ def missing(register: list[dict[str, str]], tags: dict[str, list[str]]) -> list[
         for scenario in ids
         if not (_USE_CASE_ID.fullmatch(scenario) or _LIVE_ID.fullmatch(scenario))
     ]
+    # One scenario may map to several tests; only an identical row repeats.
+    rows = [(row["id"], row["test"]) for row in register]
     defects.extend(
-        f"register id {scenario} is listed twice"
-        for scenario in sorted(
-            {item for index, item in enumerate(ids) if item in ids[:index]}
+        f"register row {scenario} {test} is listed twice"
+        for scenario, test in sorted(
+            {row for index, row in enumerate(rows) if row in rows[:index]}
         )
     )
     defects.extend(

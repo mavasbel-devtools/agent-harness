@@ -40,4 +40,4 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 The dependency owner binds exact identity preflight, live runner, resource inventory and cleanup commands with absolute working directories, environment allowlist, selectors, reports and approved cost/deadline values. Commands are **unbound** here. Pass requires verified test endpoint/account, all selected cases pass, no skipped required faults, exact byte/error assertions, spending within cap, zero owned resources/transfers and exit 0. Tag every dependency use case and negative; unit/component results cannot replace these gates.
 
-Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Unavailable access, cap or fault route is a named blocker. Documentation itself has no runtime coverage/mutation gate; adopted unit/e2e suites keep theirs.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Unavailable access, cap or fault route is a named blocker. Documentation itself has no runtime coverage/mutation gate; adopted suites keep the gates of `AGENTS.md` section 6 Code.

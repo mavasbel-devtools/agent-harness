@@ -49,10 +49,6 @@ GUARD = re.compile(r"\[.+\]")
 STEP = re.compile(r"\d+\. ")
 RUNNER = re.compile(r"\[[^\[\]]+\]$")
 LINE_BREAK = re.compile(r"<br\s*/?>")
-# Flags are tested by membership, not ==: one-character strings are cached
-# objects, so an `is` mutant of == would be equivalent.
-FLAG = frozenset({"1"})
-LAYER_PARENT = frozenset({"0"})
 
 
 class Cell(NamedTuple):
@@ -132,8 +128,10 @@ def read_cells(root: ET.Element) -> "tuple[dict[str, Cell], list[str]]":
         cells[str(identity)] = Cell(
             cell.get("parent"),
             cell.get("style", ""),
-            cell.get("vertex") in FLAG,
-            cell.get("edge") in FLAG,
+            # pragma: no mutate  equivalent: Eq_Is: expat caches one-character strings
+            cell.get("vertex") == "1",
+            # pragma: no mutate  equivalent: Eq_Is: expat caches one-character strings
+            cell.get("edge") == "1",
             cell.get("source"),
             cell.get("target"),
             html.unescape(html.unescape(label)),
@@ -162,9 +160,8 @@ def _edges(graph: Graph) -> "list[Cell]":
 
 def _boxes(graph: Graph) -> "dict[str, Cell]":
     """Return the vertices on a layer that are no text cells."""
-    layers = {
-        identity for identity, cell in graph.items() if cell.parent in LAYER_PARENT
-    }
+    # pragma: no mutate  equivalent: Eq_Is: expat caches one-character strings
+    layers = {identity for identity, cell in graph.items() if cell.parent == "0"}
     return {
         identity: cell
         for identity, cell in graph.items()

@@ -78,6 +78,30 @@ class InstallerCliTests(unittest.TestCase):
         self.assertEqual(result.stderr, b"")
         self.assertFalse(any(self.xdg.iterdir()))
 
+    def test_install_by_relative_path_ignores_exported_cdpath(self) -> None:
+        """A relative wrapper path resolves from the working directory.
+
+        CDPATH names a decoy holding a directory of the repository's name; the
+        wrapper's own `cd` must not follow it.
+
+        Scenario: installation/install-assets-only/e2e/positive
+        """
+        decoy = self.work / "decoy" / REPO.name
+        decoy.mkdir(parents=True)
+        (self.xdg / "opencode").mkdir()
+        command = ["sh", f"{REPO.name}/install.sh", "--assets-only"]
+        result = subprocess.run(
+            command,
+            cwd=REPO.parent,
+            env={**self.environment, "CDPATH": str(decoy.parent)},
+            capture_output=True,
+            timeout=120,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.xdg / "opencode/AGENTS.md").is_file())
+        self.assertFalse(any(decoy.iterdir()))
+
 
 if __name__ == "__main__":
     unittest.main()

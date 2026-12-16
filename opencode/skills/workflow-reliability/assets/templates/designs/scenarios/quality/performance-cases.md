@@ -44,4 +44,4 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 The performance owner binds exact environment preflight, load, sample-validation, threshold-evaluation and cleanup commands with absolute working directory, configuration digest and report paths. Commands and project thresholds are **unbound**. Pass requires valid sample population, every prebound threshold met for steady/boundary/recovery, overload behavior within safety policy, correctness mismatches 0 and cleanup counts 0; verification commands exit 0. Unapproved objectives or missing samples block a performance claim.
 
-Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. This experiment does not replace unit/e2e coverage or mutation gates; documentation authoring itself has none.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. This experiment does not replace the coverage or mutation gates of `AGENTS.md` section 6 Code; documentation authoring itself has none.

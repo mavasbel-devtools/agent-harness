@@ -37,7 +37,7 @@ UI slices select the experience artifacts and `ui-ux-pro-max`; external boundari
 | Check | Project command to complete | Expected binary result |
 |---|---|---|
 | Capability behavior | {unit/component/live and final E2E commands} | each exit 0; positive/negative failures = 0 |
-| Completeness and strength | {granularity, unit/E2E coverage and separate mutation commands} | exit 0; missing scenarios = 0; each required score = 100% |
+| Completeness and strength | {granularity, E2E coverage and unit-plus-component mutation commands} | exit 0; missing scenarios = 0; each required score = 100% |
 | Release readiness | {feature exposure and health checks} | exit 0; exact intended audience/version; metrics within approved thresholds |
 
 Save outputs and gates green/total; the quality controls own tier definitions and score accounting.

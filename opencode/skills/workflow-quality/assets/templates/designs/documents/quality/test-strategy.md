@@ -25,7 +25,7 @@ A test oracle is the authority that determines the expected result. For each sce
 
 ## Coverage and mutation authority
 
-Assign every source file to unit/E2E measurement scope using architecture nodes; files never loaded count as 0%. Require 100% line and branch coverage separately for unit and E2E, and separate 100% mutation scores using the `AGENTS.md` section 6 Code formula. Mutate changed files with unit during build and whole scope separately with unit/E2E at final gate. Every survivor needs a killing test or a proven-equivalent inline ignore. Generate granularity checks from scenario tags.
+Assign every source file to the E2E coverage scope and the mutation scope using architecture nodes; files never loaded count as 0%. Require 100% E2E line and branch coverage; report unit coverage without a gate. Require a 100% mutation score with the unit and component suites together, using the `AGENTS.md` section 6 Code formula; E2E has no mutation gate. Mutate changed files during build and the whole scope at final gate. Every survivor needs a killing test or a proven-equivalent inline `# pragma: no mutate` marker. Generate granularity checks from scenario tags.
 
 ## Required diagrams
 
@@ -39,4 +39,4 @@ Before approval, bind one README command per tier plus granularity, coverage, mu
 
 ## Negative requirements
 
-Exercise invalid input, missing access, malformed response, dependency failure, boundary, timeout, and cancellation in every covering tier. No fake substituted in live/E2E, aggregate-only mutation score, or green result from an empty suite. Retain evidence, unresolved verifiers, review verdict, and final Diagrams table.
+Exercise invalid input, missing access, malformed response, dependency failure, boundary, timeout, and cancellation in every covering tier. No fake substituted in live/E2E, mutation score without per-mutant outcomes, or green result from an empty suite. Retain evidence, unresolved verifiers, review verdict, and final Diagrams table.

@@ -35,4 +35,4 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 Commands are **unbound**. The component owner records exact runner, feature tags, absolute working directory, report path, I/O guard and task-leak checker. Pass requires all cases and interaction assertions pass, unexpected calls 0, live I/O 0, pending tasks 0, scenario-granularity missing count 0 and exit 0. Keep unit and live evidence separate; a green fake-based run is not live verification. Bind each case to its feature and applicable tier entries.
 
-Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing bindings block completion. Coverage and mutation gates apply at their mandated unit/e2e tiers; documentation template authoring has no runtime gate.
+Run the diagram gate of `AGENTS.md` section 8.4 Diagrams for every selected diagram. Missing bindings block completion. Component tests join unit tests as the mutation killing suite; coverage is gated at e2e only; documentation template authoring has no runtime gate.

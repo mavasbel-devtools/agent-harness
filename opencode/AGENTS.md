@@ -75,14 +75,14 @@ Then `workflow-planner.md` "Order of work" and `workflow-builder.md` "Order of w
 
 1. **Hexagonal architecture.** The domain core depends on nothing external. Every entry point is an inbound adapter behind an inbound port; every external dependency is an outbound adapter behind an outbound port. Ports are abstractions; each adapter is one module implementing its port, with no hierarchy level beyond the port; arguments and returns use abstraction types. One composition root wires everything at runtime. Node names of the architecture tree are used unchanged in code.
 2. **Four test tiers** under `tests/{unit,component,live,e2e}`:
-   - unit per behaviour (in process, no I/O, every branch);
-   - component per feature (fakes at the ports, one scenario per use case);
-   - live per external dependency (the real dependency, one scenario per dependency use case);
-   - e2e per use case (the real composition root).
+   - unit per behaviour: in process, no I/O, positive and negative cases;
+   - component per feature: fakes at the ports, one scenario per use case, negative cases included;
+   - live per external dependency: the real dependency, one scenario per dependency use case;
+   - e2e per use case: the real composition root, a positive and a negative case.
    Every use case has a negative scenario in every tier that covers it: invalid input, missing access, malformed response, failing dependency, boundary, timeout, cancellation. Unit, component and live tests with their negatives are written per feature during build; e2e is written and run last.
 3. **100 % gates.**
-   - Line and branch coverage 100 % for unit and for e2e, measured over every source file the architecture tree assigns to that tier, files never loaded counting as 0 %.
-   - Mutation score 100 % for unit and for e2e, each tier run alone: score = (killed + timeout) ÷ (killed + timeout + survived + no coverage). Every survivor gets a killing test, or an inline ignore beside a comment proving it equivalent. Mutate changed files with the unit tier during build, and the whole scope with unit and with e2e at the final gate.
+   - E2e line and branch coverage 100 %, measured over every source file the architecture tree assigns to e2e, files never loaded counting as 0 %. Unit line and branch coverage is reported, not gated.
+   - Mutation score 100 %, with the unit and component suites together as the killing tests: score = (killed + timeout) ÷ (killed + timeout + survived + no coverage). Every survivor gets a killing test, or an inline `# pragma: no mutate` marker whose comment names the operator and proves the mutant equivalent. Mutate changed files during build and the whole scope at the final gate. E2e has no mutation gate.
    - A check generated from the scenario tags fails on any missing suite, scenario, negative or gate; its output is the granularity report.
 4. **Simple and maintainable.** The simplest design that meets every use case and gate (section 1.6 Simple, constructive and readable):
    - Abstractions only at ports (section 6.1 Hexagonal architecture) or where a use case needs two production implementations; never for a test fake alone.

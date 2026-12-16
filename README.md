@@ -100,8 +100,9 @@ sh tests/test-tiers.sh component
 sh tests/test-tiers.sh live
 sh tests/test-tiers.sh e2e
 sh tests/test-tiers.sh static           # ruff format, ruff check and mypy over every tracked Python file; pip-audit of both locks
-sh tests/test-tiers.sh coverage unit    # also: coverage e2e
-sh tests/test-tiers.sh mutation unit    # also: mutation e2e
+sh tests/test-tiers.sh coverage unit    # report only
+sh tests/test-tiers.sh coverage e2e     # fails under 100 % line or branch coverage
+sh tests/test-tiers.sh mutation         # unit and component suites must kill every mutant; also: mutation {file ...}
 sh tests/test-tiers.sh                  # every tier; live and e2e need network and host tools
 sh tests/test-templates.sh
 python3 -B tests/test_consistency.py

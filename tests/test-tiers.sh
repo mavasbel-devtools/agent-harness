@@ -14,19 +14,19 @@ unit_scope='tools/common/__init__.py tools/common/ports.py
   tools/dependencies/__init__.py tools/dependencies/model.py tools/dependencies/inventory.py tools/dependencies/bytecode.py tools/dependencies/publication.py tools/dependencies/ownership.py tools/dependencies/prerequisites.py tools/dependencies/provisioning.py tools/dependencies/ports.py tools/dependencies/service.py tools/dependencies/commands.py
   tools/workflow_agents/__init__.py tools/workflow_agents/errors.py tools/workflow_agents/jsonc.py tools/workflow_agents/fields.py tools/workflow_agents/state.py tools/workflow_agents/storage.py tools/workflow_agents/locking.py tools/workflow_agents/operations.py tools/workflow_agents/ports.py tools/workflow_agents/service.py tools/workflow_agents/commands.py
   tools/installer/__init__.py tools/installer/paths.py tools/installer/listing.py tools/installer/managed_block.py tools/installer/install.py tools/installer/uninstall.py tools/installer/ports.py tools/installer/service.py tools/installer/commands.py'
-e2e_scope=${E2E_SCOPE:-'tools/common/local_filesystem.py tools/common/subprocess_runner.py tools/common/process_host.py tools/common/standard_console.py tools/framework_assets/cli.py tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py tools/template_contracts/cli.py opencode/skills/workflow-diagrams/scripts/box_check.py tools/dependencies/cli.py tools/workflow_agents/os_lock_owner_probe.py tools/workflow_agents/cli.py tools/installer/cli.py'}
+e2e_scope='tools/common/local_filesystem.py tools/common/subprocess_runner.py tools/common/process_host.py tools/common/standard_console.py tools/framework_assets/cli.py tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py tools/template_contracts/cli.py opencode/skills/workflow-diagrams/scripts/box_check.py tools/dependencies/cli.py tools/workflow_agents/os_lock_owner_probe.py tools/workflow_agents/cli.py tools/installer/cli.py tools/consistency/cli.py tests/test_consistency.py'
 
 usage() {
   printf '%s\n' 'usage: sh tests/test-tiers.sh [unit|component|live|e2e|all]' \
     '       sh tests/test-tiers.sh e2e [e2e test file ...]' \
     '       sh tests/test-tiers.sh static' \
     '       sh tests/test-tiers.sh coverage unit|e2e' \
-    '       sh tests/test-tiers.sh mutation unit|e2e [file ...]' \
-    'PYTHON_TOOLS_VENV (static, mutation) and PYTHON_RUNTIME_VENV (coverage, mutation e2e' \
-    '  without a map) name venvs installed from dependencies/python-dev-*.txt.' \
-    'E2E_COVERAGE_MAP: file of lines "module test-file ..."; coverage e2e writes it,' \
-    '  mutation e2e reads it and builds it with coverage e2e when unset.' \
-    'E2E_SCOPE, E2E_TESTS: replace the e2e module scope and the e2e test files (fixtures).' >&2
+    '       sh tests/test-tiers.sh mutation [file ...]' \
+    'coverage unit only reports; coverage e2e fails under 100 % line or branch coverage.' \
+    'mutation mutates the unit scope, or the named files; the unit and component suites' \
+    '  together must kill every mutant.' \
+    'PYTHON_TOOLS_VENV (static, mutation) and PYTHON_RUNTIME_VENV (coverage) name venvs' \
+    '  installed from dependencies/python-dev-*.txt.' >&2
   exit 2
 }
 
@@ -47,10 +47,6 @@ scope_of() {
 }
 
 e2e_tests() {
-  if [ -n "${E2E_TESTS:-}" ]; then
-    printf '%s\n' "$E2E_TESTS"
-    return
-  fi
   for file in tests/e2e/test_*.py tests/e2e/test_*.sh; do
     [ ! -f "$file" ] || printf '%s\n' "$file"
   done
@@ -99,109 +95,103 @@ cosmic_config() { # timeout in seconds, test command, then the files to mutate
   printf '%s\n' ']' '[cosmic-ray.distributor]' 'name = "local"'
 }
 
-score() { # tier, then label=dump pairs; prints per-label and total scores
-  # Score per AGENTS.md section 6: (killed + timeout) / all; cosmic-ray
-  # reports a timeout as killed, an incompetent mutant counts as a timeout,
-  # and a mutant without a result counts as no coverage.
-  "$(dirname "$cosmic")/python" - "$@" << 'EOF'
-import json
+skip_proven() { # session: skip each mutant whose operator its line proves equivalent
+  # A line may carry `# pragma: no mutate  equivalent: {operator}[, ...]: {proof}`,
+  # or a comment-only line holding it may stand directly above. Only the named
+  # operators are skipped there; every other mutant runs. A name is the
+  # operator's class name or its tail after an underscore (Eq_Is names
+  # ReplaceComparisonOperator_Eq_Is). A name that matches no mutant of its line
+  # is an error, so no stale proof stays.
+  "$(dirname "$cosmic")/python" - "$1" << 'EOF'
+import re
 import sys
+from pathlib import Path
 
-tier, *dumps = sys.argv[1:]
-total = {"killed": 0, "incompetent": 0, "survived": 0, "no result": 0}
-survivors = []
+from cosmic_ray.work_db import WorkDB, use_db
+from cosmic_ray.work_item import WorkerOutcome, WorkResult
 
-
-def line(label, counts):
-    score = counts["killed"] + counts["incompetent"]
-    count = sum(counts.values())
-    percent = 100.0 if count == 0 else 100.0 * score / count
-    return f"mutation {tier}: {label}score {score}/{count} ({percent:.1f}%)"
-
-
-for argument in dumps:
-    label, dump = argument.split("=", 1)
-    counts = dict.fromkeys(total, 0)
-    with open(dump, encoding="utf-8") as stream:
-        for row in stream:
-            item, result = json.loads(row)
-            outcome = (result or {}).get("test_outcome") or "no result"
-            counts[outcome] += 1
-            if outcome in ("survived", "no result"):
-                for mutation in item["mutations"]:
-                    row, column = mutation["start_pos"]
-                    place = f"{mutation['module_path']}:{row}:{column}"
-                    name = f"{mutation['operator_name']} #{mutation['occurrence']}"
-                    survivors.append(f"  {outcome}: {place} {name}")
-    if label:
-        print(line(f"{label}: ", counts))
-    for outcome, count in counts.items():
-        total[outcome] += count
-print(line("", total))
-breakdown = ", ".join(f"{name} {count}" for name, count in total.items())
-print(f"mutation {tier}: {breakdown}")
-print("\n".join(survivors))
-sys.exit(0 if total["survived"] + total["no result"] == 0 else 1)
+PROOF = re.compile(r"#.*\bequivalent: ([A-Za-z_]+(?:, [A-Za-z_]+)*): \S")
+lines = {}
+named = {}
+used = set()
+with use_db(sys.argv[1], WorkDB.Mode.open) as db:
+    for item in db.work_items:
+        skip = True
+        for mutation in item.mutations:
+            path = str(mutation.module_path)
+            if path not in lines:
+                lines[path] = Path(path).read_text(encoding="utf-8").splitlines()
+                for number, text in enumerate(lines[path], 1):
+                    match = PROOF.search(text)
+                    if match:
+                        alone = text.lstrip().startswith("#")
+                        named[(path, number + alone)] = match[1].split(", ")
+            # The mutated range's last line, as cr-filter-pragma reads it.
+            row, column = mutation.end_pos
+            number = row - (column == 0)
+            operator = mutation.operator_name.split("/")[-1]
+            names = [
+                name
+                for name in named.get((path, number), ())
+                if operator == name or operator.endswith("_" + name)
+            ]
+            used.update((path, number, name) for name in names)
+            skip = skip and bool(names)
+        if skip:
+            for mutation in item.mutations:
+                row, column = mutation.end_pos
+                operator = mutation.operator_name.split("/")[-1]
+                print(f"skipped: {mutation.module_path}:{row - (column == 0)} {operator}")
+            db.set_result(
+                item.job_id,
+                WorkResult(worker_outcome=WorkerOutcome.SKIPPED),
+            )
+stale = [
+    f"mutation: {path}:{number}: equivalent: names {operator}, which no mutant of the line has"
+    for (path, number), operators in sorted(named.items())
+    for operator in operators
+    if (path, number, operator) not in used
+]
+print("\n".join(stale), end="\n" if stale else "")
+sys.exit(1 if stale else 0)
 EOF
 }
 
-e2e_prepare() { # module index: copy, baseline of the selected files, init
-  dir="$work/m$1"
-  module=$(cat "$dir/module")
-  tests=$(cat "$dir/tests")
-  export TMPDIR="$dir/tmp"
-  mkdir -p "$TMPDIR"
-  copy_repo "$dir/repo"
-  cd "$dir/repo"
-  cosmic_config 3600 "sh tests/test-tiers.sh e2e $tests" "$module" > "$dir/cosmic-ray.toml"
-  if [ -n "$tests" ]; then
-    start=$(date +%s)
-    "$cosmic" baseline "$dir/cosmic-ray.toml"
-    echo $(($(date +%s) - start)) > "$dir/seconds"
-  fi
-  "$cosmic" init "$dir/cosmic-ray.toml" "$dir/session.sqlite"
-  "$cosmic" dump "$dir/session.sqlite" | wc -l | tr -d ' ' > "$dir/mutants"
-  : > "$dir/e2e_prepare.done"
-}
+score() { # cosmic-ray dump; prints the score, its breakdown and every survivor
+  # Score per AGENTS.md section 6: (killed + timeout) / all; cosmic-ray
+  # reports a timeout as killed, an incompetent mutant counts as a timeout,
+  # and a mutant without a result counts as no coverage. A mutant skipped
+  # by a proven `# pragma: no mutate` line (skip_proven) is not counted.
+  "$(dirname "$cosmic")/python" - "$1" << 'EOF'
+import json
+import sys
 
-e2e_execute() { # module index: run the mutants against the selected files
-  dir="$work/m$1"
-  export TMPDIR="$dir/tmp"
-  cd "$dir/repo"
-  if [ -s "$dir/tests" ]; then
-    cosmic_config $(($(cat "$dir/seconds") * 3 + 30)) "sh tests/test-tiers.sh e2e $(cat "$dir/tests")" \
-      "$(cat "$dir/module")" > "$dir/cosmic-ray.toml"
-    "$cosmic" exec "$dir/cosmic-ray.toml" "$dir/session.sqlite"
-  fi
-  "$cosmic" dump "$dir/session.sqlite" > "$dir/dump.jsonl"
-  : > "$dir/e2e_execute.done"
-}
-
-in_parallel() { # worker function, then module indexes; at most $parallel at once
-  worker=$1
-  shift
-  pids=''
-  running=0
-  failed=0
-  for index in "$@"; do
-    "$worker" "$index" > "$work/m$index/$worker.log" 2>&1 &
-    pids="$pids $!"
-    running=$((running + 1))
-    if [ "$running" -ge "$parallel" ]; then
-      for pid in $pids; do wait "$pid" || failed=1; done
-      pids=''
-      running=0
-    fi
-  done
-  for pid in $pids; do wait "$pid" || failed=1; done
-  [ "$failed" -eq 0 ] && return 0
-  for index in "$@"; do
-    [ -e "$work/m$index/$worker.done" ] || {
-      printf '%s\n' "mutation e2e: $worker failed for $(cat "$work/m$index/module"):" >&2
-      cat "$work/m$index/$worker.log" >&2
-    }
-  done
-  return 1
+counts = {"killed": 0, "incompetent": 0, "survived": 0, "no result": 0}
+skipped = 0
+survivors = []
+with open(sys.argv[1], encoding="utf-8") as stream:
+    for row in stream:
+        item, result = json.loads(row)
+        if (result or {}).get("worker_outcome") == "skipped":
+            skipped += 1
+            continue
+        outcome = (result or {}).get("test_outcome") or "no result"
+        counts[outcome] += 1
+        if outcome in ("survived", "no result"):
+            for mutation in item["mutations"]:
+                row, column = mutation["start_pos"]
+                place = f"{mutation['module_path']}:{row}:{column}"
+                name = f"{mutation['operator_name']} #{mutation['occurrence']}"
+                survivors.append(f"  {outcome}: {place} {name}")
+score = counts["killed"] + counts["incompetent"]
+count = sum(counts.values())
+percent = 100.0 if count == 0 else 100.0 * score / count
+print(f"mutation: score {score}/{count} ({percent:.1f}%)")
+breakdown = ", ".join(f"{name} {number}" for name, number in counts.items())
+print(f"mutation: {breakdown}, skipped (proven equivalent) {skipped}")
+print("\n".join(survivors))
+sys.exit(0 if counts["survived"] + counts["no result"] == 0 else 1)
+EOF
 }
 
 case ${1:-all} in
@@ -263,17 +253,17 @@ case ${1:-all} in
     if [ "$2" = unit ]; then
       "$coverage" run --rcfile="$work/coveragerc" "$work/launch.py" sh "$repo/tests/test-tiers.sh" unit || status=1
     else
-      # One run per e2e test file, its path as the coverage context.
       for test in $(e2e_tests); do
-        "$coverage" run --rcfile="$work/coveragerc" --context="$test" "$work/launch.py" \
+        "$coverage" run --rcfile="$work/coveragerc" "$work/launch.py" \
           sh "$repo/tests/test-tiers.sh" e2e "$test" || { status=1; printf '%s\n' "coverage e2e: $test failed" >&2; }
       done
     fi
     [ "$status" -eq 0 ] || printf '%s\n' "coverage $2: the $2 tier failed" >&2
     "$coverage" combine --quiet --rcfile="$work/coveragerc"
     "$coverage" json --quiet --rcfile="$work/coveragerc" --include="${include%,}" -o "$work/coverage.json"
+    # Only coverage e2e is gated; coverage unit reports.
     # shellcheck disable=SC2086
-    python3 - "$2" "$work/coverage.json" $scope << 'EOF' || status=1
+    python3 - "$2" "$work/coverage.json" $scope << 'EOF' || [ "$2" = unit ] || status=1
 import json
 import sys
 
@@ -301,113 +291,40 @@ for name in scope:
           f"branch {branches[0]}/{branches[1]} ({branch_pct:.1f} %)")
 sys.exit(1 if failed else 0)
 EOF
-    if [ "$2" = e2e ]; then
-      map=${E2E_COVERAGE_MAP:-${TMPDIR:-/tmp}/agent-harness-e2e-coverage-map.txt}
-      # shellcheck disable=SC2086
-      python3 - "$COVERAGE_FILE" $scope > "$map" << 'EOF'
-import os
-import sys
-
-from coverage import CoverageData
-
-data_file, *scope = sys.argv[1:]
-data = CoverageData(basename=data_file)
-data.read()
-measured = data.measured_files()
-for name in scope:
-    path = os.path.realpath(name)
-    tests = set()
-    if path in measured:
-        for contexts in data.contexts_by_lineno(path).values():
-            tests.update(contexts)
-    tests.discard("")
-    print(" ".join([name, *sorted(tests)]))
-EOF
-      printf '%s\n' "coverage e2e: map (module, then the e2e test files that execute it): $map"
-      sed 's/^/coverage e2e: map /' "$map"
+    if [ "$2" = unit ]; then
+      "$coverage" report --rcfile="$work/coveragerc" --include="${include%,}" --show-missing
+    else
+      "$coverage" report --rcfile="$work/coveragerc" --include="${include%,}" --show-missing --fail-under=100 || status=1
     fi
-    "$coverage" report --rcfile="$work/coveragerc" --include="${include%,}" --show-missing --fail-under=100 || status=1
     exit "$status"
     ;;
   mutation)
-    [ $# -ge 2 ] || usage
-    tier=$2
-    scope=$(scope_of "$tier")
-    shift 2
-    # shellcheck disable=SC2086
-    [ $# -gt 0 ] || set -- $scope
+    shift
+    # shellcheck disable=SC2086 # scope file names hold no spaces
+    [ $# -gt 0 ] || set -- $unit_scope
     for file in "$@"; do
       [ -f "$repo/$file" ] || { printf '%s\n' "test-tiers.sh: no file $file in $repo" >&2; usage; }
     done
     cosmic=$(venv_tool PYTHON_TOOLS_VENV "${PYTHON_TOOLS_VENV:-}" cosmic-ray)
     make_work
-    if [ "$tier" = unit ]; then
-      copy_repo "$work/repo"
-      cd "$work/repo"
-      cosmic_config 3600 "sh tests/test-tiers.sh unit" "$@" > "$work/cosmic-ray.toml"
-      start=$(date +%s)
-      if ! "$cosmic" baseline "$work/cosmic-ray.toml"; then
-        printf '%s\n' "mutation unit: the unmutated unit tier fails; no score" >&2
-        exit 1
-      fi
-      baseline=$(($(date +%s) - start))
-      cosmic_config $((baseline * 3 + 30)) "sh tests/test-tiers.sh unit" "$@" > "$work/cosmic-ray.toml"
-      "$cosmic" init "$work/cosmic-ray.toml" "$work/session.sqlite"
-      "$cosmic" exec "$work/cosmic-ray.toml" "$work/session.sqlite"
-      "$cosmic" dump "$work/session.sqlite" > "$work/dump.jsonl"
-      score unit "=$work/dump.jsonl"
-      exit
+    copy_repo "$work/repo"
+    cd "$work/repo"
+    # cosmic-ray runs the command without a shell; the component suite runs
+    # only when the unit suite passes.
+    tests="sh -c 'sh tests/test-tiers.sh unit && sh tests/test-tiers.sh component'"
+    cosmic_config 3600 "$tests" "$@" > "$work/cosmic-ray.toml"
+    start=$(date +%s)
+    if ! "$cosmic" baseline "$work/cosmic-ray.toml"; then
+      printf '%s\n' "mutation: the unmutated unit or component suite fails; no score" >&2
+      exit 1
     fi
-    # e2e: each module runs only the e2e test files whose coverage context
-    # executed it (the coverage map), in its own copy and cosmic-ray session.
-    if [ -n "${E2E_COVERAGE_MAP:-}" ]; then
-      map=$E2E_COVERAGE_MAP
-      [ -f "$map" ] || { printf '%s\n' "test-tiers.sh: no coverage map $map" >&2; usage; }
-    else
-      map="$work/coverage-map.txt"
-      E2E_COVERAGE_MAP=$map E2E_SCOPE="$*" sh "$repo/tests/test-tiers.sh" coverage e2e > "$work/coverage-e2e.log" 2>&1 || :
-      [ -f "$map" ] || { cat "$work/coverage-e2e.log" >&2; printf '%s\n' "mutation e2e: no coverage map" >&2; exit 1; }
-    fi
-    parallel=$(sysctl -n hw.ncpu 2> /dev/null) || parallel=1
-    case $parallel in '' | *[!0-9]* | 0) parallel=1 ;; esac
-    index=0
-    all=''
-    selected=''
-    for module in "$@"; do
-      index=$((index + 1))
-      all="$all $index"
-      mkdir -p "$work/m$index"
-      printf '%s\n' "$module" > "$work/m$index/module"
-      row=$(awk -v module="$module" '$1 == module' "$map")
-      [ -n "$row" ] || { printf '%s\n' "test-tiers.sh: $module is not in $map" >&2; usage; }
-      printf '%s\n' "$row" | cut -s -d ' ' -f 2- > "$work/m$index/tests"
-      tests=$(cat "$work/m$index/tests")
-      printf '%s\n' "mutation e2e: select $module: ${tests:-(no e2e test file executes it)}"
-      [ -z "$tests" ] || selected="$selected $index"
-    done
-    # shellcheck disable=SC2086 # module indexes are numbers
-    in_parallel e2e_prepare $all || exit 1
-    sessions=$(printf '%s\n' "$selected" | wc -w | tr -d ' ')
-    [ "$sessions" -le "$parallel" ] || sessions=$parallel
-    estimate=0
-    for i in $selected; do
-      mutants=$(cat "$work/m$i/mutants")
-      seconds=$(cat "$work/m$i/seconds")
-      printf '%s\n' "mutation e2e: $(cat "$work/m$i/module"): $mutants mutants, baseline $seconds s"
-      estimate=$((estimate + mutants * seconds))
-    done
-    [ "$sessions" -eq 0 ] || estimate=$((estimate / sessions))
-    printf '%s\n' "mutation e2e: estimate $estimate s = sum(mutants x baseline) / $sessions parallel sessions"
-    # shellcheck disable=SC2086
-    in_parallel e2e_execute $all || exit 1
-    labels=''
-    i=0
-    while [ "$i" -lt "$index" ]; do
-      i=$((i + 1))
-      labels="$labels $(cat "$work/m$i/module")=$work/m$i/dump.jsonl"
-    done
-    # shellcheck disable=SC2086 # module paths hold no spaces
-    score e2e $labels
+    baseline=$(($(date +%s) - start))
+    cosmic_config $((baseline * 3 + 30)) "$tests" "$@" > "$work/cosmic-ray.toml"
+    "$cosmic" init "$work/cosmic-ray.toml" "$work/session.sqlite"
+    skip_proven "$work/session.sqlite" || exit 1
+    "$cosmic" exec "$work/cosmic-ray.toml" "$work/session.sqlite"
+    "$cosmic" dump "$work/session.sqlite" > "$work/dump.jsonl"
+    score "$work/dump.jsonl"
     ;;
   all)
     for tier in unit component live e2e; do

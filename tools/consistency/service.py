@@ -3,10 +3,7 @@
 
 from __future__ import annotations
 
-# Runtime imports: an `if TYPE_CHECKING:` block would only add an equivalent
-# mutant (`if not TYPE_CHECKING:`) to the mutation tier.
-from pathlib import Path  # noqa: TC003
-from typing import Callable
+from typing import TYPE_CHECKING, Callable
 
 from tools.consistency.checks import Corpus, parse_terms, run_all
 from tools.consistency.corpus import scenario_sources, tracked_documents
@@ -16,6 +13,9 @@ from tools.consistency.granularity import (
     scenario_tags,
     summary,
 )
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from pathlib import Path
 
 TERMS = "tests/consistency-terms.tsv"
 

@@ -26,7 +26,7 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 ## Component proof
 
-Bind actual unit and component commands from the project, recording absolute working directory, exact invocation, definition path:line, and expected output. Require exit 0, every operation/branch and negative covered, and zero invariant violations. Bind changed-file unit mutation: expected 100% score under `AGENTS.md` section 6 Code. If absent, identify the planned check and block running until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
+Bind actual unit and component commands from the project, recording absolute working directory, exact invocation, definition path:line, and expected output. Require exit 0, every operation/branch and negative covered, and zero invariant violations. Bind changed-file mutation with the unit and component suites together: expected 100% score under `AGENTS.md` section 6 Code. If absent, identify the planned check and block running until implemented. Record the diagram gate results (`AGENTS.md` section 8.4 Diagrams).
 
 ## Failure obligations
 

@@ -5,9 +5,14 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from tests.fakes.workflow_agents_fixtures import LOCK, OWNER, ROOT, Case, Folder, loads
 from tools.workflow_agents import locking
 from tools.workflow_agents.errors import ConfigError, RecoveryError
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 SECOND = 2
 UNVERIFIED = (
@@ -160,6 +165,43 @@ class RecoveryLockTests(Case):
             changes,
             [("unlink", OWNER), ("rmdir", LOCK), ("mkdir", LOCK, 0o700, False, False)],
         )
+
+    def test_inodes_compare_by_value_not_identity(self) -> None:
+        """Equal inodes held as distinct objects match; a smaller inode refuses.
+
+        Real inode numbers exceed CPython's small-integer cache, so a stat
+        returns a new int object each time.
+        """
+        self.probe.alive[77] = False
+        large = 10**12
+        self.fs.nodes[LOCK].inode = large
+        self.fs.nodes[OWNER].inode = large + 1
+
+        def fresh_lock_inode() -> None:
+            self.fs.nodes[LOCK].inode = int(str(large))
+
+        def fresh_owner_inode() -> None:
+            self.fs.nodes[OWNER].inode = int(str(large + 1))
+
+        self.fs.before("stat", LOCK, fresh_lock_inode)
+        self.fs.before("stat", OWNER, fresh_owner_inode)
+        self.assertEqual(locking.recovery_lock(self.fs, self.probe, ROOT), LOCK)
+        changed = "^configuration lock changed during verification; recovery refused$"
+        for path in (LOCK, OWNER):
+            with self.subTest(path=path):
+                self.setUp()
+                self.probe.alive[77] = False
+                stats = 0
+
+                def shrink_on_second_stat(target: Path = path) -> None:
+                    nonlocal stats
+                    stats += 1
+                    if stats == SECOND:
+                        self.fs.nodes[target].inode -= 1
+
+                self.fs.before("stat", path, shrink_on_second_stat)
+                with self.assertRaisesRegex(RecoveryError, changed):
+                    locking.recovery_lock(self.fs, self.probe, ROOT)
 
     def test_lock_changes_during_verification_refuse(self) -> None:
         """A replaced lock, a replaced owner or changed owner text refuses."""

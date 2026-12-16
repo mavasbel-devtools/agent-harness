@@ -15,7 +15,7 @@ from tools.workflow_agents.fields import (
     semantic,
     set_field,
 )
-from tools.workflow_agents.jsonc import JsoncParser, decode, same
+from tools.workflow_agents.jsonc import JsoncParser, decode
 
 STATE_VERSION = 2
 LEGACY_VERSION = 1
@@ -113,7 +113,8 @@ def validate_legacy_evidence(state: object) -> None:
         not isinstance(state, dict)
         or set(record(state)) != LEGACY_KEYS
         or not is_int(record(state)["version"])
-        or not same(record(state)["version"], LEGACY_VERSION)
+        # pragma: no mutate  equivalent: NotEq_IsNot: is_int above; small ints cached
+        or record(state)["version"] != LEGACY_VERSION
     ):
         message = "legacy configuration state has invalid fields"
         raise ConfigError(message)
@@ -137,7 +138,8 @@ def _check_envelope(state: Record) -> None:
     if "pending_transaction" in state:
         validate_transaction(state)
         raise PendingTransaction(PENDING)
-    if same(state["version"], STATE_VERSION):
+    # pragma: no mutate  equivalent: Eq_Is: an int here; CPython caches small ints
+    if state["version"] == STATE_VERSION:
         if set(state) - STATE_KEYS:
             message = "configuration state has unknown fields"
             raise ConfigError(message)
@@ -177,7 +179,9 @@ def _check_history(previous_text: object) -> None:
         or "pre_release_state" in record(previous)
     ):
         raise ConfigError(invalid)
-    if same(record(previous)["version"], LEGACY_VERSION):
+    # The version is 1, 2, 1.0, 2.0 or True here: `<=` gives the same result.
+    # pragma: no mutate  equivalent: Eq_LtE: see above
+    if record(previous)["version"] == LEGACY_VERSION:
         validate_legacy_evidence(previous)
         return
     # Check historical state against its own recorded installed values,
@@ -299,9 +303,11 @@ def validate_state(
         raise ConfigError(message)
     checked = record(state)
     _check_envelope(checked)
-    if same(checked["version"], LEGACY_VERSION):
+    # pragma: no mutate  equivalent: Eq_Is: an int here; CPython caches small ints
+    if checked["version"] == LEGACY_VERSION:
         checked = _migrate(checked)
-    if not same(checked["version"], STATE_VERSION):
+    # pragma: no mutate  equivalent: NotEq_IsNot: an int here; CPython caches small ints
+    if checked["version"] != STATE_VERSION:
         message = "unsupported configuration state version"
         raise ConfigError(message)
     if "legacy_evidence" in checked:
@@ -419,7 +425,8 @@ def validate_transaction(state: Record) -> Record:
     if (
         set(state) != {"version", "pending_transaction", "state_sha256"}
         or not is_int(state["version"])
-        or not same(state["version"], STATE_VERSION)
+        # pragma: no mutate  equivalent: NotEq_IsNot: is_int above; small ints cached
+        or state["version"] != STATE_VERSION
     ):
         message = "configuration transaction state is invalid"
         raise ConfigError(message)

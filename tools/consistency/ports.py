@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-# Runtime imports: an `if TYPE_CHECKING:` block would only add an equivalent
-# mutant (`if not TYPE_CHECKING:`) to the mutation tier.
-from pathlib import Path  # noqa: TC003
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from pathlib import Path
 
 
 class ConsistencyUseCases(Protocol):

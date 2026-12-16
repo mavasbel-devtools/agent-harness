@@ -20,7 +20,7 @@ A step that cannot pass without changing the design, a scenario or a gate follow
 
 ## Whole gate
 
-Formatter, strict linter and type checker, security scan, the four test tiers with their negatives, scenario granularity, unit and e2e coverage and mutation (AGENTS section 6.3 100 % gates), the diagram gate (AGENTS section 8.4 Diagrams), installed-equals-source comparison where the project installs files, configuration restoration and the residue check. `workflow-quality` owns how coverage and mutation are measured. Record each command and its result.
+Formatter, strict linter and type checker, security scan, the four test tiers with their negatives, scenario granularity, e2e coverage and unit-plus-component mutation (AGENTS section 6.3 100 % gates), the diagram gate (AGENTS section 8.4 Diagrams), installed-equals-source comparison where the project installs files, configuration restoration and the residue check. `workflow-quality` owns how coverage and mutation are measured. Record each command and its result.
 
 ## Recovery
 

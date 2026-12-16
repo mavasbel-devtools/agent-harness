@@ -166,7 +166,7 @@ class MissingTest(unittest.TestCase):
             missing(rows, tags),
             [
                 "register id Bad/id is malformed",
-                "register id f/u/unit/positive is listed twice",
+                "register row f/u/unit/positive t is listed twice",
                 "register id f/u/e2e/positive has no Scenario tag",
                 "tag orphan/x/unit/positive at a.py::test_e has no register row",
                 "register lacks f/u/e2e/negative",
@@ -175,6 +175,22 @@ class MissingTest(unittest.TestCase):
             ],
         )
         equal(self, summary(rows), "7 scenarios, 1 use cases, 1 live dependencies")
+
+    def test_one_id_with_several_tests_is_valid(self) -> None:
+        """Rows that share an id but name different tests are no defect."""
+        rows = [
+            {"id": scenario, "test": test}
+            for scenario in COMPLETE
+            for test in ("a.py::test_a", "b.py::test_b")
+        ]
+        tags = {scenario: ["a.py::test_a", "b.py::test_b"] for scenario in COMPLETE}
+        equal(self, missing(rows, tags), [])
+        repeated = [*rows, {"id": "live/git/negative", "test": "b.py::test_b"}]
+        equal(
+            self,
+            missing(repeated, tags),
+            ["register row live/git/negative b.py::test_b is listed twice"],
+        )
 
     def test_summary_counts_distinct_use_cases_and_dependencies(self) -> None:
         """Use cases of one feature and live dependencies are told apart."""

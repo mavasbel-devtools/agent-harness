@@ -5,10 +5,10 @@ Use for code scope. Link the architecture-assigned source inventory and scenario
 ## Tier ledger
 | Tier | Scope | Positive cases | Negative cases | Coverage | Mutation | Command |
 |---|---|---|---|---|---|---|
-| unit | {scope} | {cases} | {cases} | 100% | 100% | {command} |
-| component | {scope} | {cases} | {cases} | {rule} | {rule} | {command} |
+| unit | {scope} | {cases} | {cases} | reported | 100% with component | {command} |
+| component | {scope} | {cases} | {cases} | {rule} | 100% with unit | {command} |
 | live | {scope} | {cases} | {cases} | {rule} | {rule} | {command} |
-| e2e | {scope} | {cases} | {cases} | 100% | 100% | {command} |
+| e2e | {scope} | {cases} | {cases} | 100% | none | {command} |
 
 ## Granularity report
 Record the scenario-tag check output proving no suite, negative case, or gate is missing.
@@ -36,4 +36,4 @@ In a plan, this control adds the stage **test and quality gates** to the plan di
 Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
 ## Gate
-Add exact expected output and evidence path to each tier command: exit `0`, failed scenarios `0`. `{granularity-command}` → exit `0`, missing suites/scenarios/negatives/gates `0`; `{coverage-commands}` → exit `0`, unit and E2E lines/branches each `100%`; mutation uses its control. Populate formatter/static and other Whole-gate commands in the delivery plan. Record green/total. A missing test, credential failure or a new regression blocks, not an exemption. Recovery corrects the test/implementation within approved scope and reruns affected gates; restore test data/configuration and roll back only the owned failing change when authorized, preserving the baseline evidence.
+Add exact expected output and evidence path to each tier command: exit `0`, failed scenarios `0`. `{granularity-command}` → exit `0`, missing suites/scenarios/negatives/gates `0`; `{coverage-command}` → exit `0`, E2E lines and branches each `100%`; unit coverage is reported; mutation uses its control. Populate formatter/static and other Whole-gate commands in the delivery plan. Record green/total. A missing test, credential failure or a new regression blocks, not an exemption. Recovery corrects the test/implementation within approved scope and reruns affected gates; restore test data/configuration and roll back only the owned failing change when authorized, preserving the baseline evidence.

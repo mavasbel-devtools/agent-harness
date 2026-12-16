@@ -5,14 +5,13 @@
 import csv
 import io
 import re
-
-# Runtime import: an `if TYPE_CHECKING:` block would only add an equivalent
-# mutant (`if not TYPE_CHECKING:`) to the mutation tier.
-from collections.abc import Iterator  # noqa: TC003
 from pathlib import Path
-from typing import Optional, Union, cast
+from typing import TYPE_CHECKING, Optional, Union, cast
 
 from tools.common.ports import FileSystem
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from collections.abc import Iterator
 
 DIAGRAM_README = "designs/diagrams/README.md"
 OWNER = "skills/workflow-diagrams/assets/templates"

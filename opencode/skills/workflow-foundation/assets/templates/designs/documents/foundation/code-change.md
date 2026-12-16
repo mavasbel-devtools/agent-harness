@@ -30,7 +30,7 @@ Draw each diagram with skill `workflow-diagrams`. Files, links, embeds, the Diag
 
 ## Regression gates
 
-Bind actual formatter, static checks, affected test commands, and the whole gate to their source definitions. Each binding records absolute working directory, exact command, expected exit/output, baseline, and post-change result. Expected: exit 0, zero new failures, all mapped scenarios present, unit/E2E line and branch coverage 100%, and separate unit/E2E mutation scores 100%. A missing command is blocked with its implementation owner, never a fictional executable. Also run the diagram gate of `AGENTS.md` section 8.4 Diagrams.
+Bind actual formatter, static checks, affected test commands, and the whole gate to their source definitions. Each binding records absolute working directory, exact command, expected exit/output, baseline, and post-change result. Expected: exit 0, zero new failures, all mapped scenarios present, E2E line and branch coverage 100%, and unit-plus-component mutation score 100%. A missing command is blocked with its implementation owner, never a fictional executable. Also run the diagram gate of `AGENTS.md` section 8.4 Diagrams.
 
 ## Negative requirements and handoff
 

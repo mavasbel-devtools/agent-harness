@@ -9,7 +9,7 @@ from typing import cast
 
 from tools.common.ports import FileSystem
 from tools.workflow_agents.errors import ConfigError, RecoveryError
-from tools.workflow_agents.jsonc import decode, same
+from tools.workflow_agents.jsonc import decode
 from tools.workflow_agents.ports import LockOwnerProbe
 from tools.workflow_agents.state import is_int, record
 from tools.workflow_agents.storage import LOCK_NAME, read_document
@@ -92,8 +92,8 @@ def recovery_lock(fs: FileSystem, probe: LockOwnerProbe, directory: Path) -> Pat
             message = "configuration lock owner is still running; recovery refused"
             raise RecoveryError(message)
         if (
-            not same(fs.stat(lock).inode, identity)
-            or not same(fs.stat(owner_path).inode, held.inode())
+            fs.stat(lock).inode != identity
+            or fs.stat(owner_path).inode != held.inode()
             or read_document(fs, owner_path) != recorded
         ):
             message = "configuration lock changed during verification; recovery refused"

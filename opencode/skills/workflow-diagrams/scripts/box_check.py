@@ -12,19 +12,14 @@ the script is installed with its skill and imports nothing from the harness.
 
 import sys
 import xml.etree.ElementTree as ET
-
-# Runtime import: an `if TYPE_CHECKING:` block would only add an equivalent
-# mutant (`if not TYPE_CHECKING:`) to the mutation tier.
-from collections.abc import Sequence  # noqa: TC003
-from typing import NamedTuple, Optional
+from typing import TYPE_CHECKING, NamedTuple, Optional
 from xml.parsers import expat
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from collections.abc import Sequence
 
 MAX_BOXES = 15
 WRAPPERS = ("object", "UserObject")
-# Flags are tested by membership, not ==: expat returns one-character strings
-# as cached objects, so an `is` mutant of == would be equivalent.
-VERTEX_FLAG = frozenset({"1"})
-LAYER_PARENT = frozenset({"0"})
 
 
 class Cell(NamedTuple):
@@ -73,7 +68,7 @@ def read_cells(root: ET.Element) -> tuple[dict[str, Cell], list[str]]:
             errors.append(f"missing or duplicate cell id {identity}")
             continue
         cells[identity] = Cell(
-            cell.get("parent"), cell.get("style", ""), cell.get("vertex") in VERTEX_FLAG
+            cell.get("parent"), cell.get("style", ""), cell.get("vertex") == "1"
         )
     errors.extend(
         f"cell {identity}: parent {cell.parent} does not exist"
@@ -94,9 +89,7 @@ def _container(cell: Cell) -> bool:
 def count_boxes(root: ET.Element) -> tuple[int, list[str]]:
     """Return the number of boxes and the ids of boxes nested in another box."""
     cells = read_cells(root)[0]
-    layers = {
-        identity for identity, cell in cells.items() if cell.parent in LAYER_PARENT
-    }
+    layers = {identity for identity, cell in cells.items() if cell.parent == "0"}
     boxes = [
         identity
         for identity, cell in cells.items()

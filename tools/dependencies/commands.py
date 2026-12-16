@@ -4,15 +4,15 @@
 
 import argparse
 import json
-
-# A TYPE_CHECKING guard here would only yield an equivalent mutant (AddNot).
-from collections.abc import Sequence  # noqa: TC003
 from pathlib import Path
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from tools.common.ports import Console
 from tools.dependencies.model import ROOT_NAME, DependencyError
 from tools.dependencies.ports import DependencyUseCases
+
+if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only imports
+    from collections.abc import Sequence
 
 DESCRIPTION = (
     "Provision pinned harness dependencies without changing OpenCode configuration."
