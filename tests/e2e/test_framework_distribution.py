@@ -95,7 +95,10 @@ class FrameworkDistributionTests(unittest.TestCase):
         return path
 
     def test_install_reinstall_uninstall_complete_canonical_payload(self) -> None:
-        """Preserve the exact canonical payload across its lifecycle."""
+        """Preserve the exact canonical payload across its lifecycle.
+
+        Scenario: installation/install-assets-only/e2e/positive
+        """
         source = self.repo / "opencode"
         self.assertFalse((source / "templates").exists())
         actual = {p.name for p in (source / "skills").glob("workflow-*")}

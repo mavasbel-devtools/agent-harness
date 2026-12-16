@@ -45,6 +45,10 @@ def fixture_jsonc(path):
 )
 class FullInstallerDependenciesTest(unittest.TestCase):
     def test_full_install_search_offline_repeat_reject_edits_and_uninstall(self):
+        """Install, repeat, reject an edit and uninstall through install.sh.
+
+        Scenario: installation/install-everything/e2e/positive
+        """
         with tempfile.TemporaryDirectory(prefix="agent-harness-composition-root-") as temporary:
             work = Path(temporary).resolve()
             home = work / "home"
