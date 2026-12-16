@@ -105,6 +105,11 @@ class ConfigCliTests(unittest.TestCase):
         self.state.write_text(json.dumps(journal))
 
     def test_absent_configuration_preflight_apply_repeat_restore(self):
+        """Absent configuration preflight apply repeat restore.
+
+        Scenario: workflow-configuration/preflight-apply/e2e/positive
+        Scenario: workflow-configuration/preflight-restore/e2e/positive
+        """
         self.assertIn('preflight passed', self.invoke('check').stdout)
         self.assertEqual(list(self.root.iterdir()), [])
         self.invoke('check-restore')
@@ -122,6 +127,10 @@ class ConfigCliTests(unittest.TestCase):
         self.assertFalse(self.lock.exists())
 
     def test_exact_bytes_modes_arrays_escapes_and_comments(self):
+        """Exact bytes modes arrays escapes and comments.
+
+        Scenario: workflow-configuration/apply/e2e/positive
+        """
         original = b'// heading\r\n{"default_agent":"user","array":[1,2,],"text":"a\\\"b\\\\c","agents":{"plan":{"disabled":false},"build":{}}}\r\n'
         self.config.write_bytes(original)
         self.config.chmod(0o640)
@@ -140,6 +149,10 @@ class ConfigCliTests(unittest.TestCase):
         self.assertEqual(self.config.read_text(), original)
 
     def test_unrelated_drift_and_new_parent_comments_survive_restore(self):
+        """Unrelated drift and new parent comments survive restore.
+
+        Scenario: workflow-configuration/restore/e2e/positive
+        """
         self.install('{"other":1}')
         current = json.loads(self.config.read_text())
         current.update(other=2, theme='dark')
@@ -167,6 +180,10 @@ class ConfigCliTests(unittest.TestCase):
         self.assertIn('// retain parent', self.config.read_text())
 
     def test_provision_disabled_and_explicitly_enabled_drawio(self):
+        """Provision disabled and explicitly enabled drawio.
+
+        Scenario: workflow-configuration/apply/e2e/positive
+        """
         for enabled in (False, True):
             with self.subTest(enabled=enabled):
                 options = ['--drawio-command', '["drawing-program","--stdio"]']
@@ -201,6 +218,10 @@ class ConfigCliTests(unittest.TestCase):
                 self.assertIn('other', restored['mcp']['servers'])
 
     def test_parser_rejects_malformed_documents_without_writes(self):
+        """Parser rejects malformed documents without writes.
+
+        Scenario: workflow-configuration/preflight-apply/e2e/negative
+        """
         for text in ('[]', '{} {}', '{x:1}', '{"a" 1}', 'invalid', '', '"unfinished',
                      '/* unfinished', '/', '{"x":}', '[1 2]', '{"agents":null}',
                      '{"agents":{"plan":false}}', '{"' + SECRET + '":1,"' + SECRET + '":2}'):
@@ -213,6 +234,10 @@ class ConfigCliTests(unittest.TestCase):
         self.invoke('restore')
 
     def test_invalid_provisioning_and_incompatible_mcp_shapes(self):
+        """Invalid provisioning and incompatible mcp shapes.
+
+        Scenario: workflow-configuration/apply/e2e/negative
+        """
         self.config.write_text('{}')
         for command in ('not-json', '"string"', '[]', '[3]', '[""]'):
             with self.subTest(command=command):
@@ -225,6 +250,10 @@ class ConfigCliTests(unittest.TestCase):
             self.rejected_without_writes(action, '--drawio-enabled')
 
     def test_owned_drift_rejects_apply_restore_and_preflights(self):
+        """Owned drift rejects apply restore and preflights.
+
+        Scenario: workflow-configuration/preflight-restore/e2e/negative
+        """
         for path in (('default_agent',), ('agents', 'plan', 'disabled'), ('agents', 'build', 'disabled')):
             with self.subTest(path=path):
                 self.install('{}')
@@ -239,6 +268,10 @@ class ConfigCliTests(unittest.TestCase):
                 self.state.unlink()
 
     def test_legacy_migration_unrelated_drift_and_exact_restore(self):
+        """Legacy migration unrelated drift and exact restore.
+
+        Scenario: workflow-configuration/migrate-legacy-state/e2e/positive
+        """
         original = '// original\n{"default_agent":"user","other":1}'
         _, old = self.legacy(original)
         self.invoke('apply')
@@ -259,6 +292,10 @@ class ConfigCliTests(unittest.TestCase):
         self.assertIn('// later', self.config.read_text())
 
     def test_legacy_invalid_shapes_and_hashes(self):
+        """Legacy invalid shapes and hashes.
+
+        Scenario: workflow-configuration/migrate-legacy-state/e2e/negative
+        """
         _, old = self.legacy('{}')
         for change in ({'extra': True}, {'original': 3}, {'original_sha256': 'bad'},
                        {'original_exists': 1}, {'installed_sha256': 'bad'}):
@@ -335,6 +372,10 @@ class ConfigCliTests(unittest.TestCase):
             self.rejected_without_writes()
 
     def test_explicit_release_and_later_customizations(self):
+        """Explicit release and later customizations.
+
+        Scenario: workflow-configuration/release-absent-builtins/e2e/positive
+        """
         for old in (False, True):
             with self.subTest(legacy=old):
                 before, evidence = self.release_fixture(legacy=old)
@@ -363,6 +404,10 @@ class ConfigCliTests(unittest.TestCase):
                 self.assertNotIn('drawio', restored.get('mcp', {}).get('servers', {}))
 
     def test_release_requires_absence_and_preserves_default_ownership(self):
+        """Release requires absence and preserves default ownership.
+
+        Scenario: workflow-configuration/release-absent-builtins/e2e/negative
+        """
         self.install('{}')
         self.rejected_without_writes('release-absent-builtins')
         current = json.loads(self.config.read_text())
@@ -397,6 +442,10 @@ class ConfigCliTests(unittest.TestCase):
                 self.rejected_without_writes()
 
     def test_pending_transactions_recover_both_recorded_images(self):
+        """Pending transactions recover both recorded images.
+
+        Scenario: workflow-configuration/recover-transaction/e2e/positive
+        """
         for operation in ('apply', 'restore'):
             for phase in ('before_config', 'after_config'):
                 with self.subTest(operation=operation, phase=phase):
@@ -435,12 +484,20 @@ class ConfigCliTests(unittest.TestCase):
         self.invoke('check')
 
     def test_pending_drift_is_refused_without_changing_evidence(self):
+        """Pending drift is refused without changing evidence.
+
+        Scenario: workflow-configuration/recover-transaction/e2e/negative
+        """
         journal = self.journal()
         self.write_pending(journal)
         self.config.write_text(self.config.read_text() + '\n// unexpected user edit')
         self.assertIn('differs from transaction evidence', self.rejected_without_writes('recover').stderr)
 
     def test_corrupted_transaction_shapes_and_images(self):
+        """Corrupted transaction shapes and images.
+
+        Scenario: workflow-configuration/recover-transaction/e2e/negative
+        """
         journal = self.journal()
         self.write_pending(journal)
         for change in ({'extra': 1}, {'version': True}, {'version': 3}):
@@ -471,6 +528,10 @@ class ConfigCliTests(unittest.TestCase):
             self.rejected_without_writes('recover')
 
     def test_lock_owner_live_unknown_symlink_and_flock_contention(self):
+        """Lock owner live unknown symlink and flock contention.
+
+        Scenario: workflow-configuration/recover-transaction/e2e/negative
+        """
         journal = self.journal()
         self.write_pending(journal)
         self.lock.mkdir()
@@ -505,6 +566,10 @@ class ConfigCliTests(unittest.TestCase):
         self.rejected_without_writes('recover')
 
     def test_verified_exited_owner_lock_is_reclaimed_only_by_recovery(self):
+        """Verified exited owner lock is reclaimed only by recovery.
+
+        Scenario: workflow-configuration/recover-transaction/e2e/positive
+        """
         journal = self.journal()
         self.write_pending(journal)
         child = subprocess.Popen([sys.executable, '-B', '-c', 'pass'], env=self.env)
@@ -520,6 +585,10 @@ class ConfigCliTests(unittest.TestCase):
         self.invoke('check')
 
     def test_clean_stale_lock_preflights_and_active_apply_lock(self):
+        """Clean stale lock preflights and active apply lock.
+
+        Scenario: workflow-configuration/apply/e2e/negative
+        """
         self.install('{}')
         self.lock.mkdir()
         owner = self.lock / 'owner.json'
@@ -532,6 +601,10 @@ class ConfigCliTests(unittest.TestCase):
         self.invoke('recover')
 
     def test_alias_symlink_and_unfinished_atomic_paths(self):
+        """Alias symlink and unfinished atomic paths.
+
+        Scenario: workflow-configuration/preflight-apply/e2e/negative
+        """
         self.config.write_text('{}')
         self.invoke('check', config=self.config, state=self.config, success=False)
         target = self.root / 'target'
@@ -550,6 +623,10 @@ class ConfigCliTests(unittest.TestCase):
             temporary.unlink()
 
     def test_missing_config_state_and_directory(self):
+        """Missing config state and directory.
+
+        Scenario: workflow-configuration/restore/e2e/negative
+        """
         self.rejected_without_writes('release-absent-builtins')
         _, state = self.install('{}')
         self.config.unlink()
@@ -567,6 +644,10 @@ class ConfigCliTests(unittest.TestCase):
         self.rejected_without_writes()
 
     def test_unwritable_state_parent_rolls_back_cleanly(self):
+        """Unwritable state parent rolls back cleanly.
+
+        Scenario: workflow-configuration/apply/e2e/negative
+        """
         self.config.write_text('{}')
         private = self.root / 'readonly-state'
         private.mkdir()
@@ -579,6 +660,10 @@ class ConfigCliTests(unittest.TestCase):
         self.assertFalse(self.lock.exists())
 
     def test_release_denied_state_write_retains_config_and_private_evidence(self):
+        """Release denied state write retains config and private evidence.
+
+        Scenario: workflow-configuration/release-absent-builtins/e2e/negative
+        """
         before_config, before_state = self.release_fixture(legacy=True)
         private = self.root / 'readonly-evidence'
         private.mkdir()

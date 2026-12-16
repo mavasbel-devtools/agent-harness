@@ -9,14 +9,14 @@ cd "$repo"
 # mutation scope summary"), relative to the repository root.
 unit_scope='tools/common/__init__.py tools/common/ports.py
   tools/framework_assets/__init__.py tools/framework_assets/inventory.py tools/framework_assets/preflight.py tools/framework_assets/publication.py tools/framework_assets/ports.py tools/framework_assets/service.py tools/framework_assets/commands.py
-  tools/manage_workflow_agents.py
   tools/template_contracts/__init__.py tools/template_contracts/resources.py tools/template_contracts/contracts.py tools/template_contracts/diagrams.py tools/template_contracts/controls.py tools/template_contracts/ports.py tools/template_contracts/service.py tools/template_contracts/commands.py
   tools/consistency/__init__.py tools/consistency/corpus.py tools/consistency/headings.py tools/consistency/checks.py tools/consistency/granularity.py tools/consistency/ports.py tools/consistency/service.py tools/consistency/commands.py
-  tools/dependencies/__init__.py tools/dependencies/model.py tools/dependencies/inventory.py tools/dependencies/bytecode.py tools/dependencies/publication.py tools/dependencies/ownership.py tools/dependencies/prerequisites.py tools/dependencies/provisioning.py tools/dependencies/ports.py tools/dependencies/service.py tools/dependencies/commands.py'
-e2e_scope=${E2E_SCOPE:-'tools/common/local_filesystem.py tools/common/subprocess_runner.py tools/common/process_host.py tools/common/standard_console.py tools/framework_assets/cli.py tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py tools/template_contracts/cli.py opencode/skills/workflow-diagrams/scripts/box_check.py tools/dependencies/cli.py'}
+  tools/dependencies/__init__.py tools/dependencies/model.py tools/dependencies/inventory.py tools/dependencies/bytecode.py tools/dependencies/publication.py tools/dependencies/ownership.py tools/dependencies/prerequisites.py tools/dependencies/provisioning.py tools/dependencies/ports.py tools/dependencies/service.py tools/dependencies/commands.py
+  tools/workflow_agents/__init__.py tools/workflow_agents/errors.py tools/workflow_agents/jsonc.py tools/workflow_agents/fields.py tools/workflow_agents/state.py tools/workflow_agents/storage.py tools/workflow_agents/locking.py tools/workflow_agents/operations.py tools/workflow_agents/ports.py tools/workflow_agents/service.py tools/workflow_agents/commands.py'
+e2e_scope=${E2E_SCOPE:-'tools/common/local_filesystem.py tools/common/subprocess_runner.py tools/common/process_host.py tools/common/standard_console.py tools/framework_assets/cli.py tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py tools/template_contracts/cli.py opencode/skills/workflow-diagrams/scripts/box_check.py tools/dependencies/cli.py tools/workflow_agents/os_lock_owner_probe.py tools/workflow_agents/cli.py'}
 
 usage() {
-  printf '%s\n' 'usage: sh tests/test-tiers.sh [unit|component|live|e2e|mutation|all]' \
+  printf '%s\n' 'usage: sh tests/test-tiers.sh [unit|component|live|e2e|all]' \
     '       sh tests/test-tiers.sh e2e [e2e test file ...]' \
     '       sh tests/test-tiers.sh static' \
     '       sh tests/test-tiers.sh coverage unit|e2e' \
@@ -329,11 +329,7 @@ EOF
     exit "$status"
     ;;
   mutation)
-    if [ $# -lt 2 ]; then
-      sh "$repo/tests/mutation/test_manage_workflow_agents.sh"
-      sh "$repo/tests/mutation/test_e2e_workflow_lifecycle.sh"
-      exit 0
-    fi
+    [ $# -ge 2 ] || usage
     tier=$2
     scope=$(scope_of "$tier")
     shift 2
@@ -413,7 +409,7 @@ EOF
     score e2e $labels
     ;;
   all)
-    for tier in unit component live e2e mutation; do
+    for tier in unit component live e2e; do
       sh "$repo/tests/test-tiers.sh" "$tier"
     done
     ;;
