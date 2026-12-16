@@ -43,6 +43,7 @@ fails() { ! "$@" >/dev/null 2>&1; }
 quiet() { "$@" >/dev/null 2>&1; }
 
 # Negative: no config directory.
+# Scenario: installation/install-everything/e2e/negative
 check "install exits 1 when the config directory is missing" fails install
 check "  and creates nothing" test ! -e "$cfg"
 
@@ -59,8 +60,11 @@ original_config=$(cat "$cfg/opencode.jsonc")
 echo old > "$cfg/agents/workflow-planner.md"
 sed -n '/^<!-- TOOL-MANAGED BLOCK -->$/,$p' "$copy/opencode/AGENTS.md" | sed '1i\
 old rules' > "$cfg/AGENTS.md"
+# Scenario: installation/install-assets-only/e2e/positive
+# Scenario: installation/protect-managed-block/e2e/positive
 check "install succeeds" quiet install
 check "  every file equals the repository copy" all_installed
+# Scenario: installation/digest-list/e2e/positive
 check "  the list names every file with its digest" list_matches
 check "  unrelated configuration survives" grep -q '"theme": "other"' "$cfg/opencode.jsonc"
 check "  workflow planner is the default" grep -q '"default_agent": "workflow-planner"' "$cfg/opencode.jsonc"
@@ -77,6 +81,7 @@ echo stale > "$cfg/skills/edited/SKILL.md"
 printf '%s  %s\n' "$(sha "$cfg/skills/dropped/SKILL.md")" skills/dropped/SKILL.md >> "$list"
 printf '%s  %s\n' "$(sha "$cfg/skills/edited/SKILL.md")" skills/edited/SKILL.md >> "$list"
 echo "edited" >> "$cfg/skills/edited/SKILL.md"
+# Scenario: installation/retire-dropped-files/e2e/negative
 check "install exits 1 when a dropped file was edited" fails install
 check "  the unedited dropped file is gone" test ! -e "$cfg/skills/dropped/SKILL.md"
 check "  its empty folder is gone" test ! -e "$cfg/skills/dropped"
@@ -91,6 +96,7 @@ mkdir -p "$cfg/skills/gone"
 echo stale > "$cfg/skills/gone/SKILL.md"
 echo partial > "$cfg/skills/gone/SKILL.md.harness-tmp"
 printf '%s  %s\n' "$(sha "$cfg/skills/gone/SKILL.md")" skills/gone/SKILL.md >> "$list"
+# Scenario: installation/retire-dropped-files/e2e/positive
 check "install removes a dropped file with a leftover temporary file" quiet install
 check "  its folder is gone" test ! -e "$cfg/skills/gone"
 
@@ -105,9 +111,11 @@ check "  both folders are gone" test ! -e "$cfg/skills/a\\cb" -a ! -e "$cfg/skil
 # Negative: unsafe or glob entries in the list never delete anything else.
 echo keep > "$XDG_CONFIG_HOME/outside"
 echo "0  ../outside" >> "$list"
+# Scenario: installation/retire-dropped-files/e2e/negative
 check "install skips a list entry that leaves the config directory" quiet install
 check "  the outside file survives" test -e "$XDG_CONFIG_HOME/outside"
 echo "0  ../outside" >> "$list"
+# Scenario: uninstallation/uninstall/e2e/negative
 check "uninstall exits 1 on a list entry that leaves the config directory" fails uninstall
 check "  the outside file survives" test -e "$XDG_CONFIG_HOME/outside"
 quiet install
@@ -121,8 +129,10 @@ check "  a new install restores the exact list" list_matches
 grep -E '  skills/workflow-' "$list" > "$work/reserved-entries" || :
 { echo "0  AGENTS.md"; cat "$work/reserved-entries"; } > "$list"
 chmod 000 "$cfg/agents"
+# Scenario: installation/install-everything/e2e/negative
 check "install exits 1 when a copy fails" fails install
 chmod 755 "$cfg/agents"
+# Scenario: installation/digest-list/e2e/negative
 check "  every repository file is already listed" test "$(printf '%s\n' $files | grep -cvxF -f "$(cut -c67- "$list" > "$work/paths" && echo "$work/paths")")" = 0
 quiet install
 
@@ -143,6 +153,7 @@ quiet install
 # Negative: the tool-managed block changed outside the repository.
 echo "changed by a tool" >> "$cfg/AGENTS.md"
 before=$(cat "$cfg/AGENTS.md")
+# Scenario: installation/protect-managed-block/e2e/negative
 check "install exits 1 when the tool-managed block differs" fails install
 check "  and leaves AGENTS.md as it was" test "$(cat "$cfg/AGENTS.md")" = "$before"
 cp "$copy/opencode/AGENTS.md" "$cfg/AGENTS.md"
@@ -150,12 +161,14 @@ cp "$copy/opencode/AGENTS.md" "$cfg/AGENTS.md"
 # The repository changed after the install (git pull without reinstall):
 # uninstall compares with the installed digest, not with the repository.
 echo "newer line" >> "$copy/opencode/agents/workflow-planner.md"
+# Scenario: uninstallation/uninstall/e2e/positive
 check "uninstall succeeds when the repository changed after the install" quiet uninstall
 check "  every installed file is gone" none_installed
 quiet install
 
 # Negative: an installed file was edited; uninstall keeps it.
 echo edited >> "$cfg/agents/workflow-builder.md"
+# Scenario: uninstallation/uninstall/e2e/negative
 check "uninstall exits 1 when an installed file was edited" fails uninstall
 check "  and keeps the edited file" test -e "$cfg/agents/workflow-builder.md"
 check "  and preserves unedited files too" test -e "$cfg/agents/workflow-planner.md"
@@ -165,6 +178,7 @@ rm "$cfg/agents/workflow-builder.md"
 # A first install interrupted before its list was renamed.
 mkdir -p "$work/fresh/opencode"
 echo partial > "$work/fresh/opencode/.agent-harness-installed.harness-tmp"
+# Scenario: uninstallation/nothing-to-remove/e2e/positive
 check "uninstall without a list removes a leftover temporary list" quiet env XDG_CONFIG_HOME="$work/fresh" "$run" "$copy/uninstall.sh"
 check "  the temporary list is gone" test ! -e "$work/fresh/opencode/.agent-harness-installed.harness-tmp"
 
@@ -184,6 +198,7 @@ check "  the files land in the intended directory" test -f "$work/cd/cfg/opencod
 quiet install
 echo partial > "$cfg/agents/workflow-planner.md.harness-tmp"
 echo partial > "$list.harness-tmp"
+# Scenario: uninstallation/uninstall/e2e/positive
 check "uninstall succeeds" quiet uninstall
 check "  every installed file is gone" none_installed
 check "  the leftover temporary files are gone" test -z "$(find "$cfg" -name '*.harness-tmp')"
@@ -192,5 +207,6 @@ check "  skills/, which predates the install, stays" test -d "$cfg/skills"
 check "  agents/ stays" test -d "$cfg/agents"
 check "  the list is gone" test ! -e "$list"
 check "  configuration is restored exactly" test "$(cat "$cfg/opencode.jsonc")" = "$original_config"
+# Scenario: uninstallation/nothing-to-remove/e2e/positive
 check "uninstall again succeeds (nothing to do)" quiet uninstall
 sh "$repo/tests/test-templates.sh"

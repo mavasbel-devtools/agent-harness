@@ -62,6 +62,39 @@ dependency-provisioning/verify-generated-bytecode/e2e/positive	e2e/test_dependen
 dependency-provisioning/verify-generated-bytecode/unit/negative	unit/test_dependencies_bytecode.py::test_bad_magic_short_flags_header_and_code_are_retained
 dependency-provisioning/verify-generated-bytecode/unit/negative	unit/test_dependencies_bytecode.py::test_isolated_parser_success_rejection_limit_and_failure
 dependency-provisioning/verify-generated-bytecode/unit/positive	unit/test_dependencies_bytecode.py::test_timestamp_hash_and_optimized_bytecode_are_classified
+installation/digest-list/component/negative	component/test_installer_component.py::test_aborted_copy_leaves_every_new_file_listed
+installation/digest-list/component/positive	component/test_installer_component.py::test_list_written_before_copies_and_final_after
+installation/digest-list/e2e/negative	test.sh::  every repository file is already listed
+installation/digest-list/e2e/positive	test.sh::  the list names every file with its digest
+installation/digest-list/unit/negative	unit/test_installer_listing.py::test_last_line_without_newline_is_ignored_like_read
+installation/digest-list/unit/positive	unit/test_installer_listing.py::test_merge_sorts_unique_in_c_order
+installation/install-assets-only/component/negative	component/test_installer_component.py::test_usage_error_touches_nothing
+installation/install-assets-only/component/positive	component/test_installer_component.py::test_assets_only_skips_doctor_provision_and_command
+installation/install-assets-only/e2e/negative	e2e/test_installer_cli_e2e.py::test_install_usage_error_exits_2_without_reading_config
+installation/install-assets-only/e2e/positive	e2e/test_framework_distribution.py::test_install_reinstall_uninstall_complete_canonical_payload
+installation/install-assets-only/e2e/positive	test.sh::install succeeds
+installation/install-assets-only/unit/negative	unit/test_installer_commands.py::test_unknown_or_extra_argument_is_usage_exit_2
+installation/install-assets-only/unit/positive	unit/test_installer_commands.py::test_assets_only_flag_selects_asset_mode
+installation/install-everything/component/negative	component/test_installer_component.py::test_missing_config_directory_creates_nothing
+installation/install-everything/component/positive	component/test_installer_component.py::test_install_everything_through_port_with_fakes
+installation/install-everything/e2e/negative	test.sh::install exits 1 when a copy fails
+installation/install-everything/e2e/negative	test.sh::install exits 1 when the config directory is missing
+installation/install-everything/e2e/positive	e2e/test_install_dependencies.py::test_full_install_search_offline_repeat_reject_edits_and_uninstall
+installation/install-everything/unit/negative	unit/test_installer_install.py::test_child_failure_stops_with_its_exit_status
+installation/install-everything/unit/positive	unit/test_installer_install.py::test_full_sequence_runs_children_in_order_with_same_argv
+installation/protect-managed-block/component/negative	component/test_installer_component.py::test_differing_block_stops_before_any_child
+installation/protect-managed-block/component/positive	component/test_installer_component.py::test_equal_block_continues
+installation/protect-managed-block/e2e/negative	test.sh::install exits 1 when the tool-managed block differs
+installation/protect-managed-block/e2e/positive	test.sh::install succeeds
+installation/protect-managed-block/unit/negative	unit/test_installer_managed_block.py::test_marker_must_be_a_whole_line
+installation/protect-managed-block/unit/positive	unit/test_installer_managed_block.py::test_tail_matches_sed_from_marker_to_end
+installation/retire-dropped-files/component/negative	component/test_installer_component.py::test_edited_dropped_file_kept_listed_exit_1
+installation/retire-dropped-files/component/positive	component/test_installer_component.py::test_unedited_dropped_file_and_folder_removed
+installation/retire-dropped-files/e2e/negative	test.sh::install exits 1 when a dropped file was edited
+installation/retire-dropped-files/e2e/negative	test.sh::install skips a list entry that leaves the config directory
+installation/retire-dropped-files/e2e/positive	test.sh::install removes a dropped file with a leftover temporary file
+installation/retire-dropped-files/unit/negative	unit/test_installer_paths.py::test_unsafe_entries_are_rejected
+installation/retire-dropped-files/unit/positive	unit/test_installer_paths.py::test_removable_parents_stop_at_skills_and_agents
 live/console/negative	live/test_standard_console_live.py::test_closed_stream_raises
 live/console/positive	live/test_standard_console_live.py::test_out_and_err_reach_their_streams
 live/filesystem/negative	live/test_local_filesystem_live.py::test_existing_target_and_read_only_directory_raise_os_errors
@@ -120,6 +153,21 @@ template-contracts/self-test-controls/unit/negative	unit/test_template_contracts
 template-contracts/self-test-controls/unit/positive	unit/test_template_contracts_diagrams.py::test_templates_pass_their_notation
 template-contracts/validate-library/unit/negative	unit/test_template_contracts_contracts.py::test_inventory_findings
 template-contracts/validate-library/unit/positive	unit/test_template_contracts_contracts.py::test_valid_library
+uninstallation/nothing-to-remove/component/negative	component/test_installer_component.py::test_absent_config_directory_exit_0_no_write
+uninstallation/nothing-to-remove/component/positive	component/test_installer_component.py::test_leftover_temporary_list_removed
+uninstallation/nothing-to-remove/e2e/negative	e2e/test_installer_cli_e2e.py::test_uninstall_without_config_directory_creates_nothing
+uninstallation/nothing-to-remove/e2e/positive	test.sh::uninstall again succeeds (nothing to do)
+uninstallation/nothing-to-remove/e2e/positive	test.sh::uninstall without a list removes a leftover temporary list
+uninstallation/nothing-to-remove/unit/negative	unit/test_installer_uninstall.py::test_absent_config_directory_is_not_resolved_or_created
+uninstallation/nothing-to-remove/unit/positive	unit/test_installer_uninstall.py::test_missing_list_prints_nothing_to_remove
+uninstallation/uninstall/component/negative	component/test_installer_component.py::test_child_restore_failure_keeps_list
+uninstallation/uninstall/component/positive	component/test_installer_component.py::test_uninstall_through_port_with_fakes
+uninstallation/uninstall/e2e/negative	test.sh::uninstall exits 1 on a list entry that leaves the config directory
+uninstallation/uninstall/e2e/negative	test.sh::uninstall exits 1 when an installed file was edited
+uninstallation/uninstall/e2e/positive	test.sh::uninstall succeeds
+uninstallation/uninstall/e2e/positive	test.sh::uninstall succeeds when the repository changed after the install
+uninstallation/uninstall/unit/negative	unit/test_installer_uninstall.py::test_edited_file_in_preflight_removes_nothing
+uninstallation/uninstall/unit/positive	unit/test_installer_uninstall.py::test_sequence_preflight_children_then_deletions
 workflow-configuration/apply/component/negative	component/test_workflow_agents_component.py::test_failed_config_write_rolls_back
 workflow-configuration/apply/component/negative	component/test_workflow_agents_component.py::test_lock_blocks_apply
 workflow-configuration/apply/component/positive	component/test_workflow_agents_component.py::test_apply_and_restore_existing_configuration_exactly
