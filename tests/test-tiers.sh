@@ -7,8 +7,8 @@ cd "$repo"
 
 # Files each tier must cover and mutate (architecture tree, "Coverage and
 # mutation scope summary"), relative to the repository root.
-unit_scope='tools/common/__init__.py tools/common/ports.py tools/framework_assets/__init__.py tools/framework_assets/inventory.py tools/framework_assets/preflight.py tools/framework_assets/publication.py tools/framework_assets/ports.py tools/framework_assets/service.py tools/framework_assets/commands.py tools/manage_dependencies.py tools/manage_workflow_agents.py tests/test_template_contracts.py'
-e2e_scope=${E2E_SCOPE:-'tools/common/local_filesystem.py tools/common/subprocess_runner.py tools/common/process_host.py tools/common/standard_console.py tools/framework_assets/cli.py tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py'}
+unit_scope='tools/common/__init__.py tools/common/ports.py tools/framework_assets/__init__.py tools/framework_assets/inventory.py tools/framework_assets/preflight.py tools/framework_assets/publication.py tools/framework_assets/ports.py tools/framework_assets/service.py tools/framework_assets/commands.py tools/dependencies/__init__.py tools/dependencies/model.py tools/dependencies/inventory.py tools/dependencies/bytecode.py tools/dependencies/publication.py tools/dependencies/ownership.py tools/dependencies/prerequisites.py tools/dependencies/provisioning.py tools/dependencies/ports.py tools/dependencies/service.py tools/dependencies/commands.py tools/manage_workflow_agents.py tests/test_template_contracts.py'
+e2e_scope=${E2E_SCOPE:-'tools/common/local_filesystem.py tools/common/subprocess_runner.py tools/common/process_host.py tools/common/standard_console.py tools/framework_assets/cli.py tools/dependencies/cli.py tools/manage_dependencies.py tools/manage_framework_assets.py tools/manage_workflow_agents.py tests/test_template_contracts.py'}
 
 usage() {
   printf '%s\n' 'usage: sh tests/test-tiers.sh [unit|component|live|e2e|mutation|all]' \

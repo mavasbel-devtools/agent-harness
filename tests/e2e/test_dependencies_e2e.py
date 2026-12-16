@@ -14,6 +14,13 @@ HELPER = Path(__file__).resolve().parents[2] / "tools/manage_dependencies.py"
 @unittest.skipUnless(os.environ.get("DEPENDENCIES_LIVE") == "1", "set DEPENDENCIES_LIVE=1 for public npm downloads")
 class DependencyCliTest(unittest.TestCase):
     def test_real_cli_provision_repeat_check_command_tamper_and_remove(self):
+        """Provision, repeat, use, check, reject a tampered removal, then remove.
+
+        Scenario: dependency-provisioning/provision/e2e/positive
+        Scenario: dependency-provisioning/check-removal-safety/e2e/positive
+        Scenario: dependency-provisioning/print-drawio-command/e2e/positive
+        Scenario: dependency-provisioning/remove/e2e/negative
+        """
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary).resolve()
             config = work / "config"
