@@ -24,6 +24,41 @@ The versioned source of the OpenCode agent rules, profiles and skills on this ma
 | `tests/` | not installed | Test runners, test tiers and template contracts; see Test |
 | `pyproject.toml` | not installed | Ruff and mypy settings, targeting the Python 3.9 runtime |
 
+## How the components connect
+
+![Architecture: agent-harness](diagrams/harness-architecture.drawio.svg)
+
+The diagram is the C4 container view of one request. `AGENTS.md` is loaded by every profile and subagent; `coding-planner` loads `coding-planning` first; `coding-planning` decides the applicable rows of its selection matrix, loads the selected domain skills, and fills the templates those skills own. Domain skills request diagrams from `coding-diagrams`, whose template folder holds the 14 diagram kinds. The planner records the delivery plan and its approval, then the builder executes the approved plan in a worktree, runs the whole gate, integrates, installs and closes the session record.
+
+The lifecycle view below shows the same flow in execution order. Arrows that turn upward continue at the top of the next column.
+
+![Architecture: request lifecycle](diagrams/harness-request-lifecycle.drawio.svg)
+
+### Skill and template ownership
+
+Each skill owns every template it uses under `opencode/skills/{skill}/assets/templates/`; there is no top-level template directory. "Called / used by" lists the explicit callers in the profiles, skills and `AGENTS.md`; the selection matrix of `coding-planning` chooses the applicable domain skills for each request.
+
+| Skill | Called / used by | Owns under `assets/templates/` |
+|---|---|---|
+| `coding-planning` | Loaded first by `coding-planner` and `coding-builder`; loaded for every request by `AGENTS.md`; proposals from `coding-retrospective` | `plans/selection-matrix.md`, `plans/delivery-plan.md`, 11 `plans/controls/` files (baseline, worktree, test-and-quality-gates, e2e-gate, mutation-gate, rollout-and-rollback, plan-change, integration, residue, session-close, review-rounds), `plans/extensions/feature-delivery.md` |
+| `coding-data` | Selected by `coding-planning`; input authority for `coding-interfaces`, `coding-privacy`, `coding-reliability` and `coding-security`; gets diagrams from `coding-diagrams` | `designs/documents/foundation/data-lifecycle.md`, `data-model.md`; `designs/documents/governance/migration.md`; `designs/scenarios/data/data-integrity-cases.md`, `migration-cases.md`; `plans/extensions/data-migration.md` |
+| `coding-decisions` | Selected by `coding-planning`; review through `coding-planning`; diagrams from `coding-diagrams` | `designs/documents/governance/adr.md`, `rfc.md` |
+| `coding-diagrams` | Requested for diagrams by every domain skill, `coding-planning` and `coding-retrospective`; owns `scripts/box_check.py` | `designs/diagrams/README.md` and the 14 template pairs `{kind}.drawio` + `{kind}.drawio.svg` |
+| `coding-experience` | Selected by `coding-planning`; loads `ui-ux-pro-max`; diagrams from `coding-diagrams` | `designs/documents/experience/{ui-ux-design,design-system,accessibility,screen-spec,component-spec,content-design}.md`; `designs/scenarios/experience/{ui-interaction-cases,accessibility-cases,visual-regression-cases}.md`; `plans/extensions/ui-ux-delivery.md` |
+| `coding-foundation` | Selected by `coding-planning`; diagrams from `coding-diagrams` | `designs/documents/foundation/{product-tree,architecture-tree,code-change,component-design}.md` |
+| `coding-interfaces` | Selected by `coding-planning`; uses `coding-data`; diagrams from `coding-diagrams` | `designs/documents/api/{cli-contract,file-format-contract,graphql-contract}.md`, `event-api.asyncapi.yaml`, `http-api.openapi.yaml`, `graphql-schema.graphql`; `designs/documents/foundation/interface-contract.md`; `designs/scenarios/contracts/{api-conformance-cases,contract-test-cases,graphql-conformance-cases}.md`; `plans/extensions/api-change.md` |
+| `coding-knowledge` | Selected by `coding-planning`; diagrams from `coding-diagrams` | `designs/documents/foundation/non-code-design.md`; `designs/documents/knowledge/{readme,user-guide,contributing,reference-capture,research,session-record}.md`; `plans/extensions/{documentation-only,research-prototype}.md` |
+| `coding-operations` | Selected by `coding-planning`; uses `coding-data`; diagrams from `coding-diagrams` | `designs/documents/operations/{operations,operator-runbook,issue-root-cause,incident-postmortem,release-notes}.md`; `designs/scenarios/operations/incident-drill-cases.md`; `plans/extensions/{incident-remediation,release-deployment}.md` |
+| `coding-privacy` | Selected by `coding-planning`; uses `coding-data` and `coding-security`; diagrams from `coding-diagrams` | `designs/documents/governance/privacy.md`; `designs/scenarios/trust/privacy-cases.md`; `plans/extensions/privacy-change.md` |
+| `coding-quality` | Selected by `coding-planning`; `coding-planning` links its measurement method in the test-and-quality-gates control; diagrams from `coding-diagrams` | `designs/documents/foundation/quality-scenarios.md`; `designs/documents/quality/{test-strategy,test-matrix,e2e-test-design,mutation-testing}.md`; `designs/scenarios/functional/{feature,scenario-outline}.md`; `designs/scenarios/operations/table-driven-cases.md`; `designs/scenarios/quality/mutation-killing-cases.md`; `designs/scenarios/tiers/{unit-test-cases,component-test-cases,live-test-cases,e2e-use-case,e2e-negative-cases}.md` |
+| `coding-reliability` | Selected by `coding-planning`; uses `coding-data` and `coding-operations`; diagrams from `coding-diagrams` | `designs/documents/quality/{resilience,performance}.md`; `designs/scenarios/quality/{resilience,performance}-cases.md`; `plans/extensions/{resilience-change,performance-change}.md` |
+| `coding-retrospective` | Selected by `coding-planning`; hands each proposal back to `coding-planning`; diagrams from `coding-diagrams`; owns `scripts/snapshot.py` | `designs/documents/knowledge/retrospective-report.md` |
+| `coding-security` | Selected by `coding-planning`; uses `coding-interfaces` and `coding-data`; diagrams from `coding-diagrams` | `designs/documents/governance/security.md`; `designs/scenarios/trust/security-abuse-cases.md`; `plans/extensions/security-remediation.md` |
+| `coding-upgrades` | Selected by `coding-planning`; diagrams from `coding-diagrams` | `plans/extensions/{dependency-upgrade,deprecation-removal}.md` |
+
+All paths in the last column are relative to `opencode/skills/{skill}/assets/templates/`. The template gate counts 94 template files plus the 14 diagram source/export pairs.
+
+
 ## Prerequisites
 
 - OpenCode installed and started once, so `{config}` exists.
@@ -123,3 +158,11 @@ The static, coverage and mutation tiers need the development tool environments n
 Who owns what is stated once, in `opencode/AGENTS.md` "Owners and skills". Every request loads `coding-planning`; its selection table, `opencode/skills/coding-planning/assets/templates/plans/selection-matrix.md`, maps the observed change to the skills and artifacts it needs. OpenCode's skill tool returns the skill's folder and does not load supporting files automatically ([skills documentation](https://opencode.ai/docs/skills)).
 
 Each template lives once, under its owning skill's `assets/templates/`; there is no top-level template folder. Plans approved against the old `{config}/templates/` paths are not migrated: finish them against the earlier install or replan them.
+
+
+## Diagrams
+
+| File | Kind | Title | Parent | Embed |
+|---|---|---|---|---|
+| `diagrams/harness-architecture.drawio` | architecture | Architecture: agent-harness | README | `![Architecture: agent-harness](diagrams/harness-architecture.drawio.svg)` |
+| `diagrams/harness-request-lifecycle.drawio` | architecture | Architecture: request lifecycle | README | `![Architecture: request lifecycle](diagrams/harness-request-lifecycle.drawio.svg)` |
