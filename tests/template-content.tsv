@@ -30,6 +30,7 @@ designs/documents/knowledge/contributing.md	prerequisite|setup;development|local
 designs/documents/knowledge/readme.md	purpose;prerequisite|requirement;start|install;command;troubleshoot|support
 designs/documents/knowledge/reference-capture.md	url|source;sha|digest;excerpt|verbatim;applicab|limitation;revalidat|refresh
 designs/documents/knowledge/research.md	question;source;method;finding|result;limitation|uncertainty;recommend
+designs/documents/knowledge/retrospective-report.md	window;snapshot;usage|artifact;evidence;proposal|class;limitation|uncertain
 designs/documents/knowledge/session-record.md	phase|status;progress;gate;changed|path;handover|next
 designs/documents/knowledge/user-guide.md	goal;prerequisite;procedure|step;expected|result;recover|support
 designs/documents/operations/incident-postmortem.md	impact;detect;timeline;cause;action;owner

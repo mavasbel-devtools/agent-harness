@@ -4,7 +4,7 @@ description: >-
   Define or change internal ports and HTTP, event, GraphQL, CLI or file-format boundaries. Use for grammar, schema,
   serialization, errors, compatibility and consumer or provider changes; combine protocols when several boundaries
   change. Not for stored-data migration (use `workflow-data`), dependency upgrades or capability retirement (use
-  `workflow-evolution`) or security policy (use `workflow-security`).
+  `workflow-upgrades`) or security policy (use `workflow-security`).
 ---
 
 # Boundary contracts and conformance

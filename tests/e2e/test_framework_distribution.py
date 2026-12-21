@@ -23,8 +23,9 @@ NAMES = {
         "quality",
         "reliability",
         "operations",
-        "evolution",
+        "upgrades",
         "decisions",
+        "retrospective",
         "knowledge",
         "diagrams",
     )

@@ -30,6 +30,7 @@ designs/documents/knowledge/contributing.md	setup|prerequisite;command;review	co
 designs/documents/knowledge/readme.md	command;prerequisite|requirement;support	command|check|validat|verif|test;expect|pass|evidence	troubleshoot|failure|error	context|architecture;source;svg
 designs/documents/knowledge/reference-capture.md	url|source;sha|digest;excerpt|verbatim	command|check|validat|verif;expect|pass|evidence|digest	stale|limitation|unverified|mismatch	context|flowchart;source;svg
 designs/documents/knowledge/research.md	source;finding|result;recommend	command|check|validat|verif|reproduc;expect|pass|evidence	counterevidence|limitation|uncertain	context|flowchart;source;svg
+designs/documents/knowledge/retrospective-report.md	usage|count|call;find|evidence;proposal|cut|class	command|check|validat|verif;snapshot|exit|count	redact|refus|limitation|uncertain	context|flowchart;source;svg
 designs/documents/knowledge/session-record.md	status|phase;changed|path;handover	command|check|validat|verif|gate;expect|pass|evidence|result	blocked|failure|open	flowchart|state;source;svg
 designs/documents/knowledge/user-guide.md	goal;procedure|step;recovery|support	command|check|validat|verif|test;expect|pass|evidence|result	failure|error|recover	user flow|flowchart;source;svg
 designs/documents/operations/incident-postmortem.md	timeline;cause;action;owner	command|check|validat|verif|test;expect|pass|evidence	failure|impact|recurr	sequence|flowchart;source;svg

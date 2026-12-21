@@ -132,8 +132,8 @@ This table is the only selection authority.
 | Incident | `workflow-operations` | `assets/templates/plans/extensions/incident-remediation.md` | required |
 | Incident | `workflow-operations` | `assets/templates/designs/scenarios/operations/incident-drill-cases.md` | required |
 | Defect root cause | `workflow-operations` | `assets/templates/designs/documents/operations/issue-root-cause.md` | required |
-| Dependency version change | `workflow-evolution` | `assets/templates/plans/extensions/dependency-upgrade.md` | required |
-| Capability retirement | `workflow-evolution` | `assets/templates/plans/extensions/deprecation-removal.md` | required |
+| Dependency version change | `workflow-upgrades` | `assets/templates/plans/extensions/dependency-upgrade.md` | required |
+| Capability retirement | `workflow-upgrades` | `assets/templates/plans/extensions/deprecation-removal.md` | required |
 | Hypothesis or feasibility | `workflow-knowledge` | `assets/templates/designs/documents/knowledge/research.md` | required |
 | Hypothesis or feasibility | `workflow-knowledge` | `assets/templates/plans/extensions/research-prototype.md` | required |
 | Architecture decision | `workflow-decisions` | `assets/templates/designs/documents/governance/adr.md` | required |
@@ -145,6 +145,7 @@ This table is the only selection authority.
 | README, user guide or contributing guide | `workflow-knowledge` | `assets/templates/designs/documents/knowledge/contributing.md` | at least one of: reader document |
 | Captured external reference | `workflow-knowledge` | `assets/templates/designs/documents/knowledge/reference-capture.md` | required |
 | Session record | `workflow-knowledge` | `assets/templates/designs/documents/knowledge/session-record.md` | required |
+| Harness retrospective | `workflow-retrospective` | `assets/templates/designs/documents/knowledge/retrospective-report.md` | required |
 
 Load `ui-ux-pro-max` for UI work, `plannotator` for review rounds and `workflow-diagrams` for diagrams. Unknown applicability blocks selection until it is resolved with evidence.
 

@@ -1,5 +1,5 @@
 ---
-name: workflow-evolution
+name: workflow-upgrades
 description: >-
   Plan dependency upgrades and capability deprecation or removal with consumer evidence. Use for manifest, lock and
   version changes, retirement notices and old-consumer rejection or recovery. Not for changing a wire contract (use

@@ -39,6 +39,14 @@ ignore = [
 ]
 "tests/e2e/test_framework_distribution.py" = ["PT009", "PT027", "CPY001", "S603"]
 "tests/e2e/test_framework_assets_cli.py" = ["PT009", "PT027", "CPY001", "S603"]
+"tests/e2e/test_config_ownership_e2e.py" = [
+    "PT009", "PT027", "CPY001", "S603",
+]
+"tests/e2e/test_dependencies_e2e.py" = ["PT009", "PT027", "CPY001", "S603"]
+"tests/e2e/test_dependency_failures_e2e.py" = [
+    "PT009", "PT027", "CPY001", "S603",
+]
+"tests/e2e/test_install_dependencies.py" = ["PT009", "PT027", "CPY001", "S603"]
 
 [tool.mypy]
 python_version = "3.9"
