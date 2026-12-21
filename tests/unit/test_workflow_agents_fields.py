@@ -19,10 +19,10 @@ def parsed(text: str) -> ObjectValue:
 
 
 class ManagedDocumentTest(Case):
-    """The default agent and the two disabled builtins are set in place."""
+    """Only the default agent is set; built-in plan and build stay enabled."""
 
-    def test_adds_all_managed_values_to_empty_object(self) -> None:
-        """An empty object gains all three managed values.
+    def test_adds_default_agent_to_empty_object(self) -> None:
+        """An empty object gains only default_agent, without disabling agents.
 
         Scenario: workflow-configuration/apply/unit/positive
         """
@@ -30,9 +30,7 @@ class ManagedDocumentTest(Case):
 
         self.assertEqual(
             document,
-            '{\n  "default_agent": "coding-planner",\n'
-            '  "agents": {\n    "plan": { "disabled": true },\n'
-            '    "build": { "disabled": true }\n  }\n}\n',
+            '{\n  "default_agent": "coding-planner"\n}\n',
         )
 
     def test_preserves_comment_trailing_comma_and_custom_agent(self) -> None:
@@ -51,10 +49,7 @@ class ManagedDocumentTest(Case):
             """{
   // user comment
   \"theme\": \"dark\",
-  \"agents\": { \"custom\": { \"mode\": \"keep\" }, \n    \"plan\": \
-{ \"disabled\": true },
-    \"build\": { \"disabled\": true }
-  },
+  \"agents\": { \"custom\": { \"mode\": \"keep\" }, },
 
   \"default_agent\": \"coding-planner\"
 }
@@ -62,8 +57,8 @@ class ManagedDocumentTest(Case):
         )
         JsoncParser(document).parse()
 
-    def test_replaces_existing_managed_values(self) -> None:
-        """Existing managed values are replaced; a missing disabled is inserted."""
+    def test_replaces_existing_default_and_preserves_agents(self) -> None:
+        """The default agent changes while existing built-ins remain untouched."""
         original = """{
   \"default_agent\": \"other\",
   \"agents\": {
@@ -79,32 +74,27 @@ class ManagedDocumentTest(Case):
             """{
   \"default_agent\": \"coding-planner\",
   \"agents\": {
-    \"plan\": { \"disabled\": true },
-    \"build\": {
-      \"disabled\": true
-    }
+    \"plan\": { \"disabled\": false },
+    \"build\": {}
   }
 }""",
         )
 
-    def test_inserts_disabled_after_existing_members(self) -> None:
-        """A builtin with other members gains disabled after them."""
-        document = workflow.managed_document(
-            '{"default_agent":"x","agents":{"plan":{"color":"red"},"build":{"disabled":1}}}'
+    def test_keeps_builtin_agents_enabled(self) -> None:
+        """Built-in agents without disabled stay enabled and other values remain."""
+        original = (
+            '{"default_agent":"x","agents":{"plan":{"color":"red"},'
+            '"build":{"disabled":1}}}'
         )
         self.assertEqual(
-            document,
-            '{"default_agent":"coding-planner","agents":{"plan":{"color":"red",\n'
-            '  "disabled": true\n},"build":{"disabled":true}}}',
+            workflow.managed_document(original),
+            '{"default_agent":"coding-planner","agents":{"plan":{"color":"red"},"build":{"disabled":1}}}',
         )
 
     def test_rejects_non_object_and_duplicate_keys(self) -> None:
-        """Non-object roots, agents and builtins are rejected with their reason."""
+        """Non-object roots and duplicate keys are rejected with their reason."""
         cases = {
             "[]": "^the top-level JSONC value must be an object$",
-            '{ "agents": true }': "^agents must be an object$",
-            '{ "agents": { "plan": [] } }': "^agents.plan must be an object$",
-            '{ "agents": { "build": 1 } }': "^agents.build must be an object$",
             '{ "a": 1, "a": 2 }': "^duplicate object key 'a'$",
         }
         for document, message in cases.items():
@@ -185,14 +175,7 @@ class EditHelperTests(Case):
     def test_constants(self) -> None:
         """The managed default and owned paths are as the product defines them."""
         self.assertEqual(workflow.MANAGED_DEFAULT, "coding-planner")
-        self.assertEqual(
-            workflow.OWNED_PATHS,
-            (
-                ("default_agent",),
-                ("agents", "plan", "disabled"),
-                ("agents", "build", "disabled"),
-            ),
-        )
+        self.assertEqual(workflow.OWNED_PATHS, (("default_agent",),))
         self.assertEqual(
             workflow.RELEASABLE_PATHS,
             (("agents", "plan", "disabled"), ("agents", "build", "disabled")),
@@ -242,7 +225,7 @@ class FieldRuleTests(Case):
             workflow.semantic(managed),
             {
                 "default_agent": "coding-planner",
-                "agents": {"plan": {"disabled": True}, "build": {"disabled": True}},
+                "agents": {"plan": {"disabled": False}, "build": {}},
             },
         )
 

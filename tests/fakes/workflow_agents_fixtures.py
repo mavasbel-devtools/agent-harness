@@ -14,7 +14,12 @@ from typing import TYPE_CHECKING, cast
 from tests.fakes.workflow_agents_filesystem import PathlibFakeFileSystem
 from tests.fakes.workflow_agents_probe import FakeLockOwnerProbe
 from tools.workflow_agents import state as config
-from tools.workflow_agents.fields import OWNED_PATHS, managed_document
+from tools.workflow_agents.fields import (
+    OWNED_PATHS,
+    RELEASABLE_PATHS,
+    managed_document,
+    set_field,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -82,6 +87,16 @@ def owned(original: str = "{}") -> tuple[str, Record]:
     """Return the managed document of original and its sealed ownership."""
     installed = managed_document(original)
     return installed, seal(config.ownership(original, list(OWNED_PATHS), installed))
+
+
+def owned_with_builtins(original: str = "{}") -> tuple[str, Record]:
+    """Return the legacy managed document owning both builtin disabled fields."""
+    installed = managed_document(original)
+    for path in RELEASABLE_PATHS:
+        installed = set_field(installed, path, "true")
+    return installed, seal(
+        config.ownership(original, [*OWNED_PATHS, *RELEASABLE_PATHS], installed)
+    )
 
 
 def transaction(operation: str = "apply") -> Record:

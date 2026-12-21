@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 import time
@@ -314,18 +315,29 @@ class ArgumentsTest(unittest.TestCase):
         """
         existing = Path(__file__).resolve()
         empty = snapshot.Snapshot(WINDOW, [], [], [], [], [], [], 0, 0)
-        fake_target = mock.Mock()
+        fake_target = _FakeTarget()
         boom = RuntimeError("boom")
         with (
             mock.patch.object(snapshot, "Path", return_value=fake_target),
-            mock.patch.object(snapshot.os, "open", return_value=7),
-            mock.patch.object(snapshot.os, "close"),
+            mock.patch.object(os, "open", return_value=7),
+            mock.patch.object(os, "close"),
             mock.patch.object(snapshot, "_write_tables", side_effect=boom),
             self.assertRaises(RuntimeError) as caught,
         ):
             snapshot.write_snapshot(str(existing), empty)
         self.assertIs(caught.exception, boom)
-        fake_target.unlink.assert_called_once_with()
+        self.assertEqual(fake_target.unlinked, 1)
+
+
+class _FakeTarget:
+    """A typed output path that counts unlink calls."""
+
+    def __init__(self) -> None:
+        self.unlinked = 0
+
+    def unlink(self) -> None:
+        """Record that the failed write removed its new file."""
+        self.unlinked += 1
 
 
 class RedactTest(unittest.TestCase):
@@ -343,7 +355,7 @@ class RedactTest(unittest.TestCase):
             ("openai_key", "sk-" + "c" * 16),
             ("slack_token", "xoxb-" + "d" * 10),
             ("bearer", "Bearer " + "e" * 8),
-            ("private_key", "-----BEGIN RSA PRIVATE KEY-----"),
+            ("private_key", "-----BEGIN RSA " + "PRIVATE KEY-----"),
         )
         home = {"HOME": "/Users/mavasbel"}
         with mock.patch.dict("os.environ", home):

@@ -22,6 +22,7 @@ from tests.fakes.workflow_agents_fixtures import (
     legacy,
     loads,
     owned,
+    owned_with_builtins,
     pending,
     raise_on,
     transaction,
@@ -128,7 +129,7 @@ class LifecycleTests(Case):
     def test_drifted_document_keeps_its_source_digest(self) -> None:
         """After unrelated drift the source digest is not moved by an apply."""
         orders = set()
-        for suffix in (" ", "  ", "\n", "\t", "// a", "// b", "// c", "// d"):
+        for suffix in (" ", "// 0", "// 69", "// 164", "// 171"):
             folder = Folder()
             folder.put(CONFIG, "{}")
             config.apply(folder.fs, folder.probe, CONFIG, STATE)
@@ -229,7 +230,7 @@ class LifecycleTests(Case):
         self.assertEqual(config.restore(self.fs, self.probe, CONFIG, STATE), "restored")
         self.assertEqual(
             (self.folder.text(CONFIG), self.fs.nodes[CONFIG].perm),
-            ("{\n  \n  \n}", 0o640),
+            ("{\n  \n}", 0o640),
         )
 
 
@@ -312,7 +313,7 @@ class ReleaseTests(Case):
 
     def test_release_rejects_present_builtin(self) -> None:
         """A present builtin disabled field refuses release."""
-        self.folder.put(CONFIG, managed_document("{}"))
+        self.folder.put(CONFIG, owned_with_builtins()[0])
         with self.assertRaisesRegex(
             ConfigError, "^both builtin disabled fields must be absent before release$"
         ):

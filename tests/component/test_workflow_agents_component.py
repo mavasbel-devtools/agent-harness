@@ -25,6 +25,7 @@ from tests.fakes.workflow_agents_fixtures import (
     Folder,
     dumps,
     loads,
+    owned_with_builtins,
     pending,
 )
 from tests.fakes.workflow_agents_probe import FakeLockOwnerProbe
@@ -117,6 +118,14 @@ class LifecycleTests(Case):
         self.put(installed)
         self.put(dumps(state), STATE)
         return state
+
+    def legacy_with_builtins(self) -> str:
+        """Install a v2 state that still owns both builtin disabled fields."""
+        original = '// original\n{"default_agent":"user","other":1}'
+        installed, state = owned_with_builtins(original)
+        self.put(installed)
+        self.put(render_state(state), STATE)
+        return render_state(state)
 
     def remove_builtin_disabled(self) -> None:
         """Remove both builtin disabled fields, keeping a trailing comment."""
@@ -307,7 +316,7 @@ class LifecycleTests(Case):
 
         Scenario: workflow-configuration/release-absent-builtins/component/positive
         """
-        legacy = self.legacy()
+        self.legacy_with_builtins()
         self.remove_builtin_disabled()
         before = self.fs.data(CONFIG)
         evidence = self.text(STATE)
@@ -319,7 +328,7 @@ class LifecycleTests(Case):
         )
         self.assertEqual(self.fs.data(CONFIG), before)
         released = loads(self.text(STATE))
-        self.assertEqual(released["legacy_evidence"], legacy)
+        self.assertNotIn("legacy_evidence", released)
         self.assertEqual(released["pre_release_state"], evidence)
         self.assertEqual(
             released["released_paths"], [list(path) for path in RELEASABLE_PATHS]
@@ -378,7 +387,7 @@ class LifecycleTests(Case):
         Scenario: workflow-configuration/release-absent-builtins/component/negative
         """
         for absent_count in (0, 1, 2):
-            self.legacy()
+            self.legacy_with_builtins()
             current = self.text()
             for path in RELEASABLE_PATHS[:absent_count]:
                 current = set_field(current, path, None)
@@ -765,7 +774,7 @@ class LifecycleTests(Case):
 
         Scenario: workflow-configuration/migrate-legacy-state/component/negative
         """
-        self.legacy()
+        self.legacy_with_builtins()
         self.put(set_field(self.text(), ("agents", "plan", "disabled"), "false"))
         before = self.snapshot()
         with self.assertRaises(ConfigError):

@@ -173,16 +173,53 @@ class ConfigCliTests(unittest.TestCase):
         self.state.write_text(dumped(state))
         return installed, state
 
-    def release_fixture(self, *, legacy: bool = False) -> tuple[bytes, str]:
-        """Install, then drop the owned fields as a user would before release."""
-        if legacy:
-            self.legacy('{"default_agent":"user","other":1}')
-        else:
-            self.install(
-                '{"default_agent":"user","agents":{"plan":{"disabled":false},'
-                '"build":{"disabled":false}}}'
-            )
-        current = mapping(loads(self.config.read_text()))
+    def owned_with_builtins(self) -> tuple[str, dict[str, object]]:
+        """Write a v2 state that still owns both builtin disabled fields."""
+        original = '{"default_agent":"user","other":1}'
+        current = (
+            '{"default_agent":"coding-planner","other":1,'
+            '"agents":{"plan":{"disabled":true},"build":{"disabled":true}}}'
+        )
+        state = signed(
+            {
+                "version": 2,
+                "fields": [
+                    {
+                        "path": ["default_agent"],
+                        "original": '"user"',
+                        "installed": '"coding-planner"',
+                    },
+                    {
+                        "path": ["agents", "plan", "disabled"],
+                        "original": None,
+                        "installed": "true",
+                    },
+                    {
+                        "path": ["agents", "build", "disabled"],
+                        "original": None,
+                        "installed": "true",
+                    },
+                ],
+                "created_parents": [
+                    ["agents"],
+                    ["agents", "plan"],
+                    ["agents", "build"],
+                ],
+                "restoration_source": {
+                    "original": original,
+                    "original_exists": True,
+                    "installed_sha256": digest(current),
+                },
+            }
+        )
+        self.config.write_text(current)
+        self.state.write_text(dumped(state))
+        return current, state
+
+    def release_fixture(self) -> tuple[bytes, str]:
+        """Install the owned-builtin state, then drop those fields as a user would."""
+        current_text, _ = self.owned_with_builtins()
+        current = mapping(loads(current_text))
         for name in ("plan", "build"):
             child(current, "agents", name).pop("disabled")
         self.config.write_text(
@@ -281,8 +318,11 @@ class ConfigCliTests(unittest.TestCase):
         """
         self.install('{"other":1}')
         current = mapping(loads(self.config.read_text()))
-        current.update(other=2, theme="dark")
-        child(current, "agents", "plan")["color"] = "red"
+        current.update(
+            other=2,
+            theme="dark",
+            agents={"plan": {"color": "red"}, "build": {}},
+        )
         text = dumped(current).replace('"build": {', '"build": {/* user comment */')
         self.config.write_text(text + "\n// eof comment")
         self.invoke("apply")
@@ -295,18 +335,15 @@ class ConfigCliTests(unittest.TestCase):
         self.assertNotIn('"disabled"', restored)
 
     def test_whole_new_parent_cleanup_and_line_comment_retention(self) -> None:
-        """A whole new parent is cleaned up and line comments are retained."""
-        self.install("{}")
-        self.config.write_text(self.config.read_text() + "\n// unrelated")
+        """A whole generated parent is cleaned up and line comments are retained."""
+        self.install("{}", "--drawio-command", '["drawing-program"]')
         self.invoke("restore")
-        self.assertNotIn('"agents"', self.config.read_text())
-        self.install("{}")
-        text = self.config.read_text().replace(
-            '"plan": {', '"plan": {// retain parent\n'
-        )
-        self.config.write_text(text)
+        self.assertNotIn('"mcp"', self.config.read_text())
+        original = '{"agents":{"plan":{"color":"red"}}}\n// retain parent\n'
+        self.config.write_text(original)
+        self.invoke("apply")
         self.invoke("restore")
-        self.assertIn("// retain parent", self.config.read_text())
+        self.assertEqual(self.config.read_text(), original)
 
     def test_provision_disabled_and_explicitly_enabled_drawio(self) -> None:
         """Provision disabled and explicitly enabled drawio.
@@ -342,7 +379,7 @@ class ConfigCliTests(unittest.TestCase):
         self.install(original, "--drawio-command", '["new"]', "--drawio-enabled")
         self.assertIn(object_text, self.config.read_text())
         fields = array(field(loads(self.state.read_text()), "fields"))
-        self.assertEqual(len(fields), 3)
+        self.assertEqual(len(fields), 1)
         self.invoke("restore")
         self.assertEqual(self.config.read_text(), original)
 
@@ -381,8 +418,6 @@ class ConfigCliTests(unittest.TestCase):
             "/",
             '{"x":}',
             "[1 2]",
-            '{"agents":null}',
-            '{"agents":{"plan":false}}',
             '{"' + PRIVATE_MARKER + '":1,"' + PRIVATE_MARKER + '":2}',
         ):
             with self.subTest(text=text):
@@ -392,6 +427,20 @@ class ConfigCliTests(unittest.TestCase):
         self.config.write_text("{}// eof")
         self.invoke("apply")
         self.invoke("restore")
+
+    def test_builtin_agents_are_never_disabled_or_rewritten(self) -> None:
+        """Builtin agents stay enabled and are not owned fields."""
+        for original in ('{"agents":null}', '{"agents":{"plan":false}}'):
+            with self.subTest(original=original):
+                installed, state = self.install(original)
+                self.assertEqual(
+                    field(loads(installed), "agents"),
+                    field(loads(original), "agents"),
+                )
+                self.assertEqual(len(array(field(state, "fields"))), 1)
+                self.invoke("check")
+                self.invoke("restore")
+                self.assertEqual(self.config.read_text(), original)
 
     def test_invalid_provisioning_and_incompatible_mcp_shapes(self) -> None:
         """Invalid provisioning and incompatible mcp shapes.
@@ -416,11 +465,7 @@ class ConfigCliTests(unittest.TestCase):
 
         Scenario: workflow-configuration/preflight-restore/e2e/negative
         """
-        paths: list[tuple[str, ...]] = [
-            ("default_agent",),
-            ("agents", "plan", "disabled"),
-            ("agents", "build", "disabled"),
-        ]
+        paths: list[tuple[str, ...]] = [("default_agent",)]
         for path in paths:
             with self.subTest(path=path):
                 self.install("{}")
@@ -615,48 +660,44 @@ class ConfigCliTests(unittest.TestCase):
 
         Scenario: workflow-configuration/release-absent-builtins/e2e/positive
         """
-        for old in (False, True):
-            with self.subTest(legacy=old):
-                before, evidence = self.release_fixture(legacy=old)
-                self.rejected_without_writes()
-                self.invoke("release-absent-builtins")
-                self.assertEqual(self.config.read_bytes(), before)
-                state = mapping(loads(self.state.read_text()))
-                self.assertEqual(field(state, "released_paths"), RELEASED)
-                self.assertEqual(field(state, "pre_release_state"), evidence)
-                if old:
-                    self.assertEqual(field(state, "legacy_evidence"), loads(evidence))
-                self.invoke("release-absent-builtins")
-                self.invoke("check")
-                self.invoke("apply")
-                self.invoke("apply", "--drawio-command", '["drawing-program"]')
-                current = mapping(loads(self.config.read_text().split("\n//")[0]))
-                child(current, "agents")["plan"] = {
-                    "disabled": "custom",
-                    "color": "blue",
-                }
-                self.config.write_text(dumped(current))
-                self.invoke("apply")
-                self.invoke("check-restore")
-                self.invoke("restore")
-                restored = mapping(loads(self.config.read_text()))
-                expected_plan: dict[str, object] = {
-                    "disabled": "custom",
-                    "color": "blue",
-                }
-                self.assertEqual(field(restored, "agents", "plan"), expected_plan)
-                build = mapping(field(restored, "agents", "build"))
-                self.assertNotIn("disabled", build)
-                mcp = mapping(restored.get("mcp", {}))
-                servers = mapping(mcp.get("servers", {}))
-                self.assertNotIn("drawio", servers)
+        before, evidence = self.release_fixture()
+        self.rejected_without_writes()
+        self.invoke("release-absent-builtins")
+        self.assertEqual(self.config.read_bytes(), before)
+        state = mapping(loads(self.state.read_text()))
+        self.assertEqual(field(state, "released_paths"), RELEASED)
+        self.assertEqual(field(state, "pre_release_state"), evidence)
+        self.invoke("release-absent-builtins")
+        self.invoke("check")
+        self.invoke("apply")
+        self.invoke("apply", "--drawio-command", '["drawing-program"]')
+        current = mapping(loads(self.config.read_text().split("\n//")[0]))
+        child(current, "agents")["plan"] = {
+            "disabled": "custom",
+            "color": "blue",
+        }
+        self.config.write_text(dumped(current))
+        self.invoke("apply")
+        self.invoke("check-restore")
+        self.invoke("restore")
+        restored = mapping(loads(self.config.read_text()))
+        expected_plan: dict[str, object] = {
+            "disabled": "custom",
+            "color": "blue",
+        }
+        self.assertEqual(field(restored, "agents", "plan"), expected_plan)
+        build = mapping(field(restored, "agents", "build"))
+        self.assertNotIn("disabled", build)
+        mcp = mapping(restored.get("mcp", {}))
+        servers = mapping(mcp.get("servers", {}))
+        self.assertNotIn("drawio", servers)
 
     def test_release_requires_absence_and_preserves_default_ownership(self) -> None:
         """Release requires absence and preserves default ownership.
 
         Scenario: workflow-configuration/release-absent-builtins/e2e/negative
         """
-        self.install("{}")
+        self.owned_with_builtins()
         self.rejected_without_writes("release-absent-builtins")
         current = mapping(loads(self.config.read_text()))
         child(current, "agents", "plan").pop("disabled")
@@ -986,7 +1027,7 @@ class ConfigCliTests(unittest.TestCase):
 
         Scenario: workflow-configuration/release-absent-builtins/e2e/negative
         """
-        before_config, before_state = self.release_fixture(legacy=True)
+        before_config, before_state = self.release_fixture()
         private = self.root / "readonly-evidence"
         private.mkdir()
         state = private / "state.json"

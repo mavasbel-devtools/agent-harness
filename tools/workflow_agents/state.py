@@ -248,7 +248,7 @@ def _check_field(value: object, seen: set[tuple[str, ...]]) -> tuple[str, ...]:
     path = _path(field["path"])
     if (
         not _is_path(field["path"])
-        or path not in {*OWNED_PATHS, DRAWIO_PATH}
+        or path not in {*OWNED_PATHS, *RELEASABLE_PATHS, DRAWIO_PATH}
         or path in seen
     ):
         message = "configuration ownership path is invalid"

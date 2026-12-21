@@ -46,7 +46,7 @@ sh install.sh --assets-only
 4. **Copy.** Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file; a leftover `{path}.harness-tmp` is replaced by the next install and deleted by `uninstall.sh`. The `coding-*` skill folders are copied through the framework guard. Every copy is compared with its source and printed as `installed {path}`.
 5. **Dropped files.** A file an earlier install copied that the repository no longer has is deleted with its empty folders and printed as `removed {path} (no longer in the repository)`. If it was edited after that install, it is kept and stays listed, and the script exits 1 before the configuration step.
 6. **Final list.** The list is rewritten to hold exactly the installed files and any kept dropped files.
-7. **Configuration.** `manage_workflow_agents.py apply` keeps unrelated `opencode.jsonc` fields and comments, sets `default_agent` to `coding-planner` and disables the built-in `plan` and `build` agents. A normal install also adds a harness-owned drawio MCP entry, disabled, when none exists; an existing entry is kept. See Configuration ownership and recovery.
+7. **Configuration.** `manage_workflow_agents.py apply` keeps unrelated `opencode.jsonc` fields and comments and sets `default_agent` to `coding-planner`; built-in `plan` and `build` agents stay enabled. A normal install also adds a harness-owned drawio MCP entry, disabled, when none exists; an existing entry is kept. See Configuration ownership and recovery.
 
 `--assets-only` skips step 2 for offline asset updates and isolated installer tests. It does not prove that the review and diagram tools are ready; check them with `python3 tools/manage_dependencies.py doctor --config-dir "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"`.
 
@@ -69,7 +69,7 @@ Files that existed before the first install, such as `AGENTS.md`, were replaced 
 
 `tools/manage_workflow_agents.py` owns only its declared fields, not the whole JSONC document; install and uninstall preflight that ownership. Its lock coordinates harness operations only, so no other program may write the same configuration during an operation.
 
-If both formerly managed built-in `disabled` fields were deliberately removed, the operator can release them while keeping their restoration evidence:
+Older installs owned the two built-in `disabled` fields. If they are absent from the current configuration, the operator can release them while keeping their restoration evidence:
 
 ```sh
 python3 tools/manage_workflow_agents.py release-absent-builtins \

@@ -14,16 +14,9 @@ from tools.workflow_agents.jsonc import (
 )
 
 MANAGED_DEFAULT = "coding-planner"
-OWNED_PATHS = (
-    ("default_agent",),
-    ("agents", "plan", "disabled"),
-    ("agents", "build", "disabled"),
-)
+OWNED_PATHS = (("default_agent",),)
 RELEASABLE_PATHS = (("agents", "plan", "disabled"), ("agents", "build", "disabled"))
 CLOSERS = {"}", "]"}
-AGENTS_BLOCK = (
-    '{\n    "plan": { "disabled": true },\n    "build": { "disabled": true }\n  }'
-)
 Edit = tuple[int, int, str]
 
 
@@ -65,34 +58,8 @@ def apply_edits(text: str, edits: list[Edit]) -> str:
     return text
 
 
-def _agent_edits(original: str, agent_object: ObjectValue) -> list[Edit]:
-    """Return the edits that disable the plan and build agents."""
-    edits: list[Edit] = []
-    missing_agents: list[str] = []
-    for agent_name in ("plan", "build"):
-        agent = member(agent_object, agent_name)
-        if agent is None:
-            missing_agents.append(object_entry(agent_name, '{ "disabled": true }'))
-            continue
-        if agent.value.object_value is None:
-            message = f"agents.{agent_name} must be an object"
-            raise ConfigError(message)
-        disabled = member(agent.value.object_value, "disabled")
-        if disabled is None:
-            position, insertion = object_insert(
-                original, agent.value.object_value, [object_entry("disabled", "true")]
-            )
-            edits.append((position, position, insertion))
-        else:
-            edits.append((disabled.value.start, disabled.value.end, "true"))
-    if missing_agents:
-        position, insertion = object_insert(original, agent_object, missing_agents)
-        edits.append((position, position, insertion))
-    return edits
-
-
 def managed_document(original: str) -> str:
-    """Return original with the harness default agent and disabled builtins."""
+    """Return original with the harness default agent set in place."""
     root = JsoncParser(original).parse()
     if root.object_value is None:
         message = "the top-level JSONC value must be an object"
@@ -104,19 +71,12 @@ def managed_document(original: str) -> str:
         edits.append(
             (default.value.start, default.value.end, json.dumps(MANAGED_DEFAULT))
         )
-    agents = member(root_object, "agents")
-    root_entries: list[str] = []
-    if default is None:
-        root_entries.append(object_entry("default_agent", json.dumps(MANAGED_DEFAULT)))
-    if agents is None:
-        root_entries.append(object_entry("agents", AGENTS_BLOCK))
     else:
-        if agents.value.object_value is None:
-            message = "agents must be an object"
-            raise ConfigError(message)
-        edits.extend(_agent_edits(original, agents.value.object_value))
-    if root_entries:
-        position, insertion = object_insert(original, root_object, root_entries)
+        position, insertion = object_insert(
+            original,
+            root_object,
+            [object_entry("default_agent", json.dumps(MANAGED_DEFAULT))],
+        )
         edits.append((position, position, insertion))
     result = apply_edits(original, edits)
     JsoncParser(result).parse()

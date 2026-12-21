@@ -16,6 +16,7 @@ from tests.fakes.workflow_agents_fixtures import (
     legacy,
     loads,
     owned,
+    owned_with_builtins,
     pending,
     seal,
     transaction,
@@ -54,10 +55,9 @@ class OwnershipTests(Case):
         self.assertIn('"color":"red"', candidate)
         self.assertIn('"provider":{/* secret */}', candidate)
         self.assertIn("// header", candidate)
-        self.assertEqual(len(config.items(state["fields"])), 3)
-        self.assertEqual(
-            semantic(raw_field(candidate, ("agents", "build", "disabled")) or ""), True
-        )
+        self.assertEqual(len(config.items(state["fields"])), 1)
+        self.assertIsNone(raw_field(candidate, ("agents", "plan", "disabled")))
+        self.assertIsNone(raw_field(candidate, ("agents", "build", "disabled")))
 
     def test_drawio_default_and_explicit_enable(self) -> None:
         """A new drawio server is disabled unless explicitly enabled.
@@ -77,23 +77,17 @@ class OwnershipTests(Case):
                     "disabled": not enabled,
                 },
             )
-            self.assertEqual(len(config.items(state["fields"])), 4)
+            self.assertEqual(len(config.items(state["fields"])), 2)
         self.assertEqual(
             raw_field(candidate, ("mcp", "servers", "drawio")),
             '{"type": "local", "command": ["drawio", "--stdio"], "disabled": false}',
         )
         self.assertEqual(
             state["created_parents"],
-            [
-                ["agents"],
-                ["agents", "plan"],
-                ["agents", "build"],
-                ["mcp"],
-                ["mcp", "servers"],
-            ],
+            [["mcp"], ["mcp", "servers"]],
         )
         self.assertEqual(
-            config.items(state["fields"])[3],
+            config.items(state["fields"])[1],
             {
                 "path": ["mcp", "servers", "drawio"],
                 "original": None,
@@ -112,40 +106,35 @@ class OwnershipTests(Case):
             raw_field(candidate, ("mcp", "servers", "drawio")),
             raw_field(raw, ("mcp", "servers", "drawio")),
         )
-        self.assertEqual(len(config.items(state["fields"])), 3)
+        self.assertEqual(len(config.items(state["fields"])), 1)
 
     def test_drawio_added_to_existing_state(self) -> None:
         """An owned state gains the drawio field and its created parents."""
         current, state = owned()
         candidate, extended = config.prepare(current, state, ["d"])
-        self.assertEqual(len(config.items(extended["fields"])), 4)
+        self.assertEqual(len(config.items(extended["fields"])), 2)
         self.assertEqual(
             extended["created_parents"],
-            [
-                ["agents"],
-                ["agents", "plan"],
-                ["agents", "build"],
-                ["mcp"],
-                ["mcp", "servers"],
-            ],
+            [["mcp"], ["mcp", "servers"]],
         )
         self.assertNotEqual(candidate, current)
         unchanged, same = config.prepare(current, owned()[1])
-        self.assertEqual((unchanged, len(config.items(same["fields"]))), (current, 3))
+        self.assertEqual((unchanged, len(config.items(same["fields"]))), (current, 1))
 
     def test_invalid_shapes_and_commands(self) -> None:
         """Bad documents and bad drawio options are rejected.
 
         Scenario: workflow-configuration/preflight-apply/unit/negative
         """
-        for raw in (
-            "[]",
-            '{"agents":null}',
-            '{"agents":{"plan":false}}',
-            '{"a":1,"a":2}',
-        ):
+        for raw in ("[]", '{"a":1,"a":2}'):
             with self.subTest(raw=raw), self.assertRaises(ConfigError):
                 config.prepare(raw, None)
+        for raw in ('{"agents":null}', '{"agents":{"plan":false}}'):
+            with self.subTest(raw=raw):
+                candidate, _ = config.prepare(raw, None)
+                self.assertEqual(
+                    raw_field(candidate, ("agents",)), raw_field(raw, ("agents",))
+                )
         for command in ("oops", [], [3], [""], ["a", ""]):
             with (
                 self.subTest(command=command),
@@ -178,18 +167,8 @@ class OwnershipTests(Case):
                         "original": None,
                         "installed": '"coding-planner"',
                     },
-                    {
-                        "path": ["agents", "plan", "disabled"],
-                        "original": "false",
-                        "installed": "true",
-                    },
-                    {
-                        "path": ["agents", "build", "disabled"],
-                        "original": None,
-                        "installed": "true",
-                    },
                 ],
-                "created_parents": [["agents", "build"]],
+                "created_parents": [],
             },
         )
 
@@ -434,11 +413,6 @@ class StateRuleTests(Case):
             set_field(current, ("default_agent",), '"other"'),
             message=changed + "default_agent$",
         )
-        self.invalid(
-            valid,
-            set_field(current, ("agents", "build", "disabled"), '"x"'),
-            message=changed + "agents.build.disabled$",
-        )
         current, restored = owned(
             '{"default_agent":"original","agents":{"plan":{"disabled":false}}}'
         )
@@ -462,7 +436,7 @@ class StateRuleTests(Case):
 
     def test_release_history_shapes_and_reconstruction(self) -> None:
         """Released paths need intact, version-checked history."""
-        current, valid = owned()
+        current, valid = owned_with_builtins()
         absent = current
         for path in RELEASABLE_PATHS:
             absent = set_field(absent, path, None)
@@ -794,7 +768,7 @@ class StateRuleTests(Case):
         )
         self.assertEqual(
             config.restored_document(current + "\n// edit", state),
-            "{\n  \n  \n}\n// edit",
+            "{\n  \n}\n// edit",
         )
         commented = set_field(
             current, ("agents", "plan"), '{/* retain */"disabled":true}'
@@ -810,11 +784,11 @@ class StateRuleTests(Case):
             {"agents": {"plan": {"color": "red"}}},
         )
         del state["restoration_source"]
-        self.assertEqual(config.restored_document(current, state), "{\n  \n  \n}")
+        self.assertEqual(config.restored_document(current, state), "{\n  \n}")
 
     def test_released_parents_are_kept(self) -> None:
         """A parent above a released path is never removed."""
-        current, state = owned()
+        current, state = owned_with_builtins()
         state["released_paths"] = [list(path) for path in RELEASABLE_PATHS]
         restored = config.restored_document(current, state) or ""
         self.assertEqual(
@@ -853,7 +827,7 @@ class StateRuleTests(Case):
 
     def test_released_fields_do_not_stop_later_fields(self) -> None:
         """A drawio field after the released builtins is still restored."""
-        current, state = owned()
+        current, state = owned_with_builtins()
         current = set_field(current, ("mcp", "servers", "drawio"), "{}")
         state["fields"] = [
             *config.items(state["fields"]),
@@ -877,8 +851,7 @@ class StateRuleTests(Case):
         }
         installed = config.digest(current)
         edits = [
-            current + suffix
-            for suffix in (" ", "  ", "\n", "\t", "// a", "// b", "// c", "// d")
+            current + suffix for suffix in (" ", "// 0", "// 69", "// 164", "// 171")
         ]
         self.assertEqual(
             {config.digest(edit) < installed for edit in edits}, {True, False}
@@ -904,3 +877,23 @@ class StateRuleTests(Case):
         self.assertIs(config.record(value), value)
         listed: list[object] = [1]
         self.assertIs(config.items(listed), listed)
+
+
+class OwnershipParentTests(Case):
+    """Created parents are recorded once even when paths share a prefix."""
+
+    def test_shared_parent_is_recorded_once(self) -> None:
+        """Two paths under a missing parent create that parent once."""
+        installed = '{"agents":{"plan":{"disabled":true},"build":{"disabled":true}}}'
+        state = config.ownership(
+            "{}",
+            [
+                ("agents", "plan", "disabled"),
+                ("agents", "build", "disabled"),
+            ],
+            installed,
+        )
+        self.assertEqual(
+            state["created_parents"],
+            [["agents"], ["agents", "plan"], ["agents", "build"]],
+        )
