@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from tools.framework_assets.ports import GuardUseCases
 
 ORIGINAL = "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5"
-NAME = "skills/workflow-planning/SKILL.md"
+NAME = "skills/coding-planning/SKILL.md"
 SOURCE = Path("/source")
 TARGET = Path("/target")
 MARKER = TARGET / ".agent-harness-installed"
@@ -41,7 +41,7 @@ class GuardComponentTests(unittest.TestCase):
         """Create a source release and a target owning one skill file."""
         self.fs = FakeFileSystem()
         self.fs.add_file(SOURCE / NAME, b"new")
-        self.fs.add_file(SOURCE / "skills/workflow-planning/assets/form.md", b"new")
+        self.fs.add_file(SOURCE / "skills/coding-planning/assets/form.md", b"new")
         self.fs.add_dir(TARGET)
         self.own(NAME)
         self.guard: GuardUseCases = GuardService(self.fs)
@@ -93,10 +93,10 @@ class GuardComponentTests(unittest.TestCase):
             self.writes(),
             [
                 ("mkdir", TARGET / "skills", 0o777, False, False),
-                ("mkdir", TARGET / "skills/workflow-planning", 0o777, False, False),
+                ("mkdir", TARGET / "skills/coding-planning", 0o777, False, False),
                 (
                     "mkdir",
-                    TARGET / "skills/workflow-planning/assets",
+                    TARGET / "skills/coding-planning/assets",
                     0o777,
                     False,
                     False,
@@ -109,7 +109,7 @@ class GuardComponentTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/reserve-directories/component/negative
         """
-        self.fs.add_file(TARGET / "skills/workflow-planning/user-note")
+        self.fs.add_file(TARGET / "skills/coding-planning/user-note")
         with self.assertRaisesRegex(ValueError, "user-note$"):
             self.guard.reserve(SOURCE, TARGET)
         same(self, self.writes(), [])

@@ -666,7 +666,7 @@ class ConfigCliTests(unittest.TestCase):
         current["default_agent"] = "changed"
         self.config.write_text(dumped(current))
         self.rejected_without_writes("release-absent-builtins")
-        current["default_agent"] = "workflow-planner"
+        current["default_agent"] = "coding-planner"
         self.config.write_text(dumped(current))
         self.invoke("release-absent-builtins")
         current["default_agent"] = "changed"

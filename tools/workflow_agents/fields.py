@@ -13,7 +13,7 @@ from tools.workflow_agents.jsonc import (
     decode,
 )
 
-MANAGED_DEFAULT = "workflow-planner"
+MANAGED_DEFAULT = "coding-planner"
 OWNED_PATHS = (
     ("default_agent",),
     ("agents", "plan", "disabled"),

@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 LAUNCHER = REPO / "tests/test_template_contracts.py"
-REMOVED = "skills/workflow-planning/assets/templates/plans/selection-matrix.md"
+REMOVED = "skills/coding-planning/assets/templates/plans/selection-matrix.md"
 
 
 def run(*argv: str) -> subprocess.CompletedProcess[str]:

@@ -18,7 +18,7 @@ MANIFEST = Path("/c/contracts.tsv")
 FIELDS = ["path", "a", "b"]
 FRAMEWORK = Path("/f")
 SKILLS = FRAMEWORK / "skills"
-README = SKILLS / "workflow-diagrams/assets/templates/designs/diagrams/README.md"
+README = SKILLS / "coding-diagrams/assets/templates/designs/diagrams/README.md"
 
 
 def equal(case: unittest.TestCase, actual: T, expected: T) -> None:
@@ -135,26 +135,26 @@ class DirectoryResourcesTest(unittest.TestCase):
 
 
 class PackageResourcesTest(unittest.TestCase):
-    """Templates of every `workflow-*` skill, keyed below `assets/templates/`."""
+    """Templates of every `coding-*` skill, keyed below `assets/templates/`."""
 
     def setUp(self) -> None:
         """Create a framework with the diagram README and one other template."""
         self.fs = FakeFileSystem()
         self.fs.add_file(README)
         self.other = self.fs.add_file(
-            SKILLS / "workflow-planning/assets/templates/plans/plan.md"
+            SKILLS / "coding-planning/assets/templates/plans/plan.md"
         )
 
     def test_templates_are_mapped_and_the_library_returned(self) -> None:
         """Non-workflow skills, files outside templates and diagrams are skipped."""
         for name in (
             "drawio/assets/templates/x.md",
-            "workflow-x/SKILL.md",
-            "workflow-x/assets/other/y.md",
-            "workflow-x/assets/templatesx/z.md",
-            "workflow-diagrams/assets/templates/designs/diagrams/c.drawio",
-            "workflow-diagrams/assets/templates/designs/diagrams/c.drawio.svg",
-            "workflow-diagrams/assets/templates/.DS_Store",
+            "coding-x/SKILL.md",
+            "coding-x/assets/other/y.md",
+            "coding-x/assets/templatesx/z.md",
+            "coding-diagrams/assets/templates/designs/diagrams/c.drawio",
+            "coding-diagrams/assets/templates/designs/diagrams/c.drawio.svg",
+            "coding-diagrams/assets/templates/.DS_Store",
         ):
             self.fs.add_file(SKILLS / name)
         found, library = resources.package_resources(self.fs, FRAMEWORK)
@@ -167,7 +167,7 @@ class PackageResourcesTest(unittest.TestCase):
 
     def test_template_owned_by_two_skills_fails(self) -> None:
         """The same key under two skills raises."""
-        self.fs.add_file(SKILLS / "workflow-zeta/assets/templates/plans/plan.md")
+        self.fs.add_file(SKILLS / "coding-zeta/assets/templates/plans/plan.md")
         with self.assertRaisesRegex(
             ValueError, "^template owned by two skills: plans/plan.md$"
         ):
@@ -175,7 +175,7 @@ class PackageResourcesTest(unittest.TestCase):
 
     def test_symbolic_link_fails(self) -> None:
         """A link anywhere below a templates folder raises, even to a folder."""
-        link = SKILLS / "workflow-planning/assets/templates/link"
+        link = SKILLS / "coding-planning/assets/templates/link"
         self.fs.add_link(link, "plans")
         with self.assertRaisesRegex(ValueError, f"^symlink resource location: {link}$"):
             resources.package_resources(self.fs, FRAMEWORK)
@@ -183,11 +183,11 @@ class PackageResourcesTest(unittest.TestCase):
     def test_diagram_library_must_belong_to_workflow_diagrams(self) -> None:
         """A missing or misplaced diagram README raises."""
         self.fs.unlink(README)
-        message = "^diagram library must be owned by workflow-diagrams$"
+        message = "^diagram library must be owned by coding-diagrams$"
         with self.assertRaisesRegex(ValueError, message):
             resources.package_resources(self.fs, FRAMEWORK)
         self.fs.add_file(
-            SKILLS / "workflow-planning/assets/templates/designs/diagrams/README.md"
+            SKILLS / "coding-planning/assets/templates/designs/diagrams/README.md"
         )
         with self.assertRaisesRegex(ValueError, message):
             resources.package_resources(self.fs, FRAMEWORK)

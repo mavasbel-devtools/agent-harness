@@ -30,13 +30,13 @@ GUARD = str(ROOT / "tools/manage_framework_assets.py")
 AGENTS_TOOL = str(ROOT / "tools/manage_workflow_agents.py")
 DEPENDENCIES_TOOL = str(ROOT / "tools/manage_dependencies.py")
 MARKER = "<!-- TOOL-MANAGED BLOCK -->"
-GUARDED = "skills/workflow-planning/SKILL.md"
+GUARDED = "skills/coding-planning/SKILL.md"
 # The source tree, in C byte order of the names.
 SOURCE = {
     "AGENTS.md": f"rules\n{MARKER}\nblock\n".encode(),
-    "agents/workflow-planner.md": b"planner\n",
+    "agents/coding-planner.md": b"planner\n",
     GUARDED: b"skill\n",
-    "skills/workflow-x": b"plain\n",
+    "skills/coding-x": b"plain\n",
 }
 
 

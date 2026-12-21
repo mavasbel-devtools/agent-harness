@@ -9,14 +9,14 @@ The versioned source of the OpenCode agent rules, profiles and skills on this ma
 | Repository path | Installed under `{config}` as | Purpose |
 |---|---|---|
 | `opencode/AGENTS.md` | `AGENTS.md` | Rules every agent and subagent follows; its "Owners and skills" section says who owns what |
-| `opencode/agents/workflow-planner.md` | `agents/workflow-planner.md` | Planner profile: designs, plan, review rounds and handoff; may edit only `docs/`, `~/.opencode/plan/` and scratch |
-| `opencode/agents/workflow-builder.md` | `agents/workflow-builder.md` | Builder profile: executes an approved plan and runs the whole gate |
-| `opencode/skills/workflow-*/` | `skills/workflow-*/` | Fourteen skills: methods plus the templates each one owns |
+| `opencode/agents/coding-planner.md` | `agents/coding-planner.md` | Planner profile: designs, plan, review rounds and handoff; may edit only `docs/`, `~/.opencode/plan/` and scratch |
+| `opencode/agents/coding-builder.md` | `agents/coding-builder.md` | Builder profile: executes an approved plan and runs the whole gate |
+| `opencode/skills/coding-*/` | `skills/coding-*/` | Fifteen skills: methods plus the templates each one owns |
 | `opencode/managed/dependencies.md` | `managed/dependencies.md` | The workflow prerequisites and the runtime trust boundary |
 | `dependencies/package.json`, `dependencies/package-lock.json` | not copied; `provision` builds `.agent-harness-dependencies/` from them | Pinned UI/UX initializer and drawio MCP runtime ([dependencies/README.md](dependencies/README.md)) |
 | `dependencies/python-dev-runtime.txt`, `dependencies/python-dev-tools.txt` | not installed | Hash-locked development tools for the coverage, static and mutation tiers |
 | `tools/manage_dependencies.py` | not installed | Provisions, checks and removes the pinned dependencies; `doctor` checks prerequisites |
-| `tools/manage_framework_assets.py`, `tools/framework_assets/` | not installed | Ownership check and guarded copy for the fifteen `workflow-*` skill folders |
+| `tools/manage_framework_assets.py`, `tools/framework_assets/` | not installed | Ownership check and guarded copy for the fifteen `coding-*` skill folders |
 | `tools/manage_workflow_agents.py` | not installed | Applies and restores the owned `opencode.jsonc` fields, keeping comments, with private restoration state |
 | `tools/common/` | not installed | Ports and adapters shared by the tools |
 | `tools/consistency/`, `tests/test_consistency.py` | not installed | Consistency checker for the rule, skill and template text |
@@ -40,13 +40,13 @@ sh install.sh --assets-only
 
 `install.sh` runs these steps in order and stops at the first failure with a nonzero exit (2 for a wrong argument):
 
-1. **Checks before any change.** Exits 1 when `{config}` is missing. The framework guard checks that every installed file in the `workflow-*` skill folders is still the harness's own copy. The block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` must equal the repository copy; that block belongs to other tools (for example Context7), so copy their change into `opencode/AGENTS.md` and run again. `manage_workflow_agents.py check` confirms that the owned configuration values are unchanged. A failed check changes nothing.
+1. **Checks before any change.** Exits 1 when `{config}` is missing. The framework guard checks that every installed file in the `coding-*` skill folders is still the harness's own copy. The block below `<!-- TOOL-MANAGED BLOCK -->` in the installed `AGENTS.md` must equal the repository copy; that block belongs to other tools (for example Context7), so copy their change into `opencode/AGENTS.md` and run again. `manage_workflow_agents.py check` confirms that the owned configuration values are unchanged. A failed check changes nothing.
 2. **Dependencies** (skipped with `--assets-only`). `manage_dependencies.py doctor` must report every prerequisite ready; then `provision` installs the packages locked in `dependencies/package-lock.json`, runs the UI/UX initializer in isolation and publishes only `ui-ux-pro-max`, by default to `$HOME/.opencode/skills/ui-ux-pro-max` (set `AGENT_HARNESS_UI_SKILL_DIR` to another absolute path). Network access is needed for the first resolution; an intact installation is checked offline on repeat runs. Details: [dependencies/README.md](dependencies/README.md).
 3. **List.** Before copying, the script adds `{sha256}  {path}` for every file under `opencode/` except `.DS_Store` to `{config}/.agent-harness-installed`, keeping the earlier entries. After an aborted install every file is therefore listed with the digest of whichever copy it holds.
-4. **Copy.** Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file; a leftover `{path}.harness-tmp` is replaced by the next install and deleted by `uninstall.sh`. The `workflow-*` skill folders are copied through the framework guard. Every copy is compared with its source and printed as `installed {path}`.
+4. **Copy.** Each file is written to `{path}.harness-tmp` and renamed, so an interrupted install never leaves a half-written file; a leftover `{path}.harness-tmp` is replaced by the next install and deleted by `uninstall.sh`. The `coding-*` skill folders are copied through the framework guard. Every copy is compared with its source and printed as `installed {path}`.
 5. **Dropped files.** A file an earlier install copied that the repository no longer has is deleted with its empty folders and printed as `removed {path} (no longer in the repository)`. If it was edited after that install, it is kept and stays listed, and the script exits 1 before the configuration step.
 6. **Final list.** The list is rewritten to hold exactly the installed files and any kept dropped files.
-7. **Configuration.** `manage_workflow_agents.py apply` keeps unrelated `opencode.jsonc` fields and comments, sets `default_agent` to `workflow-planner` and disables the built-in `plan` and `build` agents. A normal install also adds a harness-owned drawio MCP entry, disabled, when none exists; an existing entry is kept. See Configuration ownership and recovery.
+7. **Configuration.** `manage_workflow_agents.py apply` keeps unrelated `opencode.jsonc` fields and comments, sets `default_agent` to `coding-planner` and disables the built-in `plan` and `build` agents. A normal install also adds a harness-owned drawio MCP entry, disabled, when none exists; an existing entry is kept. See Configuration ownership and recovery.
 
 `--assets-only` skips step 2 for offline asset updates and isolated installer tests. It does not prove that the review and diagram tools are ready; check them with `python3 tools/manage_dependencies.py doctor --config-dir "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"`.
 
@@ -120,6 +120,6 @@ The static, coverage and mutation tiers need the development tool environments n
 
 ## Skills and templates
 
-Who owns what is stated once, in `opencode/AGENTS.md` "Owners and skills". Every request loads `workflow-planning`; its selection table, `opencode/skills/workflow-planning/assets/templates/plans/selection-matrix.md`, maps the observed change to the skills and artifacts it needs. OpenCode's skill tool returns the skill's folder and does not load supporting files automatically ([skills documentation](https://opencode.ai/docs/skills)).
+Who owns what is stated once, in `opencode/AGENTS.md` "Owners and skills". Every request loads `coding-planning`; its selection table, `opencode/skills/coding-planning/assets/templates/plans/selection-matrix.md`, maps the observed change to the skills and artifacts it needs. OpenCode's skill tool returns the skill's folder and does not load supporting files automatically ([skills documentation](https://opencode.ai/docs/skills)).
 
 Each template lives once, under its owning skill's `assets/templates/`; there is no top-level template folder. Plans approved against the old `{config}/templates/` paths are not migrated: finish them against the earlier install or replan them.

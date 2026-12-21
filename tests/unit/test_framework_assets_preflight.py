@@ -13,10 +13,10 @@ from tools.framework_assets.inventory import Admitted, Entries
 
 ORIGINAL = "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5"
 OTHER = "b" * 64
-NAME = "skills/workflow-planning/SKILL.md"
+NAME = "skills/coding-planning/SKILL.md"
 SOURCE = Path("/source")
 TARGET = Path("/target")
-PACKAGE = TARGET / "skills/workflow-planning"
+PACKAGE = TARGET / "skills/coding-planning"
 RETIRED = TARGET / "templates"
 NOTHING: Admitted = {}
 Add = Callable[[], Path]
@@ -80,7 +80,7 @@ class PreflightTests(unittest.TestCase):
             ValueError,
             "^reserved framework destination is not owned: " + str(PACKAGE) + "$",
         ):
-            self.preflight(entries(("skills/workflow-planningX/SKILL.md", ORIGINAL)))
+            self.preflight(entries(("skills/coding-planningX/SKILL.md", ORIGINAL)))
 
     def test_non_directory_package_root_fails_even_when_owned(self) -> None:
         """Reject an owned reserved root that is a file, link or FIFO."""
@@ -98,7 +98,7 @@ class PreflightTests(unittest.TestCase):
 
     def test_former_runtime_roots_are_not_reserved(self) -> None:
         """Leave folders outside the reserved skill packages unguarded."""
-        for name in ("workflow", "validation", "skills/ordinary", "skills/workflow-x"):
+        for name in ("workflow", "validation", "skills/ordinary", "skills/coding-x"):
             self.fs.add_dir(TARGET / name)
         self.assertEqual(self.preflight(entries()), self.expect(TARGET / "skills"))
 
@@ -109,17 +109,17 @@ class PreflightTests(unittest.TestCase):
         """
         self.fs.add_file(PACKAGE / "SKILL.md")
         self.fs.add_file(PACKAGE / "assets/forms/form.md", b"new")
-        data = self.fs.add_dir(TARGET / "skills/workflow-data")
+        data = self.fs.add_dir(TARGET / "skills/coding-data")
         self.fs.add_file(data / "module.py")
         owned = entries(
             (NAME, ORIGINAL),
             (NAME, OTHER),
-            ("skills/workflow-planning/assets/forms/form.md", "c" * 64),
+            ("skills/coding-planning/assets/forms/form.md", "c" * 64),
             (
-                "skills/workflow-planning/assets/forms/form.md",
+                "skills/coding-planning/assets/forms/form.md",
                 "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437",
             ),
-            ("skills/workflow-data/module.py", ORIGINAL),
+            ("skills/coding-data/module.py", ORIGINAL),
         )
         admitted = self.preflight(owned)
         self.assertEqual(
@@ -137,7 +137,7 @@ class PreflightTests(unittest.TestCase):
     def test_missing_owned_files_are_accepted(self) -> None:
         """An owned file may be absent after an interrupted install."""
         self.fs.add_dir(PACKAGE / "assets")
-        owned = entries((NAME, ORIGINAL), ("skills/workflow-planning/assets/a", OTHER))
+        owned = entries((NAME, ORIGINAL), ("skills/coding-planning/assets/a", OTHER))
         self.assertEqual(len(self.preflight(owned)), 3)
 
     def test_unknown_empty_directory_fails(self) -> None:
@@ -145,7 +145,7 @@ class PreflightTests(unittest.TestCase):
         for name in ("unknown", "assets/unknown"):
             self.fs.add_file(PACKAGE / "assets/form.md")
             path = self.fs.add_dir(PACKAGE / name)
-            owned = entries(("skills/workflow-planning/assets/form.md", ORIGINAL))
+            owned = entries(("skills/coding-planning/assets/form.md", ORIGINAL))
             with (
                 self.subTest(name=name),
                 self.assertRaisesRegex(

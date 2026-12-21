@@ -12,7 +12,7 @@ from tools.framework_assets.inventory import Admitted, Entries
 
 ORIGINAL = "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5"
 NEW = "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
-NAME = "skills/workflow-planning/SKILL.md"
+NAME = "skills/coding-planning/SKILL.md"
 SOURCE = Path("/source")
 TARGET = Path("/target")
 DESTINATION = TARGET / NAME
@@ -62,18 +62,18 @@ class ReservationTests(Fixture):
         self.reserve({})
         same(self, self.writes(), [])
         self.fs.add_file(SOURCE / NAME)
-        self.fs.add_file(SOURCE / "skills/workflow-planning/assets/forms/form.md")
-        self.fs.add_file(SOURCE / "skills/workflow-data/x/y/z.md")
+        self.fs.add_file(SOURCE / "skills/coding-planning/assets/forms/form.md")
+        self.fs.add_file(SOURCE / "skills/coding-data/x/y/z.md")
         self.fs.add_dir(SOURCE / "skills/ordinary/folder")
         self.reserve({})
         expected = [
             "skills",
-            "skills/workflow-data",
-            "skills/workflow-planning",
-            "skills/workflow-data/x",
-            "skills/workflow-planning/assets",
-            "skills/workflow-data/x/y",
-            "skills/workflow-planning/assets/forms",
+            "skills/coding-data",
+            "skills/coding-planning",
+            "skills/coding-data/x",
+            "skills/coding-planning/assets",
+            "skills/coding-data/x/y",
+            "skills/coding-planning/assets/forms",
         ]
         same(
             self,
@@ -87,7 +87,7 @@ class ReservationTests(Fixture):
 
         Scenario: skill-asset-guard/reserve-directories/unit/negative
         """
-        self.fs.add_dir(SOURCE / "skills/workflow-planning")
+        self.fs.add_dir(SOURCE / "skills/coding-planning")
         skills = self.fs.add_dir(TARGET / "skills")
         inode = self.fs.nodes[skills].inode
         message = "^reserved directory changed before publication: /target/skills$"
@@ -109,17 +109,17 @@ class ReservationTests(Fixture):
 
     def test_reservation_reuses_unchanged_admitted_directories(self) -> None:
         """Reuse unchanged admitted directories; create only the missing ones."""
-        self.fs.add_dir(SOURCE / "skills/workflow-planning/assets")
+        self.fs.add_dir(SOURCE / "skills/coding-planning/assets")
         skills = self.fs.add_dir(TARGET / "skills")
-        package = self.fs.add_dir(TARGET / "skills/workflow-planning")
+        package = self.fs.add_dir(TARGET / "skills/coding-planning")
         admitted = {path: (1, self.fs.nodes[path].inode) for path in (skills, package)}
         self.reserve(admitted)
         same(self, self.writes(), [("mkdir", package / "assets", 0o777, False, False)])
 
     def test_reservation_directory_race_propagates_without_adoption(self) -> None:
         """An intervening directory makes the exclusive mkdir fail."""
-        self.fs.add_dir(SOURCE / "skills/workflow-planning")
-        raced = TARGET / "skills/workflow-planning"
+        self.fs.add_dir(SOURCE / "skills/coding-planning")
+        raced = TARGET / "skills/coding-planning"
         self.fs.before("mkdir", raced, lambda: self.fs.add_dir(raced))
         with self.assertRaises(FileExistsError):
             self.reserve({})
@@ -139,7 +139,7 @@ class PublicationTests(Fixture):
             ".",
             "/outside",
             "../outside",
-            "skills/workflow-planning/../outside",
+            "skills/coding-planning/../outside",
             "skills/./file",
             "a//b",
             "a/",

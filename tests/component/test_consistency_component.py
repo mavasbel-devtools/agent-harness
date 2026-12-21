@@ -18,7 +18,7 @@ from tools.consistency.service import TERMS, ConsistencyService
 
 T = TypeVar("T")
 ROOT = Path("/repo")
-MATRIX = "opencode/skills/workflow-planning/assets/templates/plans/selection-matrix.md"
+MATRIX = "opencode/skills/coding-planning/assets/templates/plans/selection-matrix.md"
 REGISTER = "tests/scenario-register.tsv"
 USE_CASE = "f/u"
 COMPLETE = [

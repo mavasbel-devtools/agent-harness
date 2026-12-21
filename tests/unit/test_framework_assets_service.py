@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from tools.framework_assets.ports import GuardUseCases
 
 ORIGINAL = "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5"
-NAME = "skills/workflow-planning/SKILL.md"
+NAME = "skills/coding-planning/SKILL.md"
 SOURCE = Path("/source")
 TARGET = Path("/target")
 MARKER = TARGET / ".agent-harness-installed"
@@ -47,8 +47,8 @@ class GuardServiceTests(unittest.TestCase):
         """Reserve uses the marker's ownership, then creates what is missing."""
         self.guard.reserve(SOURCE, TARGET)
         self.assertEqual(self.fs.calls[:2], MARKER_READS)
-        self.assertIn(str(TARGET / "skills/workflow-planning"), self.fs.names())
-        self.fs.add_file(TARGET / "skills/workflow-planning/user-note")
+        self.assertIn(str(TARGET / "skills/coding-planning"), self.fs.names())
+        self.fs.add_file(TARGET / "skills/coding-planning/user-note")
         with self.assertRaisesRegex(ValueError, "^changed or unknown reserved"):
             self.guard.reserve(SOURCE, TARGET)
 

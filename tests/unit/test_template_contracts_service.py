@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 FRAMEWORK = Path("/f")
 LIBRARY = Path("/lib")
 README = (
-    FRAMEWORK / "skills/workflow-diagrams/assets/templates/designs/diagrams/README.md"
+    FRAMEWORK / "skills/coding-diagrams/assets/templates/designs/diagrams/README.md"
 )
 
 

@@ -25,11 +25,11 @@ if TYPE_CHECKING:
 T = TypeVar("T")
 ROOT = Path(__file__).resolve().parents[2]
 REAL_LIBRARY = (
-    ROOT / "opencode/skills/workflow-diagrams/assets/templates/designs/diagrams"
+    ROOT / "opencode/skills/coding-diagrams/assets/templates/designs/diagrams"
 )
 LIBRARY = Path("/lib")
 SCRATCH = Path("/scratch/deep")
-sys.path.insert(0, str(ROOT / "opencode/skills/workflow-diagrams/scripts"))
+sys.path.insert(0, str(ROOT / "opencode/skills/coding-diagrams/scripts"))
 import box_check  # noqa: E402 - the script directory is not a package
 
 OUTPUT = (

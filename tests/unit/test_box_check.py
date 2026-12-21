@@ -1,5 +1,5 @@
 # ruff: noqa: CPY001, PT009, PT027
-"""Unit tests of `opencode/skills/workflow-diagrams/scripts/box_check.py`."""
+"""Unit tests of `opencode/skills/coding-diagrams/scripts/box_check.py`."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, TypeVar
 from xml.parsers import expat
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "opencode/skills/workflow-diagrams/scripts"
+SCRIPTS = ROOT / "opencode/skills/coding-diagrams/scripts"
 # The script is installed from its skill folder: never write bytecode there.
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SCRIPTS))

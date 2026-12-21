@@ -118,7 +118,7 @@ class InstallTests(unittest.TestCase):
         same(self, self.run_.text(LIST), listing(SOURCE))
         self.assertNotIn(str(LIST_TEMPORARY), self.run_.fs.names())
         # cp creates the copy with the source's permission bits.
-        temporary = Path(f"{CFG}/skills/workflow-x.harness-tmp")
+        temporary = Path(f"{CFG}/skills/coding-x.harness-tmp")
         self.assertIn(("create_exclusive", temporary, 0o644, False), self.run_.fs.calls)
         self.assertIn(("mkdir", CFG / "skills", 0o777, True, True), self.run_.fs.calls)
 
@@ -409,11 +409,11 @@ class InstallTests(unittest.TestCase):
             same(self, self.run_.console.stdout, INSTALLED[:2])
 
     def test_guard_copy_is_only_for_files_inside_a_workflow_folder(self) -> None:
-        """skills/workflow-x is a plain file; skills/workflow-/y is guarded."""
-        self.run_.fs.add_file(SRC / "skills/workflow-/y", b"y")
+        """skills/coding-x is a plain file; skills/coding-/y is guarded."""
+        self.run_.fs.add_file(SRC / "skills/coding-/y", b"y")
         same(self, self.install(assets_only=True), 0)
         copies = [c.argv[-1] for c in self.run_.runner.children if "copy" in c.argv]
-        same(self, copies, ["skills/workflow-/y", GUARDED])
+        same(self, copies, ["skills/coding-/y", GUARDED])
 
 
 if __name__ == "__main__":

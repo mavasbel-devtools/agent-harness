@@ -16,7 +16,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 LAUNCHER = "tests/test_consistency.py"
-MATRIX = "opencode/skills/workflow-planning/assets/templates/plans/selection-matrix.md"
+MATRIX = "opencode/skills/coding-planning/assets/templates/plans/selection-matrix.md"
 
 
 def run(

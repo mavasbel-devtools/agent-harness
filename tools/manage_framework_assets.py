@@ -1,4 +1,4 @@
-"""Preflight and publish the owned `workflow-*` skill folders.
+"""Preflight and publish the owned `coding-*` skill folders.
 
 Callers freeze installation inputs; checks detect observable races but do not
 promise whole-install atomicity. The guard lives in `tools/framework_assets/`;

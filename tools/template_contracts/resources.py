@@ -14,7 +14,7 @@ if TYPE_CHECKING:  # pragma: no mutate  equivalent: AddNot: annotation-only impo
     from collections.abc import Iterator
 
 DIAGRAM_README = "designs/diagrams/README.md"
-OWNER = "skills/workflow-diagrams/assets/templates"
+OWNER = "skills/coding-diagrams/assets/templates"
 
 
 def _check_patterns(path: Path, number: int, row: "dict[str, str]") -> None:
@@ -93,14 +93,14 @@ def package_resources(
 ) -> "tuple[dict[str, Path], Path]":
     """Map each template's path below its skill's templates folder to the file.
 
-    The key is the path relative to `skills/workflow-*/assets/templates/`. A key
+    The key is the path relative to `skills/coding-*/assets/templates/`. A key
     owned by two skills, or a symbolic link, is rejected.
     """
     skills = framework / "skills"
     resources: dict[str, Path] = {}
     for path in sorted(fs.rglob(skills, "*")):
         parts = path.relative_to(skills).parts
-        if not parts[0].startswith("workflow-") or parts[1:3] != (
+        if not parts[0].startswith("coding-") or parts[1:3] != (
             "assets",
             "templates",
         ):
@@ -117,6 +117,6 @@ def package_resources(
         resources[key] = path
     diagram_readme = resources.get(DIAGRAM_README)
     if diagram_readme != framework / OWNER / DIAGRAM_README:
-        msg = "diagram library must be owned by workflow-diagrams"
+        msg = "diagram library must be owned by coding-diagrams"
         raise ValueError(msg)
     return resources, diagram_readme.parent

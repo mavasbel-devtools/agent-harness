@@ -4,7 +4,7 @@ This file is the one authority for the workflow prerequisites. Verify each depen
 
 | Workflow | Required installation | Readiness evidence |
 |---|---|---|
-| Selection and phase work | The fifteen `workflow-*` skills under `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills/` | `workflow-planning` and each selected skill load by exact ID |
+| Selection and phase work | The fifteen `coding-*` skills under `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills/` | `coding-planning` and each selected skill load by exact ID |
 | Plan, document or code review | **Plannotator CLI must be installed**; `plannotator` skill available | Version probe succeeds; `plannotator annotate --help` lists `--gate`, `--json`, `--require-approval` and `--result-file`; load the skill before review |
 | UI/UX design | Initialized `ui-ux-pro-max` skill, scripts and data | Skill loads, a focused search runs, and its top result matches the required outcome; record the query, version and source |
 | Diagram page access and specialist shapes | drawio MCP tool server | Connection succeeds; the page tools are available; use the declared file boundary |

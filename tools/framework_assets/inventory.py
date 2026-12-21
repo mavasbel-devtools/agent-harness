@@ -14,7 +14,7 @@ Identity = tuple[int, int]
 Admitted = dict[Path, Identity]
 SHA256_HEX = re.compile("[0-9a-f]{64}")
 RESERVED = {
-    "workflow-" + name
+    "coding-" + name
     for name in (
         "planning",
         "foundation",

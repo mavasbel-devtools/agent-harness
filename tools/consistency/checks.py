@@ -23,7 +23,7 @@ from tools.consistency.headings import (
 )
 
 AGENTS = "opencode/AGENTS.md"
-MATRIX = "opencode/skills/workflow-planning/assets/templates/plans/selection-matrix.md"
+MATRIX = "opencode/skills/coding-planning/assets/templates/plans/selection-matrix.md"
 STALE_TERMS = (
     "plan agent",
     "build agent",

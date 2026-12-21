@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 SOURCE = "/source"
 TARGET = "/target"
-NAME = "skills/workflow-planning/SKILL.md"
+NAME = "skills/coding-planning/SKILL.md"
 USAGE = "usage: manage_framework_assets.py SOURCE TARGET check|reserve|copy FILE\n"
 NONE: list[str] = []
 FAILURE = "install: framework ownership preflight/publication failed: "

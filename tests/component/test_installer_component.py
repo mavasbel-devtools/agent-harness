@@ -150,7 +150,7 @@ class InstallerComponentTests(unittest.TestCase):
 
         Scenario: installation/digest-list/component/negative
         """
-        target = Path(f"{CFG}/agents/workflow-planner.md.harness-tmp")
+        target = Path(f"{CFG}/agents/coding-planner.md.harness-tmp")
         self.run_.fs.before(
             "create_exclusive",
             target,

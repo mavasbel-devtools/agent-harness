@@ -42,7 +42,7 @@ REMOVE = Child(
 ALL = [CHECK_RESTORE, DEPENDENCY_CHECK, RESTORE, REMOVE]
 FILES = {
     "AGENTS.md": b"rules\n",
-    "agents/workflow-planner.md": b"planner\n",
+    "agents/coding-planner.md": b"planner\n",
     "skills/a/b/SKILL.md": b"skill\n",
 }
 
@@ -85,7 +85,7 @@ class UninstallTests(unittest.TestCase):
             self.run_.console.stdout,
             [
                 f"removed {CFG}/AGENTS.md\n",
-                f"removed {CFG}/agents/workflow-planner.md\n",
+                f"removed {CFG}/agents/coding-planner.md\n",
                 f"removed {CFG}/skills/a/b/SKILL.md\n",
                 f"removed {CFG}/skills/a/b\n",
                 f"removed {CFG}/skills/a\n",
@@ -228,7 +228,7 @@ class UninstallTests(unittest.TestCase):
             self,
             self.run_.console.stdout,
             [
-                f"removed {CFG}/agents/workflow-planner.md\n",
+                f"removed {CFG}/agents/coding-planner.md\n",
                 f"removed {CFG}/skills/a/b/SKILL.md\n",
                 f"removed {CFG}/skills/a/b\n",
                 f"removed {CFG}/skills/a\n",

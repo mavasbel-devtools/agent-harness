@@ -547,7 +547,7 @@ class LifecycleTests(Case):
                         self.assertEqual(self.check(), "preflight passed")
                         self.assertEqual(
                             record(semantic(self.text()))["default_agent"],
-                            "workflow-planner",
+                            "coding-planner",
                         )
                         self.assertNotIn("pending_transaction", loads(self.text(STATE)))
                     else:
@@ -913,7 +913,7 @@ class LifecycleTests(Case):
         for corrupt in (
             "[]",
             "{broken",
-            original.replace("workflow-planner", "different"),
+            original.replace("coding-planner", "different"),
         ):
             self.put(corrupt, STATE)
             with self.subTest(corrupt=corrupt), self.assertRaises(ConfigError):

@@ -30,7 +30,7 @@ class ManagedDocumentTest(Case):
 
         self.assertEqual(
             document,
-            '{\n  "default_agent": "workflow-planner",\n'
+            '{\n  "default_agent": "coding-planner",\n'
             '  "agents": {\n    "plan": { "disabled": true },\n'
             '    "build": { "disabled": true }\n  }\n}\n',
         )
@@ -56,7 +56,7 @@ class ManagedDocumentTest(Case):
     \"build\": { \"disabled\": true }
   },
 
-  \"default_agent\": \"workflow-planner\"
+  \"default_agent\": \"coding-planner\"
 }
 """,
         )
@@ -77,7 +77,7 @@ class ManagedDocumentTest(Case):
         self.assertEqual(
             document,
             """{
-  \"default_agent\": \"workflow-planner\",
+  \"default_agent\": \"coding-planner\",
   \"agents\": {
     \"plan\": { \"disabled\": true },
     \"build\": {
@@ -94,7 +94,7 @@ class ManagedDocumentTest(Case):
         )
         self.assertEqual(
             document,
-            '{"default_agent":"workflow-planner","agents":{"plan":{"color":"red",\n'
+            '{"default_agent":"coding-planner","agents":{"plan":{"color":"red",\n'
             '  "disabled": true\n},"build":{"disabled":true}}}',
         )
 
@@ -184,7 +184,7 @@ class EditHelperTests(Case):
 
     def test_constants(self) -> None:
         """The managed default and owned paths are as the product defines them."""
-        self.assertEqual(workflow.MANAGED_DEFAULT, "workflow-planner")
+        self.assertEqual(workflow.MANAGED_DEFAULT, "coding-planner")
         self.assertEqual(
             workflow.OWNED_PATHS,
             (
@@ -241,7 +241,7 @@ class FieldRuleTests(Case):
         self.assertEqual(
             workflow.semantic(managed),
             {
-                "default_agent": "workflow-planner",
+                "default_agent": "coding-planner",
                 "agents": {"plan": {"disabled": True}, "build": {"disabled": True}},
             },
         )

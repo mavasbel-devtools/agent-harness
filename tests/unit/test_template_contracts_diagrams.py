@@ -19,7 +19,7 @@ from tools.template_contracts.diagrams import Cell
 
 T = TypeVar("T")
 ROOT = Path(__file__).resolve().parents[2]
-LIBRARY = ROOT / "opencode/skills/workflow-diagrams/assets/templates/designs/diagrams"
+LIBRARY = ROOT / "opencode/skills/coding-diagrams/assets/templates/designs/diagrams"
 FIXTURES = ROOT / "tests/fixtures/diagrams"
 NONE: list[str] = []
 DIRECTORY = Path("/d")

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / "opencode/skills/workflow-diagrams"
+SKILL = ROOT / "opencode/skills/coding-diagrams"
 LIBRARY = SKILL / "assets/templates/designs/diagrams"
 # The single box-check implementation ships inside an installed skill, which is
 # no package: load it from its folder, never writing bytecode there.

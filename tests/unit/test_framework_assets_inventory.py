@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 SHA = "a" * 64
 OTHER = "b" * 64
 DATA_SHA = "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
-NAME = "skills/workflow-planning/SKILL.md"
+NAME = "skills/coding-planning/SKILL.md"
 TARGET = Path("/target")
 MARKER = TARGET / ".agent-harness-installed"
 
@@ -52,7 +52,7 @@ class InventoryTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/check-ownership/unit/negative
         """
-        valid = f"{OTHER}  skills/workflow-data/kept"
+        valid = f"{OTHER}  skills/coding-data/kept"
         for row in (
             "",
             "no separator",
@@ -69,7 +69,7 @@ class InventoryTests(unittest.TestCase):
             with self.subTest(row=row):
                 self.assertEqual(
                     assets.parse_inventory(row + "\n" + valid + "\n"),
-                    entries(("skills/workflow-data/kept", OTHER)),
+                    entries(("skills/coding-data/kept", OTHER)),
                 )
 
     def test_digest_must_have_exactly_64_hex_characters(self) -> None:
@@ -179,17 +179,17 @@ class FilesystemPrimitiveTests(unittest.TestCase):
             self,
             self.fs.calls,
             [
-                ("lstat", TARGET / "skills/workflow-planning"),
+                ("lstat", TARGET / "skills/coding-planning"),
                 ("lstat", TARGET / "skills"),
             ],
         )
         self.fs.add_dir(TARGET / "skills")
-        self.fs.add_link(TARGET / "skills/workflow-planning", "/elsewhere")
+        self.fs.add_link(TARGET / "skills/coding-planning", "/elsewhere")
         with self.assertRaisesRegex(
-            ValueError, "^unsafe destination parent: /target/skills/workflow-planning$"
+            ValueError, "^unsafe destination parent: /target/skills/coding-planning$"
         ):
             assets.parents(self.fs, TARGET / NAME, TARGET)
-        self.fs.nodes.pop(TARGET / "skills/workflow-planning")
+        self.fs.nodes.pop(TARGET / "skills/coding-planning")
         self.fs.nodes.pop(TARGET / "skills")
         self.fs.add_file(TARGET / "skills")
         with self.assertRaisesRegex(

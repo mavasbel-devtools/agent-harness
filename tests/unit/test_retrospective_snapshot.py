@@ -1,7 +1,7 @@
 # ruff: noqa: CPY001, PT009, PT027, SLF001, FLY002
 # SLF001: unit tests call the script's own helpers directly. FLY002: tests build
 # equal strings at run time so `is` and `==` can differ.
-"""Unit tests of `opencode/skills/workflow-retrospective/scripts/snapshot.py`."""
+"""Unit tests of `opencode/skills/coding-retrospective/scripts/snapshot.py`."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "opencode/skills/workflow-retrospective/scripts"
+SCRIPTS = ROOT / "opencode/skills/coding-retrospective/scripts"
 # The script is installed from its skill folder: never write bytecode there.
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SCRIPTS))
@@ -231,15 +231,15 @@ class ClassifyPathTest(unittest.TestCase):
         """
         cases = (
             (
-                "/Users/mavasbel/.config/opencode/skills/workflow-diagrams/SKILL.md",
-                snapshot.ArtifactUse("skill", "workflow-diagrams"),
+                "/Users/mavasbel/.config/opencode/skills/coding-diagrams/SKILL.md",
+                snapshot.ArtifactUse("skill", "coding-diagrams"),
             ),
             (
-                "/repo/worktrees/feat/opencode/skills/workflow-retrospective/SKILL.md",
-                snapshot.ArtifactUse("skill", "workflow-retrospective"),
+                "/repo/worktrees/feat/opencode/skills/coding-retrospective/SKILL.md",
+                snapshot.ArtifactUse("skill", "coding-retrospective"),
             ),
             (
-                "/repo/opencode/skills/workflow-planning/assets/templates/plans/plan.md",
+                "/repo/opencode/skills/coding-planning/assets/templates/plans/plan.md",
                 snapshot.ArtifactUse("template", "plans/plan.md"),
             ),
             (
@@ -247,10 +247,10 @@ class ClassifyPathTest(unittest.TestCase):
                 snapshot.ArtifactUse("template", "plans/assets/templates/nested.md"),
             ),
             (
-                "/Users/mavasbel/.config/opencode/agents/workflow-builder.md",
-                snapshot.ArtifactUse("profile", "workflow-builder"),
+                "/Users/mavasbel/.config/opencode/agents/coding-builder.md",
+                snapshot.ArtifactUse("profile", "coding-builder"),
             ),
-            ("/scratch/skills/workflow-x/notes.md", None),
+            ("/scratch/skills/coding-x/notes.md", None),
             ("/scratch/agents/worker.txt", None),
             ("/repo/tools/installer/service.py", None),
         )
@@ -792,8 +792,8 @@ class EdgeBehaviourTest(unittest.TestCase):
         """
         database = connection()
         add_session(database, "s-1", 1000)
-        skill = "/repo/opencode/skills/workflow-retrospective/SKILL.md"
-        template = "/repo/opencode/skills/workflow-diagrams/assets/templates/x.drawio"
+        skill = "/repo/opencode/skills/coding-retrospective/SKILL.md"
+        template = "/repo/opencode/skills/coding-diagrams/assets/templates/x.drawio"
         dynamic_tool = "".join(["to", "ol"])
         upload = "".join(["up", "load"])
         statement = "insert into session_message values (?,?,?,?,?,?,?)"
@@ -878,7 +878,7 @@ class EdgeBehaviourTest(unittest.TestCase):
         ]
         self.assertEqual(result.parts, expected)
         expected_artifacts: list[snapshot.ArtifactRow] = [
-            snapshot.ArtifactRow("s-1", "m_b", "skill", "workflow-retrospective")
+            snapshot.ArtifactRow("s-1", "m_b", "skill", "coding-retrospective")
         ]
         self.assertEqual(result.artifacts, expected_artifacts)
 
@@ -898,7 +898,7 @@ class EdgeBehaviourTest(unittest.TestCase):
             "tool": "read",
             "state": {
                 "status": "completed",
-                "input": {"path": "/repo/opencode/skills/workflow-diagrams/SKILL.md"},
+                "input": {"path": "/repo/opencode/skills/coding-diagrams/SKILL.md"},
             },
         }
         database.execute(
@@ -906,7 +906,7 @@ class EdgeBehaviourTest(unittest.TestCase):
         )
         result = snapshot.read_window(database, WINDOW)
         expected_artifacts: list[snapshot.ArtifactRow] = [
-            snapshot.ArtifactRow("ses_art", "msg_art", "skill", "workflow-diagrams")
+            snapshot.ArtifactRow("ses_art", "msg_art", "skill", "coding-diagrams")
         ]
         self.assertEqual(result.artifacts, expected_artifacts)
 

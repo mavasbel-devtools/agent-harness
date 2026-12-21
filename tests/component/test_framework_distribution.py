@@ -116,7 +116,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
         """
         for name in NAMES:
             with self.subTest(name=name):
-                path = self.target / "skills" / ("workflow-" + name)
+                path = self.target / "skills" / ("coding-" + name)
                 path.mkdir(parents=True)
                 self.assertEqual(self.guard().returncode, 1)
                 self.assertFalse(any(path.iterdir()))
@@ -125,7 +125,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
     def test_file_and_symlink_destinations_fail(self) -> None:
         """Reject non-directory reserved roots."""
-        path = self.put("skills/workflow-planning")
+        path = self.put("skills/coding-planning")
         self.assertEqual(self.guard().returncode, 1)
         path.unlink()
         path.symlink_to(self.source, target_is_directory=True)
@@ -137,7 +137,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/check-ownership/component/negative
         """
-        for root in ("skills/workflow-planning", "templates"):
+        for root in ("skills/coding-planning", "templates"):
             with self.subTest(root=root):
                 path = self.put(root + "/owned.txt")
                 foreign = self.put(root + "/foreign.txt", b"preserve")
@@ -174,8 +174,8 @@ class FrameworkOwnershipTests(unittest.TestCase):
             "../outside",
             "skills/../../outside",
             str(outside),
-            "skills/workflow-planning//file",
-            "skills/workflow-planning/./file",
+            "skills/coding-planning//file",
+            "skills/coding-planning/./file",
         ):
             with self.subTest(name=name):
                 result = self.guard("copy", name)
@@ -188,7 +188,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/check-ownership/component/positive
         """
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         path = self.put(name)
         self.own(name)
         self.own(name, b"new")
@@ -198,17 +198,17 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
     def test_changed_owned_file_fails(self) -> None:
         """Reject edited owned bytes."""
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         self.put(name, b"foreign edit")
         self.own(name)
         self.assertEqual(self.guard().returncode, 1)
 
     def test_unknown_file_and_empty_directory_fail(self) -> None:
         """Reject foreign files and empty directories."""
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         self.put(name)
         self.own(name)
-        foreign = self.put("skills/workflow-planning/user-note")
+        foreign = self.put("skills/coding-planning/user-note")
         self.assertEqual(self.guard().returncode, 1)
         foreign.unlink()
         foreign.mkdir()
@@ -216,7 +216,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
     def test_symlink_special_file_and_parent_fail(self) -> None:
         """Reject special files and redirecting ancestors."""
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         path = self.put(name)
         self.own(name)
         path.unlink()
@@ -276,10 +276,10 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
     def test_reservation_rechecks_foreign_directory_before_publication(self) -> None:
         """Reject a foreign directory introduced after preflight."""
-        package = self.source / "skills/workflow-planning"
+        package = self.source / "skills/coding-planning"
         package.mkdir(parents=True)
         self.assertEqual(self.guard().returncode, 0)
-        foreign = self.target / "skills/workflow-planning"
+        foreign = self.target / "skills/coding-planning"
         foreign.mkdir(parents=True)
         self.assertEqual(self.guard("reserve").returncode, 1)
         self.assertFalse(any(foreign.iterdir()))
@@ -289,8 +289,8 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/reserve-directories/component/positive
         """
-        self.own("skills/workflow-planning/SKILL.md")
-        package = self.source / "skills/workflow-planning"
+        self.own("skills/coding-planning/SKILL.md")
+        package = self.source / "skills/coding-planning"
         package.mkdir(parents=True)
         self.assertEqual(self.guard("reserve").returncode, 0)
         self.assertEqual(self.guard().returncode, 0)
@@ -300,9 +300,9 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/reserve-directories/component/negative
         """
-        source = self.source / "skills/workflow-planning"
+        source = self.source / "skills/coding-planning"
         source.mkdir(parents=True)
-        raced = self.target / "skills/workflow-planning"
+        raced = self.target / "skills/coding-planning"
 
         def prelude(method: str, path: Path) -> None:
             if method == "mkdir" and path == raced:
@@ -316,7 +316,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
     def test_intervening_file_at_publication_is_not_replaced(self) -> None:
         """Preserve an intervening publication destination."""
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         source = self.source / name
         source.parent.mkdir(parents=True)
         source.write_bytes(b"new")
@@ -336,7 +336,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/publish-skill-file/component/negative
         """
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         source = self.source / name
         source.parent.mkdir(parents=True)
         source.write_bytes(b"new")
@@ -354,7 +354,7 @@ class FrameworkOwnershipTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/publish-skill-file/component/positive
         """
-        name = "skills/workflow-planning/SKILL.md"
+        name = "skills/coding-planning/SKILL.md"
         source = self.source / name
         source.parent.mkdir(parents=True)
         source.write_bytes(b"new")
@@ -377,8 +377,8 @@ class PackageResourceTests(unittest.TestCase):
         self.framework = Path(self.temporary.name)
         self.paths: dict[str, Path] = {}
         for key, owner in (
-            ("designs/diagrams/README.md", "workflow-diagrams"),
-            ("designs/documents/knowledge/readme.md", "workflow-knowledge"),
+            ("designs/diagrams/README.md", "coding-diagrams"),
+            ("designs/documents/knowledge/readme.md", "coding-knowledge"),
         ):
             path = self.framework / "skills" / owner / "assets/templates" / key
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -402,7 +402,7 @@ class PackageResourceTests(unittest.TestCase):
 
     def test_same_key_in_two_skills_fails(self) -> None:
         """Reject a template that two skills claim."""
-        twin = self.framework / "skills/workflow-data/assets/templates"
+        twin = self.framework / "skills/coding-data/assets/templates"
         twin = twin / "designs/documents/knowledge/readme.md"
         twin.parent.mkdir(parents=True)
         twin.write_text("duplicate")
@@ -418,7 +418,7 @@ class PackageResourceTests(unittest.TestCase):
             package_resources(self.framework)
         link.unlink()
         self.paths["designs/diagrams/README.md"].unlink()
-        with self.assertRaisesRegex(ValueError, "workflow-diagrams"):
+        with self.assertRaisesRegex(ValueError, "coding-diagrams"):
             package_resources(self.framework)
 
 

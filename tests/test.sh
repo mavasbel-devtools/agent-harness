@@ -57,7 +57,7 @@ cat > "$cfg/opencode.jsonc" <<'EOF'
 }
 EOF
 original_config=$(cat "$cfg/opencode.jsonc")
-echo old > "$cfg/agents/workflow-planner.md"
+echo old > "$cfg/agents/coding-planner.md"
 sed -n '/^<!-- TOOL-MANAGED BLOCK -->$/,$p' "$copy/opencode/AGENTS.md" | sed '1i\
 old rules' > "$cfg/AGENTS.md"
 # Scenario: installation/install-assets-only/e2e/positive
@@ -67,7 +67,7 @@ check "  every file equals the repository copy" all_installed
 # Scenario: installation/digest-list/e2e/positive
 check "  the list names every file with its digest" list_matches
 check "  unrelated configuration survives" grep -q '"theme": "other"' "$cfg/opencode.jsonc"
-check "  workflow planner is the default" grep -q '"default_agent": "workflow-planner"' "$cfg/opencode.jsonc"
+check "  workflow planner is the default" grep -q '"default_agent": "coding-planner"' "$cfg/opencode.jsonc"
 check "  built-in plan and build are disabled" test "$(grep -c '"disabled": true' "$cfg/opencode.jsonc")" = 2
 check "  .DS_Store is not installed" test ! -e "$cfg/.DS_Store"
 check "  no temporary file is left" test -z "$(find "$cfg" -name '*.harness-tmp')"
@@ -126,7 +126,7 @@ quiet install
 check "  a new install restores the exact list" list_matches
 
 # Negative: an aborted install still lists every file it copied.
-grep -E '  skills/workflow-' "$list" > "$work/reserved-entries" || :
+grep -E '  skills/coding-' "$list" > "$work/reserved-entries" || :
 { echo "0  AGENTS.md"; cat "$work/reserved-entries"; } > "$list"
 chmod 000 "$cfg/agents"
 # Scenario: installation/install-everything/e2e/negative
@@ -139,14 +139,14 @@ quiet install
 # An interrupted reinstall after a repository change: files not yet copied
 # still hold the earlier copy, and uninstall still treats them as installed.
 quiet install
-echo "newer line" >> "$copy/opencode/agents/workflow-builder.md"
+echo "newer line" >> "$copy/opencode/agents/coding-builder.md"
 chmod 500 "$cfg/agents"
 check "reinstall exits 1 when it cannot copy into agents/" fails install
 chmod 755 "$cfg/agents"
-echo partial > "$cfg/agents/workflow-builder.md.harness-tmp"
+echo partial > "$cfg/agents/coding-builder.md.harness-tmp"
 check "uninstall after the interrupted reinstall succeeds" quiet uninstall
 check "  every installed file is gone" none_installed
-check "  the leftover temporary file is gone" test ! -e "$cfg/agents/workflow-builder.md.harness-tmp"
+check "  the leftover temporary file is gone" test ! -e "$cfg/agents/coding-builder.md.harness-tmp"
 check "  the list is gone" test ! -e "$list"
 quiet install
 
@@ -160,20 +160,20 @@ cp "$copy/opencode/AGENTS.md" "$cfg/AGENTS.md"
 
 # The repository changed after the install (git pull without reinstall):
 # uninstall compares with the installed digest, not with the repository.
-echo "newer line" >> "$copy/opencode/agents/workflow-planner.md"
+echo "newer line" >> "$copy/opencode/agents/coding-planner.md"
 # Scenario: uninstallation/uninstall/e2e/positive
 check "uninstall succeeds when the repository changed after the install" quiet uninstall
 check "  every installed file is gone" none_installed
 quiet install
 
 # Negative: an installed file was edited; uninstall keeps it.
-echo edited >> "$cfg/agents/workflow-builder.md"
+echo edited >> "$cfg/agents/coding-builder.md"
 # Scenario: uninstallation/uninstall/e2e/negative
 check "uninstall exits 1 when an installed file was edited" fails uninstall
-check "  and keeps the edited file" test -e "$cfg/agents/workflow-builder.md"
-check "  and preserves unedited files too" test -e "$cfg/agents/workflow-planner.md"
+check "  and keeps the edited file" test -e "$cfg/agents/coding-builder.md"
+check "  and preserves unedited files too" test -e "$cfg/agents/coding-planner.md"
 check "  and keeps the list" test -e "$list"
-rm "$cfg/agents/workflow-builder.md"
+rm "$cfg/agents/coding-builder.md"
 
 # A first install interrupted before its list was renamed.
 mkdir -p "$work/fresh/opencode"
@@ -196,7 +196,7 @@ check "  the files land in the intended directory" test -f "$work/cd/cfg/opencod
 
 # Uninstall after a clean install, with temporary files left by an interrupted install.
 quiet install
-echo partial > "$cfg/agents/workflow-planner.md.harness-tmp"
+echo partial > "$cfg/agents/coding-planner.md.harness-tmp"
 echo partial > "$list.harness-tmp"
 # Scenario: uninstallation/uninstall/e2e/positive
 check "uninstall succeeds" quiet uninstall

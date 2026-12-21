@@ -26,7 +26,7 @@ from typing import cast
 from tests.fixtures.retrospective import make_source
 
 REPO = Path(__file__).resolve().parents[2]
-SCRIPT = REPO / "opencode/skills/workflow-retrospective/scripts/snapshot.py"
+SCRIPT = REPO / "opencode/skills/coding-retrospective/scripts/snapshot.py"
 SUMMARY = re.compile(r"^snapshot .*: [0-9]+ sessions, [0-9]+ messages, [0-9]+ parts$")
 NOW = "2025-12-18T00:00:00+00:00"
 SECRET_TEXT = f"Always run from {make_source.HOME}/Dev."
@@ -191,7 +191,7 @@ class SnapshotCommandTests(unittest.TestCase):
                                             "status": "completed",
                                             "path": (
                                                 "/repo/opencode/skills"
-                                                "/workflow-diagrams/SKILL.md"
+                                                "/coding-diagrams/SKILL.md"
                                             ),
                                         },
                                         "time": created,

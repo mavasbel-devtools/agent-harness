@@ -26,10 +26,10 @@ if TYPE_CHECKING:
 T = TypeVar("T")
 REPOSITORY = Path(__file__).resolve().parents[2]
 ROOT = Path("/repo")
-DIAGRAMS = "skills/workflow-diagrams/assets/templates/designs/diagrams"
+DIAGRAMS = "skills/coding-diagrams/assets/templates/designs/diagrams"
 LIBRARY = ROOT / "opencode" / DIAGRAMS
 SCRATCH = Path("/scratch")
-sys.path.insert(0, str(REPOSITORY / "opencode/skills/workflow-diagrams/scripts"))
+sys.path.insert(0, str(REPOSITORY / "opencode/skills/coding-diagrams/scripts"))
 import box_check  # noqa: E402 - the script directory is not a package
 
 SELF_TEST_OK = [
@@ -119,7 +119,7 @@ class TemplateContractsComponentTests(unittest.TestCase):
 
         Scenario: template-contracts/validate-library/component/negative
         """
-        removed = ROOT / "opencode/skills/workflow-planning/assets/templates"
+        removed = ROOT / "opencode/skills/coding-planning/assets/templates"
         removed /= "plans/selection-matrix.md"
         self.fs.unlink(removed)
         status = self.run_main(RecordingCounter())

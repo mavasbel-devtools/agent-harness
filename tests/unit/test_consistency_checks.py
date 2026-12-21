@@ -35,10 +35,10 @@ def equal(case: unittest.TestCase, actual: T, expected: T) -> None:
 
 
 AGENTS = "opencode/AGENTS.md"
-SKILL = "opencode/skills/workflow-x/SKILL.md"
-PLANNING = "opencode/skills/workflow-planning"
-FOUNDATION = "opencode/skills/workflow-foundation"
-QUALITY = "opencode/skills/workflow-quality"
+SKILL = "opencode/skills/coding-x/SKILL.md"
+PLANNING = "opencode/skills/coding-planning"
+FOUNDATION = "opencode/skills/coding-foundation"
+QUALITY = "opencode/skills/coding-quality"
 
 
 def corpus(
@@ -59,8 +59,8 @@ REFERENCES_BASE = {
     SKILL: "## Steps\n",
 }
 REFERENCES_GOOD = (
-    'See `p.md` "Order of work", skill `workflow-x` "Steps",\n'
-    '`workflow-x` "Steps", `README.md` "Usage", `--flag` "value",\n'
+    'See `p.md` "Order of work", skill `coding-x` "Steps",\n'
+    '`coding-x` "Steps", `README.md` "Usage", `--flag` "value",\n'
     '`AGENTS.md` section **Documents**, section "Usage", section 8.4 Diagrams.\n'
     "```\n"
     'section "Fenced" and section 99\n'
@@ -68,7 +68,7 @@ REFERENCES_GOOD = (
     "## Usage\n"
 )
 REFERENCES_BAD = (
-    'See `p.md` "Nope", skill `workflow-y` "Steps", `missing.md` "X".\n'
+    'See `p.md` "Nope", skill `coding-y` "Steps", `missing.md` "X".\n'
     'Also section "Absent" and `AGENTS.md` section **Documents: diagrams**.\n'
     "Also section 12 and rule 8.9.\n"
 )
@@ -181,15 +181,15 @@ MATRIX_PATHS = (
 MATRIX_GOOD = (
     "| Skill | Artifacts |\n"
     "|---|---|\n"
-    "| `workflow-planning` | `assets/templates/plans/delivery-plan.md` |\n"
+    "| `coding-planning` | `assets/templates/plans/delivery-plan.md` |\n"
     "\n"
     "| Evidence | Skill | Required artifacts | Required scenarios | Notes |\n"
     "|---|---|---|---|---|\n"
-    "| Code | `workflow-foundation`, `workflow-quality` | "
-    "`assets/templates/a.md`, `workflow-quality/assets/templates/b.md` | — | x |\n"
-    "| Plan | `workflow-planning` | `{p}` `assets/templates/plans/delivery-plan.md` "
+    "| Code | `coding-foundation`, `coding-quality` | "
+    "`assets/templates/a.md`, `coding-quality/assets/templates/b.md` | — | x |\n"
+    "| Plan | `coding-planning` | `{p}` `assets/templates/plans/delivery-plan.md` "
     "| - | |\n"
-    "| Short | `workflow-planning` |\n"
+    "| Short | `coding-planning` |\n"
     "\n"
     "| Candidate | Artifacts |\n"
     "|---|---|\n"
@@ -198,10 +198,10 @@ MATRIX_GOOD = (
 MATRIX_BAD = (
     "| Evidence | Skill | Required artifacts | Required scenarios |\n"
     "|---|---|---|---|\n"
-    "| Code | `workflow-foundation` | product tree | `assets/templates/zzz.md` |\n"
-    "| Other | `workflow-quality` | `assets/templates/a.md` |\n"
-    "| Prefixed | `workflow-quality` | `workflow-quality/assets/templates/none.md` "
-    "| `workflow-foundation/assets/templates/a.md` |\n"
+    "| Code | `coding-foundation` | product tree | `assets/templates/zzz.md` |\n"
+    "| Other | `coding-quality` | `assets/templates/a.md` |\n"
+    "| Prefixed | `coding-quality` | `coding-quality/assets/templates/none.md` "
+    "| `coding-foundation/assets/templates/a.md` |\n"
 )
 
 SKELETON_MESSAGE = (
@@ -247,7 +247,7 @@ NEGATIVE: dict[str, tuple[Check, Corpus, list[str]]] = {
             "(a) README.md:1: \"Nope\" is no heading of ['opencode/agents/p.md']",
             (
                 '(a) README.md:1: "Steps" is no heading of '
-                "['opencode/skills/workflow-y/SKILL.md']"
+                "['opencode/skills/coding-y/SKILL.md']"
             ),
             '(a) README.md:1: "X" is no heading of []',
             "(a) README.md:2: \"Absent\" is no heading of ['README.md']",
@@ -364,15 +364,15 @@ NEGATIVE: dict[str, tuple[Check, Corpus, list[str]]] = {
             f"(j) {MATRIX}:3: `assets/templates/zzz.md` exists under no skill",
             (
                 f"(j) {MATRIX}:4: `assets/templates/a.md` belongs to "
-                "['workflow-foundation'], not ['workflow-quality']"
+                "['coding-foundation'], not ['coding-quality']"
             ),
             (
-                f"(j) {MATRIX}:5: `workflow-quality/assets/templates/none.md` exists "
+                f"(j) {MATRIX}:5: `coding-quality/assets/templates/none.md` exists "
                 "under no skill"
             ),
             (
-                f"(j) {MATRIX}:5: `workflow-foundation/assets/templates/a.md` "
-                "belongs to ['workflow-foundation'], not ['workflow-quality']"
+                f"(j) {MATRIX}:5: `coding-foundation/assets/templates/a.md` "
+                "belongs to ['coding-foundation'], not ['coding-quality']"
             ),
         ],
     ),

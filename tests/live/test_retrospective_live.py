@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import cast
 
 REPO = Path(__file__).resolve().parents[2]
-SCRIPT = REPO / "opencode/skills/workflow-retrospective/scripts/snapshot.py"
+SCRIPT = REPO / "opencode/skills/coding-retrospective/scripts/snapshot.py"
 LIVE = Path(
     "/private/var/folders/_m/jyv5nmsn4y305mjjcm_4fq240000gn/T/opencode/"
     "ses_d96dccc4effe3mqMtuAOzCRoFM/2026-12-16-21-35-harness-retrospective/live"

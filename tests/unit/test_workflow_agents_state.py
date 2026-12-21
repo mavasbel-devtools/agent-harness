@@ -176,7 +176,7 @@ class OwnershipTests(Case):
                     {
                         "path": ["default_agent"],
                         "original": None,
-                        "installed": '"workflow-planner"',
+                        "installed": '"coding-planner"',
                     },
                     {
                         "path": ["agents", "plan", "disabled"],
@@ -220,7 +220,7 @@ class OwnershipTests(Case):
     def test_released_fields_disable_exact_original_shortcut(self) -> None:
         """Released paths force field-by-field restoration."""
         current = (
-            '{"default_agent":"workflow-planner",'
+            '{"default_agent":"coding-planner",'
             '"agents":{"plan":{"custom":1},"build":{}}}'
         )
         original = '{"agents":{"plan":{"disabled":true},"build":{"disabled":true}}}'
@@ -400,7 +400,7 @@ class StateRuleTests(Case):
                 {
                     "path": "default_agent",
                     "original": None,
-                    "installed": '"workflow-planner"',
+                    "installed": '"coding-planner"',
                 },
                 state_invalid,
             ),

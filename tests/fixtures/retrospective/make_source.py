@@ -35,9 +35,9 @@ AWS_KEY = "AKIAIOSFODNN7EXAMPLE"
 INSTRUCTION_HASH = "f" * 64
 # The designed artifact rows of the fixture, in the order the reader emits them.
 ARTIFACTS: tuple[tuple[str, str], ...] = (
-    ("skill", "workflow-diagrams"),
+    ("skill", "coding-diagrams"),
     ("template", "designs/diagrams/context.drawio"),
-    ("profile", "workflow-planner"),
+    ("profile", "coding-planner"),
 )
 UNRELATED_PATH = "/scratch/notes.md"
 MALFORMED_MESSAGE = "msg_new"
@@ -112,7 +112,7 @@ OLD_MESSAGE: dict[str, object] = {
             "state": {
                 "status": "completed",
                 "input": {
-                    "path": ("/repo/opencode/skills/workflow-retrospective/SKILL.md")
+                    "path": ("/repo/opencode/skills/coding-retrospective/SKILL.md")
                 },
             },
             "time": CREATED,
@@ -141,7 +141,7 @@ SKILL_PART: dict[str, object] = {
     "tool": "read",
     "state": {
         "status": "completed",
-        "input": {"path": "/repo/opencode/skills/workflow-diagrams/SKILL.md"},
+        "input": {"path": "/repo/opencode/skills/coding-diagrams/SKILL.md"},
     },
 }
 TEMPLATE_PART: dict[str, object] = {
@@ -151,7 +151,7 @@ TEMPLATE_PART: dict[str, object] = {
         "status": "completed",
         "input": {
             "path": (
-                "/repo/opencode/skills/workflow-diagrams"
+                "/repo/opencode/skills/coding-diagrams"
                 "/assets/templates/designs/diagrams/context.drawio"
             )
         },
@@ -162,7 +162,7 @@ PROFILE_PART: dict[str, object] = {
     "tool": "read",
     "state": {
         "status": "completed",
-        "input": {"path": "/repo/opencode/agents/workflow-planner.md"},
+        "input": {"path": "/repo/opencode/agents/coding-planner.md"},
     },
 }
 UNRELATED_PART: dict[str, object] = {

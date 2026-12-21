@@ -13,8 +13,8 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SCRIPT = REPO / "opencode/skills/workflow-diagrams/scripts/box_check.py"
-LIBRARY = REPO / "opencode/skills/workflow-diagrams/assets/templates/designs/diagrams"
+SCRIPT = REPO / "opencode/skills/coding-diagrams/scripts/box_check.py"
+LIBRARY = REPO / "opencode/skills/coding-diagrams/assets/templates/designs/diagrams"
 LAYER = '<mxCell id="0"/><mxCell id="1" parent="0"/>'
 
 

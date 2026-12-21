@@ -202,7 +202,7 @@ class FullInstallerDependenciesTest(unittest.TestCase):
         ]
         self.assertEqual(installed_list.read_text().splitlines(), expected_list)
         settings = fixture_jsonc(self.document)
-        self.assertEqual(field(settings, "default_agent"), "workflow-planner")
+        self.assertEqual(field(settings, "default_agent"), "coding-planner")
         for name in ("plan", "build"):
             self.assertIs(field(settings, "agents", name, "disabled"), DISABLED)
         drawio = field(settings, "mcp", "servers", "drawio")
@@ -296,9 +296,9 @@ class FullInstallerDependenciesTest(unittest.TestCase):
         self.assertEqual(installed_list.read_text().splitlines(), expected_list)
 
         installed_config = self.document.read_bytes()
-        self.assertEqual(self.document.read_text().count('"workflow-planner"'), 1)
+        self.assertEqual(self.document.read_text().count('"coding-planner"'), 1)
         self.document.write_bytes(
-            installed_config.replace(b'"workflow-planner"', b'"user-agent"', 1)
+            installed_config.replace(b'"coding-planner"', b'"user-agent"', 1)
         )
         changed_config = (inventory(self.config), inventory(self.skill.parent))
         self.run_command(uninstall, expected=1)

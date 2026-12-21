@@ -197,7 +197,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
             "",
             ".",
             "../outside",
-            "skills/workflow-data/../outside",
+            "skills/coding-data/../outside",
             "a//b",
             str(outside),
         ):
@@ -212,9 +212,9 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         """Malformed legacy rows are ignored and cannot adopt foreign roots."""
         checksum = hashlib.sha256(b"original").hexdigest()
         self.marker.write_text(
-            "no separator\nshort  skills/workflow-data/file\n"
+            "no separator\nshort  skills/coding-data/file\n"
             + "G" * 64
-            + "  skills/workflow-data/file\n"
+            + "  skills/coding-data/file\n"
             + checksum
             + "  \n"
             + checksum
@@ -225,7 +225,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         )
         before = self.marker.read_bytes()
         self.assertEqual(self.run_helper().returncode, 0)
-        (self.target / "skills/workflow-data").mkdir(parents=True)
+        (self.target / "skills/coding-data").mkdir(parents=True)
         self.assert_failure(self.run_helper())
         self.assertEqual(self.marker.read_bytes(), before)
 
@@ -244,10 +244,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
     def test_unreadable_reserved_and_retired_trees_fail_before_mutation(self) -> None:
         """Real traversal denial must not turn hidden foreign files into emptiness."""
-        self.put(self.source, "skills/workflow-data/assets/form.md")
+        self.put(self.source, "skills/coding-data/assets/form.md")
         for root in (
-            "skills/workflow-quality",
-            "skills/workflow-planning",
+            "skills/coding-quality",
+            "skills/coding-planning",
             "templates",
         ):
             with self.subTest(root=root):
@@ -263,7 +263,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
                         list(directory.iterdir())
                     self.assert_failure(self.run_helper())
                     self.assert_failure(self.run_helper("reserve"))
-                    self.assertFalse((self.target / "skills/workflow-data").exists())
+                    self.assertFalse((self.target / "skills/coding-data").exists())
                 finally:
                     directory.chmod(0o700)
                 self.assertEqual(owned.read_bytes(), b"original")
@@ -275,7 +275,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
     def test_unowned_roots_and_unsafe_skills_parent_are_preserved(self) -> None:
         """Skill roots reject foreign directories/files/symlinks."""
-        for name in ("skills/workflow-data", "skills/workflow-planning"):
+        for name in ("skills/coding-data", "skills/coding-planning"):
             with self.subTest(name=name):
                 root = self.target / name
                 root.parent.mkdir(exist_ok=True)
@@ -299,7 +299,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/check-ownership/e2e/negative
         """
-        name = "skills/workflow-data/nested/module.py"
+        name = "skills/coding-data/nested/module.py"
         path = self.put(self.target, name)
         self.own(name)
         self.own(name, b"new")
@@ -309,7 +309,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         path.write_bytes(b"edited")
         self.assert_failure(self.run_helper())
         path.write_bytes(b"original")
-        unknown = self.put(self.target, "skills/workflow-data/unknown", b"foreign")
+        unknown = self.put(self.target, "skills/coding-data/unknown", b"foreign")
         self.assert_failure(self.run_helper())
         unknown.unlink()
         unknown.mkdir()
@@ -371,10 +371,10 @@ class FrameworkAssetsCliTests(unittest.TestCase):
         Scenario: skill-asset-guard/reserve-directories/e2e/positive
         Scenario: skill-asset-guard/publish-skill-file/e2e/positive
         """
-        name = "skills/workflow-planning/assets/form.md"
+        name = "skills/coding-planning/assets/form.md"
         source = self.put(self.source, name)
         self.assertEqual(self.run_helper("reserve").returncode, 0)
-        self.assertTrue((self.target / "skills/workflow-planning/assets").is_dir())
+        self.assertTrue((self.target / "skills/coding-planning/assets").is_dir())
         self.own(name)
         self.assertEqual(self.run_helper("reserve").returncode, 0)
         self.assertEqual(self.run_helper("copy", name).returncode, 0)
@@ -394,7 +394,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/publish-skill-file/e2e/negative
         """
-        name = "skills/workflow-data/module.py"
+        name = "skills/coding-data/module.py"
         self.put(self.source, name)
         destination = self.put(self.target, name, b"user edit")
         self.own(name)
@@ -419,7 +419,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/publish-skill-file/e2e/negative
         """
-        name = "skills/workflow-data/module.py"
+        name = "skills/coding-data/module.py"
         self.put(self.source, name, b"more than one byte")
         result = self.run_helper("copy", name, limited=True)
         self.assert_failure(result)
@@ -433,7 +433,7 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/publish-skill-file/e2e/negative
         """
-        name = "skills/workflow-data/module.py"
+        name = "skills/coding-data/module.py"
         source = self.source / name
         source.parent.mkdir(parents=True)
         os.mkfifo(source)
@@ -508,9 +508,9 @@ class FrameworkAssetsCliTests(unittest.TestCase):
 
         Scenario: skill-asset-guard/reserve-directories/e2e/negative
         """
-        self.put(self.source, "skills/workflow-data/module.py", b"new release")
-        owned = self.put(self.target, "skills/workflow-data/module.py")
-        self.own("skills/workflow-data/module.py")
+        self.put(self.source, "skills/coding-data/module.py", b"new release")
+        owned = self.put(self.target, "skills/coding-data/module.py")
+        self.own("skills/coding-data/module.py")
         retired = self.put(self.target, "templates/retired.md")
         self.own("templates/retired.md")
         admitted = owned.parent

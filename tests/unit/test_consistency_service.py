@@ -19,7 +19,7 @@ def equal(case: unittest.TestCase, actual: T, expected: T) -> None:
 
 
 ROOT = Path("/repo")
-MATRIX = "opencode/skills/workflow-planning/assets/templates/plans/selection-matrix.md"
+MATRIX = "opencode/skills/coding-planning/assets/templates/plans/selection-matrix.md"
 
 
 class FakeRepository:

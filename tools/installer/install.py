@@ -48,7 +48,7 @@ from tools.installer.paths import (
     skill_directory,
 )
 
-GUARDED_PREFIX = "skills/workflow-"
+GUARDED_PREFIX = "skills/coding-"
 
 
 class _Run:

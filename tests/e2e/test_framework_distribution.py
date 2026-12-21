@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMES = {
-    "workflow-" + name
+    "coding-" + name
     for name in (
         "planning",
         "foundation",
@@ -102,7 +102,7 @@ class FrameworkDistributionTests(unittest.TestCase):
         """
         source = self.repo / "opencode"
         self.assertFalse((source / "templates").exists())
-        actual = {p.name for p in (source / "skills").glob("workflow-*")}
+        actual = {p.name for p in (source / "skills").glob("coding-*")}
         self.assertEqual(actual, NAMES)
         self.install()
         self.install()
@@ -115,7 +115,7 @@ class FrameworkDistributionTests(unittest.TestCase):
         self.assertFalse((self.config / "workflow").exists())
         self.assertFalse((self.config / "validation").exists())
         self.assertEqual(self.run_script("uninstall.sh").returncode, 0)
-        self.assertFalse(any((self.config / "skills").glob("workflow-*")))
+        self.assertFalse(any((self.config / "skills").glob("coding-*")))
         self.assertEqual((self.config / "opencode.jsonc").read_bytes(), self.original)
 
     def test_old_main_template_migrates_without_duplicate_store(self) -> None:
@@ -129,12 +129,12 @@ class FrameworkDistributionTests(unittest.TestCase):
         self.assertFalse((self.config / "templates").exists())
         copies = sorted(
             (self.config / "skills").glob(
-                "workflow-*/assets/templates/plans/delivery-plan.md"
+                "coding-*/assets/templates/plans/delivery-plan.md"
             )
         )
         expected: list[Path] = [
             self.config
-            / "skills/workflow-planning/assets/templates/plans/delivery-plan.md"
+            / "skills/coding-planning/assets/templates/plans/delivery-plan.md"
         ]
         self.assertEqual(copies, expected)
 
@@ -161,7 +161,7 @@ class FrameworkDistributionTests(unittest.TestCase):
 
     def test_foreign_reserved_package_blocks_and_preserves_user_data(self) -> None:
         """Protect a foreign reserved package before installation."""
-        foreign = self.config / "skills/workflow-planning/SKILL.md"
+        foreign = self.config / "skills/coding-planning/SKILL.md"
         foreign.parent.mkdir(parents=True)
         foreign.write_bytes(b"user skill")
         self.assertEqual(self.run_script(assets=False).returncode, 1)
@@ -186,7 +186,7 @@ class FrameworkDistributionTests(unittest.TestCase):
     ) -> None:
         """Keep unrelated installed rules intact when an owned skill changed."""
         self.install()
-        foreign = self.config / "skills/workflow-quality/SKILL.md"
+        foreign = self.config / "skills/coding-quality/SKILL.md"
         foreign.write_bytes(foreign.read_bytes() + b"\nuser edit\n")
         rules = self.config / "AGENTS.md"
         original_rules = rules.read_bytes()
@@ -199,12 +199,12 @@ class FrameworkDistributionTests(unittest.TestCase):
     def test_interrupted_marker_with_missing_owned_file_retries(self) -> None:
         """Recover a missing marker-owned file through reinstall."""
         self.install()
-        path = self.config / "skills/workflow-planning/SKILL.md"
+        path = self.config / "skills/coding-planning/SKILL.md"
         path.unlink()
         self.install()
         self.assertEqual(
             path.read_bytes(),
-            (self.repo / "opencode/skills/workflow-planning/SKILL.md").read_bytes(),
+            (self.repo / "opencode/skills/coding-planning/SKILL.md").read_bytes(),
         )
         self.assertEqual(self.run_script("uninstall.sh").returncode, 0)
 
