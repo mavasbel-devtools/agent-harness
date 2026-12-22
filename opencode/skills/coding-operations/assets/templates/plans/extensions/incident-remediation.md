@@ -1,5 +1,7 @@
 # Incident remediation plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select when implementing corrective or preventive actions from an evidenced incident. Link the incident/postmortem timeline, affected scope, causal evidence and any emergency authorization; this plan does not invent root cause.
 
 ## Incident-action closure

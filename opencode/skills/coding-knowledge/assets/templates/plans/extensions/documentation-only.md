@@ -1,5 +1,7 @@
 # Documentation-only plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select when deliverables change documentation without runtime behavior. Record why code test, coverage and mutation gates are meaningless; executable examples and diagram validation remain applicable.
 
 ## Accuracy ledger

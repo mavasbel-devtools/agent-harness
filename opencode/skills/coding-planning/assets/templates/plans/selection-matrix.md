@@ -14,6 +14,7 @@ This table is the only selection authority.
 4. Rule `required` means the template is needed. Rule `at least one of: {group}` means at least one row of that group, for that evidence, is needed.
 5. Every skill uses `coding-diagrams` for the diagrams its templates require. Each template's own "Required diagrams" section is the authority for its diagrams.
 6. Complete all selected decisions, evidence, positive and negative scenarios and binary gates before builder handoff.
+7. A plan is composed of ordered stages 1 through N; each stage is a complete working increment that can be tested on its own and contains one or more steps, and a plan has at most seven stages. Selected skills and templates apply inside those stages and steps and add no separate stage of their own.
 
 ## Always
 
@@ -21,10 +22,9 @@ This table is the only selection authority.
 |---|---|
 | `coding-planning` | `assets/templates/plans/delivery-plan.md` |
 | `coding-planning` | `assets/templates/plans/selection-matrix.md` |
-| `coding-planning` | `assets/templates/plans/controls/baseline.md` |
+| `coding-planning` | `assets/templates/plans/controls/start.md` |
 | `coding-planning` | `assets/templates/plans/controls/review-rounds.md` |
-| `coding-planning` | `assets/templates/plans/controls/residue.md` |
-| `coding-planning` | `assets/templates/plans/controls/session-close.md` |
+| `coding-planning` | `assets/templates/plans/controls/closure.md` |
 
 ## Evidence-to-artifact map
 
@@ -32,34 +32,16 @@ This table is the only selection authority.
 |---|---|---|---|
 | Any code change | `coding-foundation` | `assets/templates/designs/documents/foundation/product-tree.md` | required |
 | Any code change | `coding-foundation` | `assets/templates/designs/documents/foundation/architecture-tree.md` | required |
-| Any code change | `coding-foundation` | `assets/templates/designs/documents/foundation/code-change.md` | required |
-| Any code change | `coding-foundation` | `assets/templates/designs/documents/foundation/component-design.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/documents/foundation/quality-scenarios.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/documents/quality/test-strategy.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/documents/quality/test-matrix.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/documents/quality/e2e-test-design.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/documents/quality/mutation-testing.md` | required |
-| Any code change | `coding-planning` | `assets/templates/plans/controls/worktree.md` | required |
-| Any code change | `coding-planning` | `assets/templates/plans/controls/test-and-quality-gates.md` | required |
-| Any code change | `coding-planning` | `assets/templates/plans/controls/e2e-gate.md` | required |
-| Any code change | `coding-planning` | `assets/templates/plans/controls/mutation-gate.md` | required |
-| Any code change | `coding-planning` | `assets/templates/plans/controls/integration.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/tiers/unit-test-cases.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/tiers/component-test-cases.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/tiers/live-test-cases.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/tiers/e2e-use-case.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/tiers/e2e-negative-cases.md` | required |
+| Any code change | `coding-foundation` | `assets/templates/designs/documents/foundation/implementation-design.md` | required |
+| Any code change | `coding-quality` | `assets/templates/designs/documents/quality/quality-design.md` | required |
+| Any code change | `coding-planning` | `assets/templates/plans/controls/verification-gates.md` | required |
+| Any code change | `coding-quality` | `assets/templates/designs/scenarios/tiers/tier-test-cases.md` | required |
 | Any code change | `coding-quality` | `assets/templates/designs/scenarios/quality/mutation-killing-cases.md` | required |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/functional/feature.md` | at least one of: specification |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/functional/scenario-outline.md` | at least one of: specification |
-| Any code change | `coding-quality` | `assets/templates/designs/scenarios/operations/table-driven-cases.md` | at least one of: specification |
+| Any code change | `coding-quality` | `assets/templates/designs/scenarios/functional/scenario-specification.md` | at least one of: specification |
 | New or changed user capability | `coding-foundation` | `assets/templates/designs/documents/foundation/product-tree.md` | required |
 | New or changed user capability | `coding-planning` | `assets/templates/plans/extensions/feature-delivery.md` | required |
-| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/tiers/e2e-use-case.md` | required |
-| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/tiers/e2e-negative-cases.md` | required |
-| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/functional/feature.md` | at least one of: specification |
-| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/functional/scenario-outline.md` | at least one of: specification |
-| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/operations/table-driven-cases.md` | at least one of: specification |
+| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/tiers/tier-test-cases.md` | required |
+| New or changed user capability | `coding-quality` | `assets/templates/designs/scenarios/functional/scenario-specification.md` | at least one of: specification |
 | Change to an approved plan | `coding-planning` | `assets/templates/plans/controls/plan-change.md` | required |
 | Exposure or rollout change | `coding-planning` | `assets/templates/plans/controls/rollout-and-rollback.md` | required |
 | External HTTP API | `coding-interfaces` | `assets/templates/designs/documents/api/http-api.openapi.yaml` | required |
@@ -73,8 +55,7 @@ This table is the only selection authority.
 | GraphQL schema | `coding-interfaces` | `assets/templates/designs/documents/api/graphql-schema.graphql` | required |
 | GraphQL schema | `coding-interfaces` | `assets/templates/plans/extensions/api-change.md` | required |
 | GraphQL schema | `coding-interfaces` | `assets/templates/designs/scenarios/contracts/graphql-conformance-cases.md` | required |
-| CLI or file interface | `coding-interfaces` | `assets/templates/designs/documents/api/cli-contract.md` | at least one of: CLI or file contract |
-| CLI or file interface | `coding-interfaces` | `assets/templates/designs/documents/api/file-format-contract.md` | at least one of: CLI or file contract |
+| CLI or file interface | `coding-interfaces` | `assets/templates/designs/documents/api/cli-or-file-contract.md` | at least one of: CLI or file contract |
 | CLI or file interface | `coding-interfaces` | `assets/templates/plans/extensions/api-change.md` | required |
 | CLI or file interface | `coding-interfaces` | `assets/templates/designs/scenarios/contracts/contract-test-cases.md` | required |
 | Internal port | `coding-interfaces` | `assets/templates/designs/documents/foundation/interface-contract.md` | required |
@@ -88,29 +69,27 @@ This table is the only selection authority.
 | Existing data transition | `coding-data` | `assets/templates/plans/extensions/data-migration.md` | required |
 | Existing data transition | `coding-data` | `assets/templates/designs/scenarios/data/migration-cases.md` | required |
 | Existing data transition | `coding-data` | `assets/templates/designs/scenarios/data/data-integrity-cases.md` | required |
-| Security boundary or remediation | `coding-security` | `assets/templates/designs/documents/governance/security.md` | required |
-| Security boundary or remediation | `coding-security` | `assets/templates/plans/extensions/security-remediation.md` | required |
-| Security boundary or remediation | `coding-security` | `assets/templates/designs/scenarios/trust/security-abuse-cases.md` | required |
-| Personal data | `coding-privacy` | `assets/templates/designs/documents/governance/privacy.md` | required |
-| Personal data | `coding-privacy` | `assets/templates/plans/extensions/privacy-change.md` | required |
+| Security boundary or remediation | `coding-trust` | `assets/templates/designs/documents/governance/security.md` | required |
+| Security boundary or remediation | `coding-trust` | `assets/templates/plans/extensions/security-remediation.md` | required |
+| Security boundary or remediation | `coding-trust` | `assets/templates/designs/scenarios/trust/security-abuse-cases.md` | required |
+| Personal data | `coding-trust` | `assets/templates/designs/documents/governance/privacy.md` | required |
+| Personal data | `coding-trust` | `assets/templates/plans/extensions/privacy-change.md` | required |
 | Personal data | `coding-data` | `assets/templates/designs/documents/foundation/data-lifecycle.md` | required |
-| Personal data | `coding-privacy` | `assets/templates/designs/scenarios/trust/privacy-cases.md` | required |
+| Personal data | `coding-trust` | `assets/templates/designs/scenarios/trust/privacy-cases.md` | required |
 | UI interaction | `coding-experience` | `assets/templates/designs/documents/experience/ui-ux-design.md` | required |
 | UI interaction | `coding-experience` | `assets/templates/designs/documents/experience/design-system.md` | required |
 | UI interaction | `coding-experience` | `assets/templates/designs/documents/experience/accessibility.md` | required |
 | UI interaction | `coding-experience` | `assets/templates/plans/extensions/ui-ux-delivery.md` | required |
-| UI interaction | `coding-experience` | `assets/templates/designs/documents/experience/screen-spec.md` | at least one of: screen or component |
-| UI interaction | `coding-experience` | `assets/templates/designs/documents/experience/component-spec.md` | at least one of: screen or component |
+| UI interaction | `coding-experience` | `assets/templates/designs/documents/experience/ui-specification.md` | at least one of: screen or component |
 | UI interaction | `coding-experience` | `assets/templates/designs/scenarios/experience/ui-interaction-cases.md` | required |
 | UI interaction | `coding-experience` | `assets/templates/designs/scenarios/experience/accessibility-cases.md` | required |
 | UI interaction | `coding-experience` | `assets/templates/designs/scenarios/experience/visual-regression-cases.md` | required |
-| Reusable UI component | `coding-experience` | `assets/templates/designs/documents/experience/component-spec.md` | required |
+| Reusable UI component | `coding-experience` | `assets/templates/designs/documents/experience/ui-specification.md` | required |
 | Reusable UI component | `coding-experience` | `assets/templates/designs/scenarios/experience/ui-interaction-cases.md` | required |
 | Reusable UI component | `coding-experience` | `assets/templates/designs/scenarios/experience/accessibility-cases.md` | required |
 | Interface copy | `coding-experience` | `assets/templates/designs/documents/experience/content-design.md` | required |
 | Interface copy | `coding-experience` | `assets/templates/designs/scenarios/experience/accessibility-cases.md` | required |
-| Visual change | `coding-experience` | `assets/templates/designs/documents/experience/screen-spec.md` | at least one of: screen or component |
-| Visual change | `coding-experience` | `assets/templates/designs/documents/experience/component-spec.md` | at least one of: screen or component |
+| Visual change | `coding-experience` | `assets/templates/designs/documents/experience/ui-specification.md` | at least one of: screen or component |
 | Visual change | `coding-experience` | `assets/templates/designs/scenarios/experience/visual-regression-cases.md` | required |
 | Design tokens | `coding-experience` | `assets/templates/designs/documents/experience/design-system.md` | required |
 | Design tokens | `coding-experience` | `assets/templates/designs/scenarios/experience/visual-regression-cases.md` | required |
@@ -128,24 +107,22 @@ This table is the only selection authority.
 | Release | `coding-operations` | `assets/templates/designs/documents/operations/release-notes.md` | required |
 | Release | `coding-planning` | `assets/templates/plans/controls/rollout-and-rollback.md` | required |
 | Release | `coding-operations` | `assets/templates/designs/scenarios/operations/incident-drill-cases.md` | required |
-| Incident | `coding-operations` | `assets/templates/designs/documents/operations/incident-postmortem.md` | required |
+| Incident | `coding-operations` | `assets/templates/designs/documents/operations/root-cause-analysis.md` | required |
 | Incident | `coding-operations` | `assets/templates/plans/extensions/incident-remediation.md` | required |
 | Incident | `coding-operations` | `assets/templates/designs/scenarios/operations/incident-drill-cases.md` | required |
-| Defect root cause | `coding-operations` | `assets/templates/designs/documents/operations/issue-root-cause.md` | required |
-| Dependency version change | `coding-upgrades` | `assets/templates/plans/extensions/dependency-upgrade.md` | required |
-| Capability retirement | `coding-upgrades` | `assets/templates/plans/extensions/deprecation-removal.md` | required |
+| Defect root cause | `coding-operations` | `assets/templates/designs/documents/operations/root-cause-analysis.md` | required |
+| Dependency version change | `coding-operations` | `assets/templates/plans/extensions/upgrade-or-retirement.md` | required |
+| Capability retirement | `coding-operations` | `assets/templates/plans/extensions/upgrade-or-retirement.md` | required |
 | Hypothesis or feasibility | `coding-knowledge` | `assets/templates/designs/documents/knowledge/research.md` | required |
 | Hypothesis or feasibility | `coding-knowledge` | `assets/templates/plans/extensions/research-prototype.md` | required |
-| Architecture decision | `coding-decisions` | `assets/templates/designs/documents/governance/adr.md` | required |
-| Proposal needing review | `coding-decisions` | `assets/templates/designs/documents/governance/rfc.md` | required |
+| Architecture decision | `coding-foundation` | `assets/templates/designs/documents/governance/decision-record.md` | required |
+| Proposal needing review | `coding-foundation` | `assets/templates/designs/documents/governance/decision-record.md` | required |
 | Documentation-only change | `coding-knowledge` | `assets/templates/designs/documents/foundation/non-code-design.md` | required |
 | Documentation-only change | `coding-knowledge` | `assets/templates/plans/extensions/documentation-only.md` | required |
-| README, user guide or contributing guide | `coding-knowledge` | `assets/templates/designs/documents/knowledge/readme.md` | at least one of: reader document |
-| README, user guide or contributing guide | `coding-knowledge` | `assets/templates/designs/documents/knowledge/user-guide.md` | at least one of: reader document |
-| README, user guide or contributing guide | `coding-knowledge` | `assets/templates/designs/documents/knowledge/contributing.md` | at least one of: reader document |
+| README, user guide or contributing guide | `coding-knowledge` | `assets/templates/designs/documents/knowledge/reader-document.md` | at least one of: reader document |
 | Captured external reference | `coding-knowledge` | `assets/templates/designs/documents/knowledge/reference-capture.md` | required |
 | Session record | `coding-knowledge` | `assets/templates/designs/documents/knowledge/session-record.md` | required |
-| Harness retrospective | `coding-retrospective` | `assets/templates/designs/documents/knowledge/retrospective-report.md` | required |
+| Harness retrospective | `coding-knowledge` | `assets/templates/designs/documents/knowledge/retrospective-report.md` | required |
 
 Load `ui-ux-pro-max` for UI work, `plannotator` for review rounds and `coding-diagrams` for diagrams. Unknown applicability blocks selection until it is resolved with evidence.
 

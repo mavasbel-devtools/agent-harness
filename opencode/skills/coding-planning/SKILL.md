@@ -37,20 +37,20 @@ The planner and builder profiles own the phase order; `AGENTS.md` owns the unive
 
 ### Plan
 
+A plan is composed of ordered stages 1 through N. Each stage is a complete working increment that can be tested on its own, contains one or more steps, and ends green before the next stage starts. A plan has at most seven stages; when work seems to need more, move shared groundwork into an existing stage. Controls, extensions and skills apply inside those stages and steps; none adds a stage of its own. The **plan** diagram shows every stage in order with its steps and runner.
+
 1. Complete the delivery plan. Every step uses the nine fields of `coding-planner.md` "Step contract" and names real commands with their expected results.
    A placeholder is never a runnable gate. Link domain designs instead of repeating them.
 2. Add the controls and extensions the change needs, each as a named section of the plan:
 
 | Control or extension | When |
 |---|---|
-| [Baseline](assets/templates/plans/controls/baseline.md), [worktree](assets/templates/plans/controls/worktree.md) | Every change: starting state and isolation |
+| [Start: baseline and worktree](assets/templates/plans/controls/start.md) | Every change: starting state and isolation; worktree for code |
 | [Feature delivery](assets/templates/plans/extensions/feature-delivery.md) (extension) | Capability slices |
-| [Test and quality gates](assets/templates/plans/controls/test-and-quality-gates.md) | Code changes; `coding-quality` owns the measurement method |
-| [e2e](assets/templates/plans/controls/e2e-gate.md), [mutation](assets/templates/plans/controls/mutation-gate.md) | Code changes |
+| [Verification gates: test, quality, e2e and mutation](assets/templates/plans/controls/verification-gates.md) | Code changes; `coding-quality` owns the measurement method |
 | [Rollout and rollback](assets/templates/plans/controls/rollout-and-rollback.md) | Exposure changes; it authorizes no production action |
 | [Plan change](assets/templates/plans/controls/plan-change.md) | An approved expectation must change; amend online in the active session |
-| [Integration](assets/templates/plans/controls/integration.md) | Closing every change; main owns integration |
-| [Residue](assets/templates/plans/controls/residue.md), [session close](assets/templates/plans/controls/session-close.md) | Closing every change; main owns deletion and final gates |
+| [Closure: integration, residue and session close](assets/templates/plans/controls/closure.md) | Closing every change; main owns integration, deletion and final gates |
 
 ## Review rounds
 

@@ -203,8 +203,7 @@ class FullInstallerDependenciesTest(unittest.TestCase):
         self.assertEqual(installed_list.read_text().splitlines(), expected_list)
         settings = fixture_jsonc(self.document)
         self.assertEqual(field(settings, "default_agent"), "coding-planner")
-        for name in ("plan", "build"):
-            self.assertIs(field(settings, "agents", name, "disabled"), DISABLED)
+        self.assertNotIn("agents", settings)
         drawio = field(settings, "mcp", "servers", "drawio")
         expected_drawio: dict[str, object] = {
             "type": "local",

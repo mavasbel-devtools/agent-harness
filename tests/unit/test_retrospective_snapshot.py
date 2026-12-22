@@ -1,7 +1,7 @@
 # ruff: noqa: CPY001, PT009, PT027, SLF001, FLY002
 # SLF001: unit tests call the script's own helpers directly. FLY002: tests build
 # equal strings at run time so `is` and `==` can differ.
-"""Unit tests of `opencode/skills/coding-retrospective/scripts/snapshot.py`."""
+"""Unit tests of `opencode/skills/coding-knowledge/scripts/snapshot.py`."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "opencode/skills/coding-retrospective/scripts"
+SCRIPTS = ROOT / "opencode/skills/coding-knowledge/scripts"
 # The script is installed from its skill folder: never write bytecode there.
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SCRIPTS))
@@ -236,8 +236,8 @@ class ClassifyPathTest(unittest.TestCase):
                 snapshot.ArtifactUse("skill", "coding-diagrams"),
             ),
             (
-                "/repo/worktrees/feat/opencode/skills/coding-retrospective/SKILL.md",
-                snapshot.ArtifactUse("skill", "coding-retrospective"),
+                "/repo/worktrees/feat/opencode/skills/coding-knowledge/SKILL.md",
+                snapshot.ArtifactUse("skill", "coding-knowledge"),
             ),
             (
                 "/repo/opencode/skills/coding-planning/assets/templates/plans/plan.md",
@@ -804,7 +804,7 @@ class EdgeBehaviourTest(unittest.TestCase):
         """
         database = connection()
         add_session(database, "s-1", 1000)
-        skill = "/repo/opencode/skills/coding-retrospective/SKILL.md"
+        skill = "/repo/opencode/skills/coding-knowledge/SKILL.md"
         template = "/repo/opencode/skills/coding-diagrams/assets/templates/x.drawio"
         dynamic_tool = "".join(["to", "ol"])
         upload = "".join(["up", "load"])
@@ -890,7 +890,7 @@ class EdgeBehaviourTest(unittest.TestCase):
         ]
         self.assertEqual(result.parts, expected)
         expected_artifacts: list[snapshot.ArtifactRow] = [
-            snapshot.ArtifactRow("s-1", "m_b", "skill", "coding-retrospective")
+            snapshot.ArtifactRow("s-1", "m_b", "skill", "coding-knowledge")
         ]
         self.assertEqual(result.artifacts, expected_artifacts)
 

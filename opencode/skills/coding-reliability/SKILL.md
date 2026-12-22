@@ -24,6 +24,8 @@ Produce a measurable model of faults and workload.
 
 ## Steps
 
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
+
 1. Inspect the workload, objectives, failure modes, baseline reports and drill boundary.
    Unknown capacity or missing telemetry is not a healthy baseline.
 2. For faults, use the [resilience](assets/templates/designs/documents/quality/resilience.md) document, the [fault cases](assets/templates/designs/scenarios/quality/resilience-cases.md)

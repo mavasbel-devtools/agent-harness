@@ -24,13 +24,15 @@ Produce consistent, usable behaviour, proven with real input and assistive-techn
 
 ## Steps
 
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
+
 1. Inspect users, tasks, current screens, token authority, platform, device matrix and existing findings.
    - Load `ui-ux-pro-max` and check each search result against the actual interaction and platform.
    - On an empty or off-topic result retry once; then label the guidance as general and record the gap. Never persist unverified guidance.
 2. Complete the templates the selection table requires for the evidence:
    - UI interaction: the [UI/UX design](assets/templates/designs/documents/experience/ui-ux-design.md), [design system](assets/templates/designs/documents/experience/design-system.md),
      [accessibility](assets/templates/designs/documents/experience/accessibility.md) and [UI delivery](assets/templates/plans/extensions/ui-ux-delivery.md) documents,
-     plus the [screen spec](assets/templates/designs/documents/experience/screen-spec.md) or [component spec](assets/templates/designs/documents/experience/component-spec.md).
+     plus the [screen spec](assets/templates/designs/documents/experience/ui-specification.md) or [component spec](assets/templates/designs/documents/experience/ui-specification.md).
    - Reusable component: the component spec. Design tokens: the design system.
    - Interface copy: the [content design](assets/templates/designs/documents/experience/content-design.md),
      when labels, error language or localization change.

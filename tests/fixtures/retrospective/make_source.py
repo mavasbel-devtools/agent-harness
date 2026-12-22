@@ -111,9 +111,7 @@ OLD_MESSAGE: dict[str, object] = {
             "name": "read",
             "state": {
                 "status": "completed",
-                "input": {
-                    "path": ("/repo/opencode/skills/coding-retrospective/SKILL.md")
-                },
+                "input": {"path": ("/repo/opencode/skills/coding-knowledge/SKILL.md")},
             },
             "time": CREATED,
         },

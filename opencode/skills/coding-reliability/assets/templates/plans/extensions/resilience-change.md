@@ -1,5 +1,7 @@
 # Resilience change plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select when changing failure containment, availability, retry, timeout, failover, backup or recovery behavior. Link resilience scenarios and operational authority before fault injection.
 
 ## Fault-model delta

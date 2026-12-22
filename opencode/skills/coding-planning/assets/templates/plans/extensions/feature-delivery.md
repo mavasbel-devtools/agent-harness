@@ -1,5 +1,7 @@
 # Feature delivery plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select for a new or changed user capability. Require approved product/architecture nodes, interface/data decisions and scenarios before implementation; link these authorities rather than redefining behavior here.
 
 ## Capability delivery

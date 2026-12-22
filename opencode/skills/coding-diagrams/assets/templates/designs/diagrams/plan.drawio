@@ -7,7 +7,7 @@
         <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=20;" value="Plan: {scope}" vertex="1">
           <mxGeometry height="40" width="400" x="-38" as="geometry" y="70" />
         </mxCell>
-        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;" value="One box per stage, in order; each line is one step ending with who runs it in brackets. A plan diagram is never split or zoomed." vertex="1">
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;" value="One box per stage (at most seven), in order; each line is one step ending with who runs it in brackets. A plan diagram is never split or zoomed." vertex="1">
           <mxGeometry height="60" width="400" x="-38" y="620" as="geometry" />
         </mxCell>
         <mxCell id="prepare" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;" value="Prepare&lt;br&gt;1. {step} [{runner}]&lt;br&gt;2. {step} [{runner}]" vertex="1">

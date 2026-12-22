@@ -1,5 +1,7 @@
 # Performance change plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select for latency, throughput, memory, capacity or cost changes with measurable budgets. Link the performance design and benchmark scenarios; do not substitute an unmeasured optimization claim.
 
 ## Performance budget

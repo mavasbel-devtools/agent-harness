@@ -1,5 +1,7 @@
 # Plan-change control
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Use whenever approved plan content changes or implementation cannot pass without changing a requirement, scenario, design or gate. Apply the change online in the active session; do not stop or ask the user to switch to `coding-planner`. Pause the dependent step at a safe state and preserve evidence.
 
 ## Change request
@@ -23,7 +25,7 @@ Record changed artifact paths, stale approvals, dependent steps and resumed step
 
 ## Required diagrams
 
-In a plan, this control adds the stage **plan change** to the plan diagram and draws no diagram of its own (skill `coding-diagrams` "Plan diagram exception"). Inside a standalone design document, draw a **state** diagram: approved → paused for change → amended online / reviewed → rebound and authorized; a rejected change returns to the last verified version.
+In a plan, the plan-change steps run inside the stage that owns them; they add no stage of their own and draw no diagram (skill `coding-diagrams` "Plan diagram exception"). Inside a standalone design document, draw a **state** diagram: approved → paused for change → amended online / reviewed → rebound and authorized; a rejected change returns to the last verified version.
 
 Draw each diagram with skill `coding-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 

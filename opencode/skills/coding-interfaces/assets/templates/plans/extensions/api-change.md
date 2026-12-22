@@ -1,5 +1,7 @@
 # API change plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select when an HTTP, event, GraphQL, CLI or file-format boundary changes. Attach this delta to the single delivery plan; select the matching protocol contract and conformance scenarios, not an HTTP contract for every API.
 
 ## Contract delta

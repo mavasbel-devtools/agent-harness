@@ -17,17 +17,13 @@ NAMES = {
         "foundation",
         "interfaces",
         "data",
-        "security",
-        "privacy",
         "experience",
         "quality",
         "reliability",
         "operations",
-        "upgrades",
-        "decisions",
-        "retrospective",
         "knowledge",
         "diagrams",
+        "trust",
     )
 }
 

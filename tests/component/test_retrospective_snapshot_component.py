@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "opencode/skills/coding-retrospective/scripts"
+SCRIPTS = ROOT / "opencode/skills/coding-knowledge/scripts"
 # The script is installed from its skill folder: never write bytecode there.
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SCRIPTS))

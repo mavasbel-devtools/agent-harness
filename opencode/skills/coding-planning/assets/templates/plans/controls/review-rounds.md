@@ -1,5 +1,7 @@
 # Review rounds control
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Use for the document, plan, design and code-review rounds with the user. The procedure and its single Plannotator command are skill `coding-planning` "Review rounds"; the stop rules are its "Review loop": at most three rounds per artifact, ending at the first clean pass (`AGENTS.md` section 11 Terms). Only the planner holds document rounds; main keeps the user questions and the approval.
 
 Before the first round, read the installed dependency contract `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/managed/dependencies.md` and run its Plannotator readiness check. A missing binary, a missing skill or a missing flag blocks review; never invent an approval result.
@@ -21,7 +23,7 @@ Before the first round, read the installed dependency contract `${XDG_CONFIG_HOM
 
 ## Required diagrams
 
-In a plan, this control adds the stage **review rounds** to the plan diagram and draws no diagram of its own (skill `coding-diagrams` "Plan diagram exception"). Inside a standalone design document, draw a **state** diagram: draft → annotated → corrected → approved, or dismissed, with the stops for an unchanged count and for the third round.
+In a plan, the review-round steps run inside the stage that owns them; they add no stage of their own and draw no diagram (skill `coding-diagrams` "Plan diagram exception"). Inside a standalone design document, draw a **state** diagram: draft → annotated → corrected → approved, or dismissed, with the stops for an unchanged count and for the third round.
 
 Draw each diagram with skill `coding-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 

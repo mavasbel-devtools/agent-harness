@@ -20,17 +20,13 @@ RESERVED = {
         "foundation",
         "interfaces",
         "data",
-        "security",
-        "privacy",
         "experience",
         "quality",
         "reliability",
         "operations",
-        "upgrades",
-        "decisions",
-        "retrospective",
         "knowledge",
         "diagrams",
+        "trust",
     )
 }
 RESERVED_ROOTS = {"skills/" + name for name in RESERVED}

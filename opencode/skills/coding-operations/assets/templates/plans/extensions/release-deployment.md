@@ -1,6 +1,8 @@
 # Release deployment plan
 
-Select when publishing or promoting an artifact to an environment/audience. Link release notes, operator runbook and rollout-and-rollback control; stage gates and irreversible deployment actions stay with the main session.
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
+Select when publishing or promoting an artifact to an environment/audience. Link release notes, operator runbook and rollout-and-rollback control; wave gates and irreversible deployment actions stay with the main session.
 
 ## Release manifest
 
@@ -17,10 +19,10 @@ Select when publishing or promoting an artifact to an environment/audience. Link
 |---|---|---|---|---|---|
 | {verified target identifiers} | {version/digest} | {absolute config path/version} | {reference; never value} | {cohort/traffic} | {time and authorization} |
 
-## Deployment and stage decisions
-| Stage | Artifact/environment binding | Deployment command/ID | Health rule authority | Observed report/window | Decision/owner/time | Next action |
+## Deployment and wave decisions
+| Wave | Artifact/environment binding | Deployment command/ID | Health rule authority | Observed report/window | Decision/owner/time | Next action |
 |---|---|---|---|---|---|---|
-| verify/stage | {locked identities} | {command/ID} | {rollout-control section} | {evidence} | {hold/promote/rollback; main session} | {command} |
+| verify/staging | {locked identities} | {command/ID} | {rollout-control section} | {evidence} | {hold/promote/rollback; main session} | {command} |
 | production | {same verified artifact} | {command/ID} | {rollout-control section} | {evidence} | {decision} | {post-release check} |
 
 The rollout control owns numeric health thresholds and observation windows; this form records their actual decisions without duplicating those values. Bind deploy/promotion actions to delivery-plan Step contracts.
@@ -36,7 +38,7 @@ Example to adapt: a healthy old instance does not prove the new artifact deploye
 | Check | Project command to complete | Expected binary result |
 |---|---|---|
 | Artifact/environment identity | {digest/provenance and target check} | exit 0; exact manifest matches; unintended target writes = 0 |
-| Stage promotion | {rollout-control health commands} | exit 0; all recorded thresholds/windows pass; missing signals = 0 |
+| Wave promotion | {rollout-control health commands} | exit 0; all recorded thresholds/windows pass; missing signals = 0 |
 | Recovery and final version | {rehearsal and deployed-version/smoke checks} | exit 0; recovery within limits; exact intended version and smoke outcomes |
 
 Save deployment IDs, output paths and green/total. A green build alone does not prove a healthy deployment.

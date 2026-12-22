@@ -4,7 +4,7 @@ description: >-
   Define or change internal ports and HTTP, event, GraphQL, CLI or file-format boundaries. Use for grammar, schema,
   serialization, errors, compatibility and consumer or provider changes; combine protocols when several boundaries
   change. Not for stored-data migration (use `coding-data`), dependency upgrades or capability retirement (use
-  `coding-upgrades`) or security policy (use `coding-security`).
+  `coding-operations`) or security policy (use `coding-trust`).
 ---
 
 # Boundary contracts and conformance
@@ -23,10 +23,12 @@ Make producers and consumers agree on the observable bytes and their meaning.
 
 ## Steps
 
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
+
 1. Inspect the actual producers, consumers, versions, fixtures and tool definitions. List every changed boundary separately.
    An unknown consumer or an unsupported tool blocks compatibility claims.
 2. Choose the native template for each boundary; never force an HTTP form onto another protocol:
-   - [CLI contract](assets/templates/designs/documents/api/cli-contract.md) or [file format](assets/templates/designs/documents/api/file-format-contract.md);
+   - [CLI contract](assets/templates/designs/documents/api/cli-or-file-contract.md) or [file format](assets/templates/designs/documents/api/cli-or-file-contract.md);
    - [HTTP source](assets/templates/designs/documents/api/http-api.openapi.yaml) or [event source](assets/templates/designs/documents/api/event-api.asyncapi.yaml);
    - [GraphQL contract](assets/templates/designs/documents/api/graphql-contract.md) with its [schema](assets/templates/designs/documents/api/graphql-schema.graphql);
    - [internal port](assets/templates/designs/documents/foundation/interface-contract.md).

@@ -1,5 +1,7 @@
 # Data migration plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select for schema, storage, key, encoding or ownership transitions of existing data. Link the migration design, data model, lifecycle and integrity scenarios.
 
 ## Transition ledger
@@ -30,7 +32,7 @@ Select for schema, storage, key, encoding or ownership transitions of existing d
 Example to adapt: a replayed batch must leave the same primary-key set and checksum, not merely the same row count. Bind each batch/cutover action to a delivery-plan Step contract and progress number.
 
 ## Cutover and irreversible decision
-| Stage | Read/write authority | Required reconciliation result | Reversal command | Last compatible checkpoint | Decision owner/evidence |
+| Migration phase | Read/write authority | Required reconciliation result | Reversal command | Last compatible checkpoint | Decision owner/evidence |
 |---|---|---|---|---|---|
 | expand/backfill | {old/new authority} | {acceptance row} | {command} | {checkpoint} | {owner} |
 | switch reads/writes | {fenced authority} | {lag and integrity pass} | {routing reversal} | {checkpoint} | {main-session authorization} |
@@ -43,7 +45,7 @@ Example to adapt: a replayed batch must leave the same primary-key set and check
 | Integrity and compatibility | {constraint and old/new read/write suites} | exit 0; violations/failed cases = 0 |
 | Restore/cutover rehearsal | {isolated restore and switch verification} | exit 0; restored checkpoint matches; measured recovery within approved limits |
 
-Record exact counts, tolerances, report paths and green/total; missing backup evidence blocks destructive stages.
+Record exact counts, tolerances, report paths and green/total; missing backup evidence blocks destructive phases.
 
 ## Required diagrams
 

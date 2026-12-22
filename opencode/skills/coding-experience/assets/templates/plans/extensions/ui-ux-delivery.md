@@ -1,5 +1,7 @@
 # UI/UX delivery plan
 
+Plan structure: ordered stages 1..N (max 7), each a complete testable increment of one or more steps. This template adds no stage.
+
 Select for changes to screens, components, navigation or interaction. Load `ui-ux-pro-max` and select UI/UX, design-system, screen/component, accessibility and interaction scenario artifacts; add content and visual-regression artifacts when their trigger applies.
 
 ## Interaction release

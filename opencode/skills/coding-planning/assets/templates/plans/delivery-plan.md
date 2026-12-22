@@ -23,6 +23,9 @@ State every deliverable, preserved behavior, non-goal, credential boundary and i
 ## Architecture and scenarios
 Link the product tree, the architecture tree, the selected document templates, the required diagrams and the positive and negative scenarios.
 
+## Plan structure
+A plan is composed of ordered stages 1 through N. Each stage is a complete working increment that can be tested on its own, contains one or more steps, and ends green before the next stage starts. A plan has at most seven stages; when work seems to need more, move shared groundwork into an existing stage rather than adding another stage. Controls, extensions, skills and templates apply inside those stages and steps; none adds a stage of its own. The **plan** diagram shows every stage in order, with its steps and who runs each one.
+
 ## Selected artifacts and requirements
 | Trigger evidence | Template source (absolute) | Completed artifact (absolute) | Requirement or scenario authority | Applicable control |
 |---|---|---|---|---|
@@ -33,9 +36,11 @@ Link the product tree, the architecture tree, the selected document templates, t
 3. An unknown names its verifier and blocks the dependent step.
 
 ## Step contracts
-| Step | Outcome | Dependencies | Executor | Progress number |
-|---|---|---|---|---|
-| {title} | {one inspectable result} | {step titles or none} | {main or subagent role} | {done/total} |
+Group the steps under their stage headings 1 through N. Each stage is a complete working increment that can be tested on its own; each step belongs to exactly one stage.
+
+| Stage | Step | Outcome | Dependencies | Executor | Progress number |
+|---|---|---|---|---|---|
+| {1..N} | {title} | {one inspectable result} | {step titles or none} | {main or subagent role} | {done/total} |
 
 Repeat this contract under each step title; the summary row alone is not enough.
 
@@ -76,7 +81,7 @@ Each delegated step gets one brief, as `AGENTS.md` section 4 Delegation states. 
 ## Required diagrams
 
 1. Main diagram: one **plan** diagram titled `Plan: {plan name}`. It shows the stages in order; each stage box lists its steps and who runs them.
-2. Each selected control adds its stage to this one diagram (skill `coding-diagrams` "Plan diagram exception").
+2. Each selected control contributes steps inside those stages to this one diagram; no control adds a stage of its own (skill `coding-diagrams` "Plan diagram exception").
 3. List each changed design diagram in the Diagrams table with embed `host: {document path}`.
 
 Draw each diagram with skill `coding-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.

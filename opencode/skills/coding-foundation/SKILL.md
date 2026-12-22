@@ -1,27 +1,48 @@
 ---
 name: coding-foundation
 description: >-
-  Design code capabilities, implementation responsibilities and dependency boundaries. Use for new or changed code,
-  product trees, ports, adapters, composition roots and component behaviour, not only architecture rewrites. Not for
-  recording a choice between alternatives (use `coding-decisions`), wire semantics (use `coding-interfaces`) or test
-  methods (use `coding-quality`).
+  Design code capabilities, implementation responsibilities and dependency boundaries, and record evidence-backed
+  decisions. Use for new or changed code, product trees, ports, adapters, composition roots and component behaviour,
+  architectural tradeoffs, cross-owner decisions, decision records and proposals that need accountable review. Not for
+  wire semantics (use `coding-interfaces`) or test methods (use `coding-quality`).
 ---
 
-# Capability-to-code allocation
+# Capability design and evidence-backed decisions
 
 Create a traceable product and architecture allocation before implementation.
 
+Create one authoritative decision, not an implementation plan disguised as a proposal.
+
 ## When to use
+
+### Capability-to-code allocation
 
 - Any code change, and any new or changed user capability.
 
+### Evidence-backed decisions
+
+- An architectural tradeoff with credible alternatives.
+- A decision that crosses owners and is still open.
+- A proposal that needs review before it is adopted.
+
 ## Inputs
+
+### Capability-to-code allocation
 
 - The entry points, existing capabilities, composition root and dependency edges.
 - The changed user outcome and the observable behaviour to preserve.
 - `AGENTS.md` section 6 Code, which states the architecture rule.
 
+### Evidence-backed decisions
+
+- The forcing context, current behaviour, ranked drivers, constraints and the decision owner.
+- The evidence for each alternative and who can verify what is missing.
+
 ## Steps
+
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
+
+### Capability-to-code allocation
 
 1. Inspect entry points, existing capabilities, composition and dependency edges.
    Identify the changed user outcome and the observable behaviour to preserve.
@@ -31,25 +52,61 @@ Create a traceable product and architecture allocation before implementation.
 3. Complete the [architecture tree](assets/templates/designs/documents/foundation/architecture-tree.md).
    - Record exact node names, source paths, inbound and outbound ports, adapter responsibilities, the composition root and each tier's source inventory.
    - Draw only dependencies supported by inspected code or approved implementation scope.
-4. Use the [code change](assets/templates/designs/documents/foundation/code-change.md) for before and after observable behaviour.
-   Use the [component design](assets/templates/designs/documents/foundation/component-design.md) for owned state, operation walkthroughs and port interactions.
+4. Use the [code change](assets/templates/designs/documents/foundation/implementation-design.md) for before and after observable behaviour.
+   Use the [component design](assets/templates/designs/documents/foundation/implementation-design.md) for owned state, operation walkthroughs and port interactions.
    Introduce a component only for a concrete use case.
 5. Walk invalid input, missing access, downstream failure, timeout and cancellation through the same allocation.
    Assign each preserved invariant to a negative scenario and a responsible module.
 6. Get the architecture, product tree and sequence diagrams from `coding-diagrams`.
 
+### Evidence-backed decisions
+
+1. Inspect the forcing context, current behaviour, ranked drivers, constraints and decision owner.
+   Identify missing evidence and who can verify it before choosing.
+2. Use the [RFC](assets/templates/designs/documents/governance/decision-record.md) while alternatives or questions remain open.
+   Use the [ADR](assets/templates/designs/documents/governance/decision-record.md) for an adopted rule and its consequences.
+   Link a resolved proposal to its decision instead of keeping two copies that can disagree.
+3. Compare credible alternatives, including no change, against the same drivers.
+   - Record evidence, costs, reasons for rejection, reversibility and revisit conditions.
+   - Keep the counterevidence; a preferred option is not yet an adopted decision.
+4. Link the affected domain contracts. Get diagrams from `coding-diagrams` only at the detail the host template requires.
+
 ## Gate
+
+### Capability-to-code allocation
 
 - The plan binds the actual dependency, allocation and regression commands from the project definitions, each with its expected output.
 - Every source file is allocated to one node; outward dependencies of the core = 0.
 
+### Evidence-backed decisions
+
+- The plan binds the confirmation and readiness checks of the decision, each with its expected output.
+- Every alternative is compared against the same drivers, with its evidence.
+- Review and approval run through `coding-planning` "Review rounds".
+
 ## Stop and recovery
+
+### Capability-to-code allocation
 
 - Stop on an unallocated source file, an outward core dependency or an unexplained abstraction.
 - Recover by correcting the authoritative allocation; return changed approved scope to planning.
 - Preserve unrelated user code.
 
+### Evidence-backed decisions
+
+- Stop when the owner, the evidence or the required decision is absent.
+- Keep unresolved questions and return to planning rather than implementing a speculative choice.
+- A superseding decision keeps the historical reasoning and names the rule it changes.
+- No decision record authorizes a deployment or a scope expansion.
+
 ## Outputs
+
+### Capability-to-code allocation
 
 - The completed product tree, architecture tree, code change and component design at the destinations recorded in the plan.
 - The bound dependency and regression gates in the plan.
+
+### Evidence-backed decisions
+
+- One RFC or ADR at the destination recorded in the plan, linked to the contracts it affects.
+- The bound confirmation checks in the plan.

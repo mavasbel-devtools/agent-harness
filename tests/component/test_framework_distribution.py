@@ -23,17 +23,13 @@ NAMES = (
     "foundation",
     "interfaces",
     "data",
-    "security",
-    "privacy",
     "experience",
     "quality",
     "reliability",
     "operations",
-    "upgrades",
-    "decisions",
-    "retrospective",
     "knowledge",
     "diagrams",
+    "trust",
 )
 # A fault hook runs before the guard's mkdir or link on a path; it replaces
 # the source-text fault prelude of the single-file guard.
@@ -378,7 +374,7 @@ class PackageResourceTests(unittest.TestCase):
         self.paths: dict[str, Path] = {}
         for key, owner in (
             ("designs/diagrams/README.md", "coding-diagrams"),
-            ("designs/documents/knowledge/readme.md", "coding-knowledge"),
+            ("designs/documents/knowledge/reader-document.md", "coding-knowledge"),
         ):
             path = self.framework / "skills" / owner / "assets/templates" / key
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -403,7 +399,7 @@ class PackageResourceTests(unittest.TestCase):
     def test_same_key_in_two_skills_fails(self) -> None:
         """Reject a template that two skills claim."""
         twin = self.framework / "skills/coding-data/assets/templates"
-        twin = twin / "designs/documents/knowledge/readme.md"
+        twin = twin / "designs/documents/knowledge/reader-document.md"
         twin.parent.mkdir(parents=True)
         twin.write_text("duplicate")
         with self.assertRaisesRegex(ValueError, "two skills"):
@@ -411,7 +407,7 @@ class PackageResourceTests(unittest.TestCase):
 
     def test_symlink_and_misplaced_diagram_library_fail(self) -> None:
         """Reject a redirected template and a diagram library outside its skill."""
-        readme = self.paths["designs/documents/knowledge/readme.md"]
+        readme = self.paths["designs/documents/knowledge/reader-document.md"]
         link = readme.with_name("link.md")
         link.symlink_to(readme)
         with self.assertRaisesRegex(ValueError, "symlink"):

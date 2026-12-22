@@ -27,6 +27,8 @@ kinds, the procedure, the templates and the box check.
 
 ## Steps
 
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
+
 1. **Choose the kind.** Take the main kind and every other required kind from the host template; "Kinds" gives title, notation, layout, zoom and file name.
 2. **Create.** Copy `assets/templates/designs/diagrams/{slug}.drawio` to `{file}.drawio`. Never copy the template's SVG.
    All 14 kinds have a template, so raw XML (`references/drawio-procedure.md` "File format") is never the first step.
@@ -132,10 +134,12 @@ names the key tokens. A C4 element is an `object` element identified by its `c4T
 ### Plan diagram exception
 
 1. A plan has exactly one plan diagram, its main diagram. It is never split and never zoomed: a stage box never has a `link`.
-2. Over 15 stages, related stages merge into one stage box whose label still lists every step with its runner. The
-   group-box rule of `AGENTS.md` Documents (section 8.4 Diagrams, item Links) does not apply to a plan diagram.
-3. A plan control contributes stages to that one plan diagram and creates no diagram of its own. Its own state,
-   flowchart or sequence diagram is required only when the control is used inside a standalone design document.
+2. A plan has at most seven ordered stages, each a complete working increment containing one or more steps; each stage
+   box lists its steps with their runner. The group-box rule of `AGENTS.md` Documents (section 8.4 Diagrams, item
+   Links) does not apply to a plan diagram.
+3. A plan control contributes steps inside those stages to that one plan diagram, adds no stage of its own and creates
+   no diagram of its own. Its own state, flowchart or sequence diagram is required only when the control is used inside
+   a standalone design document.
 
 ## Gate
 

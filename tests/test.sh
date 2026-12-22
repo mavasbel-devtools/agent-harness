@@ -68,7 +68,7 @@ check "  every file equals the repository copy" all_installed
 check "  the list names every file with its digest" list_matches
 check "  unrelated configuration survives" grep -q '"theme": "other"' "$cfg/opencode.jsonc"
 check "  workflow planner is the default" grep -q '"default_agent": "coding-planner"' "$cfg/opencode.jsonc"
-check "  built-in plan and build are disabled" test "$(grep -c '"disabled": true' "$cfg/opencode.jsonc")" = 2
+check "  built-in plan and build stay enabled" test "$(grep -c '"disabled": true' "$cfg/opencode.jsonc")" = 0
 check "  .DS_Store is not installed" test ! -e "$cfg/.DS_Store"
 check "  no temporary file is left" test -z "$(find "$cfg" -name '*.harness-tmp')"
 check "install again succeeds (idempotent)" quiet install

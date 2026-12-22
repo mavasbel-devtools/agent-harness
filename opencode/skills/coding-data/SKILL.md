@@ -3,7 +3,7 @@ name: coding-data
 description: >-
   Establish data invariants, persistence, reconciliation, retention, deletion and migration. Use for integrity-sensitive
   files and in-memory records as well as databases; a database is not a prerequisite. Not for personal-data purpose and
-  rights (use `coding-privacy`), interface grammar (use `coding-interfaces`), operator restore procedures (use
+  rights (use `coding-trust`), interface grammar (use `coding-interfaces`), operator restore procedures (use
   `coding-operations`) or recovery objectives (use `coding-reliability`).
 ---
 
@@ -25,6 +25,8 @@ Prove what records mean and that they survive writes and recovery.
 - Two templates keep the folder `documents/foundation/` from an earlier layout; their paths stay because the template contracts list them.
 
 ## Steps
+
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
 
 1. Inspect authoritative records, writers, owners, constraints and copies. Identify invariants even when there is no database.
    A missing source, backup access or retention authority blocks the claim that depends on it.

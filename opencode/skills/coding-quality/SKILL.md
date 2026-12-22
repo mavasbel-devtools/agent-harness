@@ -24,23 +24,25 @@ This skill owns the methods, source inventories and oracles; `coding-planning` o
 
 ## Steps
 
+This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
+
 1. Inspect the use cases, the assigned files, dependencies, test commands and fixtures.
    Missing inventories or executable definitions block measurement; never lower a requirement to match the available reports.
-2. Complete the [test strategy](assets/templates/designs/documents/quality/test-strategy.md), [test matrix](assets/templates/designs/documents/quality/test-matrix.md)
-   and [quality scenarios](assets/templates/designs/documents/foundation/quality-scenarios.md).
+2. Complete the [test strategy](assets/templates/designs/documents/quality/quality-design.md), [test matrix](assets/templates/designs/documents/quality/quality-design.md)
+   and [quality scenarios](assets/templates/designs/documents/quality/quality-design.md).
    Reconcile every use case, positive and negative case, tier and gate through the scenario tags.
-3. Choose the [feature](assets/templates/designs/scenarios/functional/feature.md), [scenario outline](assets/templates/designs/scenarios/functional/scenario-outline.md)
-   or [table cases](assets/templates/designs/scenarios/operations/table-driven-cases.md) for the specification.
+3. Choose the [feature](assets/templates/designs/scenarios/functional/scenario-specification.md), [scenario outline](assets/templates/designs/scenarios/functional/scenario-specification.md)
+   or [table cases](assets/templates/designs/scenarios/functional/scenario-specification.md) for the specification.
    - Keep finite concrete Examples for outline parameters; adopt worked examples with explicit replacement and acceptance links.
    - Expected answers come from independent domain rules, never from implementation output.
-4. Allocate the [unit](assets/templates/designs/scenarios/tiers/unit-test-cases.md), [component](assets/templates/designs/scenarios/tiers/component-test-cases.md)
-   and [live](assets/templates/designs/scenarios/tiers/live-test-cases.md) cases per feature.
-   Use the [e2e design](assets/templates/designs/documents/quality/e2e-test-design.md), [e2e journey](assets/templates/designs/scenarios/tiers/e2e-use-case.md)
-   and [e2e negatives](assets/templates/designs/scenarios/tiers/e2e-negative-cases.md) last, through the real composition root.
+4. Allocate the [unit](assets/templates/designs/scenarios/tiers/tier-test-cases.md), [component](assets/templates/designs/scenarios/tiers/tier-test-cases.md)
+   and [live](assets/templates/designs/scenarios/tiers/tier-test-cases.md) cases per feature.
+   Use the [e2e design](assets/templates/designs/documents/quality/quality-design.md), [e2e journey](assets/templates/designs/scenarios/tiers/tier-test-cases.md)
+   and [e2e negatives](assets/templates/designs/scenarios/tiers/tier-test-cases.md) last, through the real composition root.
    Keep the dependency rules of each tier.
-5. Use the [mutation design](assets/templates/designs/documents/quality/mutation-testing.md) and the [killing cases](assets/templates/designs/scenarios/quality/mutation-killing-cases.md)
+5. Use the [mutation design](assets/templates/designs/documents/quality/quality-design.md) and the [killing cases](assets/templates/designs/scenarios/quality/mutation-killing-cases.md)
    to expose weak assertions. Mutate with the unit and component suites together; measure e2e coverage over its complete assigned inventory, files never loaded included.
-6. Link the planning e2e, mutation and test-and-quality controls instead of copying their rules.
+6. Link the planning verification-gates control instead of copying their rules.
 7. Get the diagrams the selected designs require from `coding-diagrams`.
 
 ## Gate
