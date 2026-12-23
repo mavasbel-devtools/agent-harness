@@ -25,7 +25,7 @@ designs/documents/governance/security.md	asset;trust;threat;control;residual
 designs/documents/knowledge/reader-document.md	prerequisite|setup;development|local;review;test|gate;report|issue;purpose;prerequisite|requirement;start|install;command;troubleshoot|support;goal;prerequisite;procedure|step;expected|result;recover|support
 designs/documents/knowledge/reference-capture.md	url|source;sha|digest;excerpt|verbatim;applicab|limitation;revalidat|refresh
 designs/documents/knowledge/research.md	question;source;method;finding|result;limitation|uncertainty;recommend
-designs/documents/knowledge/retrospective-report.md	window;snapshot;usage|artifact;evidence;proposal|class;limitation|uncertain
+designs/documents/knowledge/retrospective-report.md	window;snapshot;inventory|complete;usage|artifact;evidence;proposal|priority|batch|class;limitation|uncertain
 designs/documents/knowledge/session-record.md	phase|status;progress;gate;changed|path;handover|next
 designs/documents/operations/root-cause-analysis.md	impact;detect;timeline;cause;action;owner;symptom|observed;reproduc|reproduction;correction|fix;regression
 designs/documents/operations/operations.md	owner;dependenc;sli|indicator;slo|objective;error budget;alert|escalat

@@ -30,6 +30,22 @@ On success the command prints one line: `snapshot {path}: {sessions} sessions, {
 
 A refused window, a missing table or an unreadable source prints one line `snapshot: {reason}`, whose reason is a fixed code, and nothing on standard output, then exits `2`; any partial output is removed. The reason names the object path, never its contents.
 
+## Attribution
+
+Each tool path is recorded in `artifact_use` when it names one harness artifact:
+
+| Kind | Path shape | Stored name |
+|---|---|---|
+| `rule` | `/opencode/AGENTS.md` | `AGENTS.md` |
+| `profile` | `/agents/{profile}.md` | `{profile}` |
+| `skill` | `/skills/coding-{skill}/SKILL.md` | `coding-{skill}` |
+| `template` | `/skills/coding-{skill}/assets/templates/{relative}` | `{relative}` |
+| `script` | `/skills/coding-{skill}/scripts/{relative}` | `coding-{skill}/scripts/{relative}` |
+| `reference` | `/skills/coding-{skill}/references/{relative}` | `coding-{skill}/references/{relative}` |
+| `managed` | `/opencode/managed/{relative}` | `managed/{relative}` |
+
+An unrelated path records nothing.
+
 ## Reporting
 
 A redacted or refused window is reported as such in the retrospective. Make no claim from it without saying what was hidden or refused.

@@ -223,14 +223,22 @@ class ReadWindowTest(unittest.TestCase):
 
 
 class ClassifyPathTest(unittest.TestCase):
-    """Attribution of tool paths to the three designed artifact kinds."""
+    """Attribution of tool paths to the designed harness artifact kinds."""
 
-    def test_tool_paths_are_attributed_to_skill_template_and_profile(self) -> None:
-        """Three path shapes give their kind and name; any other path gives None.
+    def test_tool_paths_are_attributed_to_harness_artifact_kinds(self) -> None:
+        """Each artifact path shape gives its kind and name; unrelated paths give None.
 
         Scenario: snapshot/create/unit/positive
         """
         cases = (
+            (
+                "/repo/opencode/AGENTS.md",
+                snapshot.ArtifactUse("rule", "AGENTS.md"),
+            ),
+            (
+                "/Users/mavasbel/.config/opencode/AGENTS.md",
+                snapshot.ArtifactUse("rule", "AGENTS.md"),
+            ),
             (
                 "/Users/mavasbel/.config/opencode/skills/coding-diagrams/SKILL.md",
                 snapshot.ArtifactUse("skill", "coding-diagrams"),
@@ -248,12 +256,29 @@ class ClassifyPathTest(unittest.TestCase):
                 snapshot.ArtifactUse("template", "plans/assets/templates/nested.md"),
             ),
             (
+                "/repo/opencode/skills/coding-knowledge/scripts/snapshot.py",
+                snapshot.ArtifactUse("script", "coding-knowledge/scripts/snapshot.py"),
+            ),
+            (
+                "/repo/opencode/skills/coding-knowledge/references/snapshot.md",
+                snapshot.ArtifactUse(
+                    "reference", "coding-knowledge/references/snapshot.md"
+                ),
+            ),
+            (
+                "/repo/opencode/managed/dependencies.md",
+                snapshot.ArtifactUse("managed", "managed/dependencies.md"),
+            ),
+            (
                 "/Users/mavasbel/.config/opencode/agents/coding-builder.md",
                 snapshot.ArtifactUse("profile", "coding-builder"),
             ),
+            ("/scratch/opencode/notes.md", None),
             ("/scratch/skills/coding-x/notes.md", None),
+            ("/scratch/opencode/skills/other/scripts/tool.py", None),
             ("/scratch/agents/worker.txt", None),
             ("/repo/tools/installer/service.py", None),
+            ("/scratch/AGENTS.md", None),
         )
         for path, expected in cases:
             with self.subTest(path=path):

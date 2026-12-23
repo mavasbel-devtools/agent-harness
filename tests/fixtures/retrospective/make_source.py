@@ -5,10 +5,11 @@
 
 `build` creates one file with the five allowed source tables and a fixed set
 of rows: both part formats, one tool part holding the home prefix and one named
-secret, one oversized tool payload, three attributed tool paths (skill,
-template, profile), one unrelated tool path, one malformed part, one
-instruction row and one `instruction_blob` row. `omit` leaves one named table
-out, so a refusal can be tested without touching the real OpenCode database.
+secret, one oversized tool payload, seven attributed tool paths (rule, skill,
+template, script, reference, managed, profile), one unrelated tool path, one
+malformed part, one instruction row and one `instruction_blob` row. `omit`
+leaves one named table out, so a refusal can be tested without touching the
+real OpenCode database.
 """
 
 from __future__ import annotations
@@ -35,13 +36,17 @@ AWS_KEY = "AKIAIOSFODNN7EXAMPLE"
 INSTRUCTION_HASH = "f" * 64
 # The designed artifact rows of the fixture, in the order the reader emits them.
 ARTIFACTS: tuple[tuple[str, str], ...] = (
+    ("rule", "AGENTS.md"),
     ("skill", "coding-diagrams"),
     ("template", "designs/diagrams/context.drawio"),
+    ("script", "coding-knowledge/scripts/snapshot.py"),
+    ("reference", "coding-knowledge/references/snapshot.md"),
+    ("managed", "managed/dependencies.md"),
     ("profile", "coding-planner"),
 )
 UNRELATED_PATH = "/scratch/notes.md"
 MALFORMED_MESSAGE = "msg_new"
-MALFORMED_ORDINAL = 7
+MALFORMED_ORDINAL = 11
 
 STATEMENTS: tuple[tuple[str, str], ...] = (
     (
@@ -163,6 +168,40 @@ PROFILE_PART: dict[str, object] = {
         "input": {"path": "/repo/opencode/agents/coding-planner.md"},
     },
 }
+RULE_PART: dict[str, object] = {
+    "type": "tool",
+    "tool": "read",
+    "state": {
+        "status": "completed",
+        "input": {"path": "/repo/opencode/AGENTS.md"},
+    },
+}
+SCRIPT_PART: dict[str, object] = {
+    "type": "tool",
+    "tool": "read",
+    "state": {
+        "status": "completed",
+        "input": {"path": "/repo/opencode/skills/coding-knowledge/scripts/snapshot.py"},
+    },
+}
+REFERENCE_PART: dict[str, object] = {
+    "type": "tool",
+    "tool": "read",
+    "state": {
+        "status": "completed",
+        "input": {
+            "path": "/repo/opencode/skills/coding-knowledge/references/snapshot.md"
+        },
+    },
+}
+MANAGED_PART: dict[str, object] = {
+    "type": "tool",
+    "tool": "read",
+    "state": {
+        "status": "completed",
+        "input": {"path": "/repo/opencode/managed/dependencies.md"},
+    },
+}
 UNRELATED_PART: dict[str, object] = {
     "type": "tool",
     "tool": "read",
@@ -258,6 +297,46 @@ PARTS: tuple[tuple[object, ...], ...] = (
         "msg_new",
         "ses_fixture",
         6,
+        "tool",
+        None,
+        CREATED,
+        CREATED,
+        json.dumps(RULE_PART),
+    ),
+    (
+        "msg_new",
+        "ses_fixture",
+        7,
+        "tool",
+        None,
+        CREATED,
+        CREATED,
+        json.dumps(SCRIPT_PART),
+    ),
+    (
+        "msg_new",
+        "ses_fixture",
+        8,
+        "tool",
+        None,
+        CREATED,
+        CREATED,
+        json.dumps(REFERENCE_PART),
+    ),
+    (
+        "msg_new",
+        "ses_fixture",
+        9,
+        "tool",
+        None,
+        CREATED,
+        CREATED,
+        json.dumps(MANAGED_PART),
+    ),
+    (
+        "msg_new",
+        "ses_fixture",
+        10,
         "tool",
         None,
         CREATED,

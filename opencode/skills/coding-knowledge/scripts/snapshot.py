@@ -263,16 +263,28 @@ def redact(text: str) -> str:
 
 # pragma: no mutate  equivalent: Add, Sub, Mul, Div, FloorDiv, Mod, Pow, RShift, LShift, BitAnd, BitXor: annotations are never evaluated  # noqa: E501 - the proof names every operator
 def classify_path(path: str) -> ArtifactUse | None:
-    """Attribute a path to a skill, a template, a profile or nothing."""
+    """Attribute a path to a harness artifact kind, or return None."""
+    use = None
     skill = re.search(r"/skills/(coding-[^/]+)/SKILL\.md", path)
-    if skill is not None:
-        return ArtifactUse("skill", skill[1])
-    if "/assets/templates/" in path:
-        return ArtifactUse("template", path.split("/assets/templates/", 1)[1])
+    script = re.search(r"/skills/(coding-[^/]+)/scripts/(.+)$", path)
+    reference = re.search(r"/skills/(coding-[^/]+)/references/(.+)$", path)
+    managed = re.search(r"/opencode/managed/(.+)$", path)
     profile = re.search(r"/agents/([^/]+)\.md$", path)
-    if profile is not None:
-        return ArtifactUse("profile", profile[1])
-    return None
+    if re.search(r"/opencode/AGENTS\.md$", path) is not None:
+        use = ArtifactUse("rule", "AGENTS.md")
+    elif skill is not None:
+        use = ArtifactUse("skill", skill[1])
+    elif "/assets/templates/" in path:
+        use = ArtifactUse("template", path.split("/assets/templates/", 1)[1])
+    elif script is not None:
+        use = ArtifactUse("script", f"{script[1]}/scripts/{script[2]}")
+    elif reference is not None:
+        use = ArtifactUse("reference", f"{reference[1]}/references/{reference[2]}")
+    elif managed is not None:
+        use = ArtifactUse("managed", f"managed/{managed[1]}")
+    elif profile is not None:
+        use = ArtifactUse("profile", profile[1])
+    return use
 
 
 def summarize_tool(name: str, payload: object) -> str:

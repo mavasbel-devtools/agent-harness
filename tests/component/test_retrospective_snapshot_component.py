@@ -342,7 +342,7 @@ class SnapshotComponentTests(unittest.TestCase):
                 self.assertEqual(meta[key], "0")
 
     def test_artifact_use_rows_come_from_tool_paths(self) -> None:
-        """`artifact_use` holds the skill, template and profile paths only.
+        """`artifact_use` holds every modeled harness artifact kind only.
 
         Scenario: snapshot/create/component/positive
         """
