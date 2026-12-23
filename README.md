@@ -1,6 +1,6 @@
 # agent-harness
 
-The versioned source of the OpenCode agent rules, profiles and skills on this machine. Never edit the installed copies by hand: change the files here, commit, then run `install.sh`.
+The versioned source of the OpenCode agent harness: its rules, profiles, skills and templates. It installs them into an OpenCode configuration directory. Never edit the installed copies by hand: change the files here, commit, then run `install.sh`.
 
 `{config}` below is `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`, the global config directory OpenCode reads ([packages/util/src/global-roots.ts](https://github.com/anomalyco/opencode/blob/dev/packages/util/src/global-roots.ts)).
 
