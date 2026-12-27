@@ -46,6 +46,8 @@ Decide from recorded use, not from opinion, what each harness artifact should ke
 
 ## Steps
 
+Follow specification-first, test-first delivery: author the documentation, retrospective and reproducibility specifications, their tests and design-approved abstraction skeletons before implementation, capture red evidence before behavior and green evidence after it, and never delete, skip or weaken a test. E2E scenarios are drafted before implementation and execute last through the real composition root.
+
 This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
 
 ### Reproducible knowledge and reader tasks

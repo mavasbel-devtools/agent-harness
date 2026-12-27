@@ -27,6 +27,7 @@ RESERVED = {
         "knowledge",
         "diagrams",
         "trust",
+        "benchmark",
     )
 }
 RESERVED_ROOTS = {"skills/" + name for name in RESERVED}

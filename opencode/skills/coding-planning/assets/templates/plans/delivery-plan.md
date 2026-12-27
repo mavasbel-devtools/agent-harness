@@ -38,6 +38,9 @@ A plan is composed of ordered stages 1 through N. Each stage is a complete worki
 ## Step contracts
 Group the steps under their stage headings 1 through N. Each stage is a complete working increment that can be tested on its own; each step belongs to exactly one stage.
 
+### Test-first ledger
+Every code or behavior change fills one ledger: specification authority; tests drafted with independent oracles; design-approved abstraction skeletons created; red evidence before implementation; implementation scope; green evidence after implementation. E2E scenarios are drafted before implementation and execute last through the real composition root. Tests cannot be deleted, skipped or weakened to pass a gate.
+
 | Stage | Step | Outcome | Dependencies | Executor | Progress number |
 |---|---|---|---|---|---|
 | {1..N} | {title} | {one inspectable result} | {step titles or none} | {main or subagent role} | {done/total} |

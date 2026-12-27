@@ -18,7 +18,8 @@ Use for code scope. Link the architecture-assigned source inventory and scenario
 Record the scenario-tag check output proving no suite, negative case, or gate is missing.
 
 ### Execution requirements
-1. The tiers, their directories and their negatives are `AGENTS.md` section 6.2 Four test tiers; the coverage and mutation thresholds are `AGENTS.md` section 6.3 100 % gates.
+1. Specification-first, test-first delivery applies to every behavior: bind the specification, draft every applicable test with an independent oracle, create only design-approved abstraction skeletons, capture red evidence before implementation, implement the smallest behavior, refactor under green, and record final proof. Never delete, skip or weaken a test. E2E scenarios are drafted before implementation and run last through the real composition root.
+2. The tiers, their directories and their negatives are `AGENTS.md` section 6.2 Four test tiers; the coverage and mutation thresholds are `AGENTS.md` section 6.3 100 % gates.
 2. `coding-quality` owns how coverage and mutation are measured.
 3. Record one README command per tier.
 4. Point every cache below the plan scratch and restore the environment and configuration.

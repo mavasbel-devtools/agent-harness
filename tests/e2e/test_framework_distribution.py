@@ -24,6 +24,7 @@ NAMES = {
         "knowledge",
         "diagrams",
         "trust",
+        "benchmark",
     )
 }
 

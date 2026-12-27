@@ -35,10 +35,11 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
    or [table cases](assets/templates/designs/scenarios/functional/scenario-specification.md) for the specification.
    - Keep finite concrete Examples for outline parameters; adopt worked examples with explicit replacement and acceptance links.
    - Expected answers come from independent domain rules, never from implementation output.
+   - Specification-first, test-first order is mandatory: capture the authoritative specification, then draft every applicable test with an independent oracle and create only the design-approved abstraction skeletons before implementation. Record red evidence before behavior and green evidence after it; never delete, skip or weaken a test.
 4. Allocate the [unit](assets/templates/designs/scenarios/tiers/tier-test-cases.md), [component](assets/templates/designs/scenarios/tiers/tier-test-cases.md)
    and [live](assets/templates/designs/scenarios/tiers/tier-test-cases.md) cases per feature.
-   Use the [e2e design](assets/templates/designs/documents/quality/quality-design.md), [e2e journey](assets/templates/designs/scenarios/tiers/tier-test-cases.md)
-   and [e2e negatives](assets/templates/designs/scenarios/tiers/tier-test-cases.md) last, through the real composition root.
+   Draft all [e2e design](assets/templates/designs/documents/quality/quality-design.md), [e2e journey](assets/templates/designs/scenarios/tiers/tier-test-cases.md)
+   and [e2e negatives](assets/templates/designs/scenarios/tiers/tier-test-cases.md) scenarios before implementation and execute them last through the real composition root.
    Keep the dependency rules of each tier.
 5. Use the [mutation design](assets/templates/designs/documents/quality/quality-design.md) and the [killing cases](assets/templates/designs/scenarios/quality/mutation-killing-cases.md)
    to expose weak assertions. Mutate with the unit and component suites together; measure e2e coverage over its complete assigned inventory, files never loaded included.

@@ -2,7 +2,7 @@
 
 ## Unit test cases
 
-Prove every branch of one domain behavior in process, without I/O.
+Prove every branch of one domain behavior in process, without I/O. Draft unit tests before implementation, create only design-approved abstraction skeletons, capture red evidence, then implement the smallest behavior and record green evidence; never delete, skip or weaken a test.
 
 ### Selection trigger and unit boundary
 
@@ -140,7 +140,7 @@ Prove a user's complete outcome through the real composition root and real autho
 
 ### Selection trigger and journey boundary
 
-Select for each shipped use case after its unit, component and live scenarios exist. Record the absolute composition-root path, deployed revision, entry point, dependency versions and approved test environment. Example journey: export a personal reading list, using synthetic identity and data only.
+Select for each shipped use case: draft every E2E scenario before implementation and execute it last through the real composition root and real authorized dependencies after unit, component and live scenarios exist. Record the absolute composition-root path, deployed revision, entry point, dependency versions and approved test environment. Example journey: export a personal reading list, using synthetic identity and data only.
 
 ### Journey storyboard
 

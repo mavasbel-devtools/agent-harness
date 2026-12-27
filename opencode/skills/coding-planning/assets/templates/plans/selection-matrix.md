@@ -123,6 +123,8 @@ This table is the only selection authority.
 | Captured external reference | `coding-knowledge` | `assets/templates/designs/documents/knowledge/reference-capture.md` | required |
 | Session record | `coding-knowledge` | `assets/templates/designs/documents/knowledge/session-record.md` | required |
 | Harness retrospective | `coding-knowledge` | `assets/templates/designs/documents/knowledge/retrospective-report.md` | required |
+| Harness behavior, skill, template, profile or script change | `coding-benchmark` | `assets/templates/designs/documents/quality/benchmark-spec.md` | required |
+| Harness behavior, skill, template, profile or script change | `coding-benchmark` | `assets/templates/designs/documents/quality/benchmark-report.md` | required |
 
 Load `ui-ux-pro-max` for UI work, `plannotator` for review rounds and `coding-diagrams` for diagrams. Unknown applicability blocks selection until it is resolved with evidence.
 

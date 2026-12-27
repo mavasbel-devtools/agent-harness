@@ -26,6 +26,10 @@ The planner and builder profiles own the phase order; `AGENTS.md` owns the unive
 
 ## Steps
 
+### Specification-first, test-first delivery
+
+Every behavior has one authoritative specification before implementation. The plan records a test-first ledger per step: specification authority, tests drafted with independent oracles, design-approved abstraction skeletons, red evidence before behavior, implementation scope, and green evidence after implementation. Draft every applicable unit, component, live and E2E test before implementation; E2E scenarios execute last through the real composition root. Never delete, skip or weaken a test to pass a gate.
+
 ### Select
 
 1. Inspect the repository, the request and the current authorization.

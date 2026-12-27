@@ -11,7 +11,7 @@ The versioned source of the OpenCode agent harness: its rules, profiles, skills 
 | `opencode/AGENTS.md` | `AGENTS.md` | Rules every agent and subagent follows; its "Owners and skills" section says who owns what |
 | `opencode/agents/coding-planner.md` | `agents/coding-planner.md` | Planner profile: designs, plan, review rounds and handoff; may edit only `docs/`, `~/.opencode/plan/` and scratch |
 | `opencode/agents/coding-builder.md` | `agents/coding-builder.md` | Builder profile: executes an approved plan and runs the whole gate |
-| `opencode/skills/coding-*/` | `skills/coding-*/` | Eleven skills: methods plus the templates each one owns |
+| `opencode/skills/coding-*/` | `skills/coding-*/` | Twelve skills: methods plus the templates each one owns |
 | `opencode/managed/dependencies.md` | `managed/dependencies.md` | The workflow prerequisites and the runtime trust boundary |
 | `dependencies/package.json`, `dependencies/package-lock.json` | not copied; `provision` builds `.agent-harness-dependencies/` from them | Pinned UI/UX initializer and drawio MCP runtime ([dependencies/README.md](dependencies/README.md)) |
 | `dependencies/python-dev-runtime.txt`, `dependencies/python-dev-tools.txt` | not installed | Hash-locked development tools for the coverage, static and mutation tiers |
@@ -43,6 +43,7 @@ Each skill owns every template it uses under `opencode/skills/{skill}/assets/tem
 | Skill | Called / used by | Owns under `assets/templates/` |
 |---|---|---|
 | `coding-planning` | Loaded first by `coding-planner` and `coding-builder`; loaded for every request by `AGENTS.md`; proposals from `coding-knowledge` | `plans/selection-matrix.md`, `plans/delivery-plan.md`, 6 `plans/controls/` files (start, verification-gates, closure, plan-change, review-rounds, rollout-and-rollback), `plans/extensions/feature-delivery.md` |
+| `coding-benchmark` | Selected by `coding-planning` for behavioral harness changes; uses a read-only snapshot from `coding-knowledge` and the `coding-benchmark` scripts | `designs/documents/quality/benchmark-spec.md`; `designs/documents/quality/benchmark-report.md` |
 | `coding-data` | Selected by `coding-planning`; input authority for `coding-interfaces`, `coding-trust` and `coding-reliability`; diagrams from `coding-diagrams` | `designs/documents/foundation/{data-lifecycle,data-model}.md`; `designs/documents/governance/migration.md`; `designs/scenarios/data/{data-integrity-cases,migration-cases}.md`; `plans/extensions/data-migration.md` |
 | `coding-diagrams` | Requested for diagrams by every domain skill, `coding-planning` and `coding-knowledge`; owns `scripts/box_check.py` | `designs/diagrams/README.md` and the 14 template pairs `{kind}.drawio` + `{kind}.drawio.svg` |
 | `coding-experience` | Selected by `coding-planning`; loads `ui-ux-pro-max`; diagrams from `coding-diagrams` | `designs/documents/experience/{ui-ux-design,design-system,accessibility,ui-specification,content-design}.md`; `designs/scenarios/experience/{ui-interaction-cases,accessibility-cases,visual-regression-cases}.md`; `plans/extensions/ui-ux-delivery.md` |
@@ -54,7 +55,79 @@ Each skill owns every template it uses under `opencode/skills/{skill}/assets/tem
 | `coding-reliability` | Selected by `coding-planning`; uses `coding-data` and `coding-operations`; diagrams from `coding-diagrams` | `designs/documents/quality/{resilience,performance}.md`; `designs/scenarios/quality/{resilience,performance}-cases.md`; `plans/extensions/{resilience-change,performance-change}.md` |
 | `coding-trust` | Selected by `coding-planning`; uses `coding-interfaces` and `coding-data`; diagrams from `coding-diagrams` | `designs/documents/governance/{privacy,security}.md`; `designs/scenarios/trust/{privacy-cases,security-abuse-cases}.md`; `plans/extensions/{privacy-change,security-remediation}.md` |
 
-All paths in the last column are relative to `opencode/skills/{skill}/assets/templates/`. The template gate counts 71 template files plus the 14 diagram source/export pairs. The selection matrix maps each observed change to the owning skill and template.
+All paths in the last column are relative to `opencode/skills/{skill}/assets/templates/`. The template gate counts 73 template files plus the 14 diagram source/export pairs. The selection matrix maps each observed change to the owning skill and template.
+
+## Specification-first, test-first delivery
+
+For every code change, `coding-planning` selects `coding-quality` and records a test-first ledger in the delivery plan. The canonical order is: specify the behavior and oracles, draft all tier tests, create only the design-approved abstractions, run them red, implement the minimal behavior, refactor under green tests, and run the final whole gate. Each stage is a complete working increment; e2e tests are drafted before implementation and executed last because they run the real composition root and external dependencies. The exact rules live in `opencode/AGENTS.md` section 6 Code and `coding-quality` templates.
+
+## Dynamic benchmarks: usage tutorial
+
+Use `coding-benchmark` when a retrospective proposal or direct candidate changes rules, profiles, skills, templates or runtime behavior. A non-behavioral change can use the Direct lane and record why no benchmark is required. The complete command, option, default, limit, verdict and safety reference is [`opencode/skills/coding-benchmark/references/benchmark-method.md`](opencode/skills/coding-benchmark/references/benchmark-method.md).
+
+![Flowchart: benchmark pipeline](diagrams/harness-benchmark-pipeline.drawio.svg)
+
+### Benchmark prerequisites
+
+- Python 3.10+ standard library; no third-party packages.
+- A read-only snapshot of the OpenCode session database produced with `coding-knowledge` `snapshot.py` for the same bounded window as the retrospective.
+- A completed and frozen benchmark specification from `coding-benchmark/assets/templates/designs/documents/quality/benchmark-spec.md`; record its SHA-256 before any candidate runs.
+- Baseline and candidate harness directories, plus an adapter command that accepts the case JSON path as its last argument and prints a JSON object with a string `answer` on stdout. The adapter receives `BENCHMARK_CANDIDATE`, `BENCHMARK_BASELINE`, `BENCHMARK_CASE_ID` and `BENCHMARK_MODE`.
+- Fresh output paths: every script refuses an existing output directory or report file and leaves it untouched.
+
+### Step 1: snapshot and build the case pack
+
+```sh
+python3 -B opencode/skills/coding-knowledge/scripts/snapshot.py \
+  --out /tmp/bench-snapshot.db --source "$HOME/.local/share/opencode/opencode.db" --days 7
+
+python3 -B opencode/skills/coding-benchmark/scripts/build_cases.py \
+  --snapshot /tmp/bench-snapshot.db --output /tmp/bench-case-pack \
+  --mode decision-point --max-cases 20 --seed 0 \
+  --exclude-session "$PROPOSAL_SESSION_ID"
+```
+
+`build_cases.py` options: `--snapshot` (required), `--output` (required new directory), `--mode` (default `decision-point`; also `workspace-replay`), `--max-cases` (default `20`), `--seed` (default `0`), and repeatable `--exclude-session` (a presence sets `held_out: true`). It writes `cases.jsonl`, `manifest.json` and `coverage.json`. Success prints `cases: N`; refusal prints `error: ...` on stderr and exits 2. Emitted case text is bounded to 2000 characters, secret-like values and home paths are redacted, and the forbidden `credential`, `env_secret` and `account` tables are never read.
+
+### Step 2: run baseline and candidate
+
+```sh
+python3 -B opencode/skills/coding-benchmark/scripts/run_benchmark.py \
+  --spec /tmp/benchmark-spec.json --case-pack /tmp/bench-case-pack \
+  --candidate /path/to/candidate-opencode --baseline /path/to/baseline-opencode \
+  --adapter "python3 /path/to/adapter.py" --output /tmp/bench-evidence --timeout 30
+```
+
+`run_benchmark.py` options: `--spec` (required), `--case-pack` (required), `--candidate` and `--baseline` (required existing directories), `--adapter` (required shell-free command prefix split with `shlex.split`), `--output` (required new directory) and `--timeout` (default `30.0` seconds per case arm; non-positive values are refused). It writes `run.json` and `evidence/{baseline,candidate}/{case-id}.json`. Each case runs in fresh scratch. Exit 0 means every arm is `ok`; incomplete evidence exits 1; invalid input exits 2.
+
+### Step 3: score fail-closed
+
+```sh
+python3 -B opencode/skills/coding-benchmark/scripts/score_benchmark.py \
+  --spec /tmp/benchmark-spec.json --evidence /tmp/bench-evidence \
+  --output /tmp/benchmark-report.md --json /tmp/benchmark-report.json
+```
+
+The scorer writes both report files exclusively and prints `verdict: {VERDICT}`. A missing or malformed evidence file, a proposal-session overlap or a non-held-out case yields `BLOCKED`; any deterministic regression (baseline pass, candidate fail) yields `REJECT`; more candidate than baseline passes on a non-empty held-out pack with zero regressions yields `ACCEPT`; valid evidence with no regression and no improvement yields `INCONCLUSIVE`. Corrected baseline answer must equal expected exactly.
+
+### Step 4: optional workspace replay
+
+Manifest JSON: `{"source_root": "/absolute/dir", "files": ["relative/a.txt"], "adapter": "optional command"}`.
+
+```sh
+python3 -B opencode/skills/coding-benchmark/scripts/workspace_replay.py \
+  --manifest /tmp/replay-manifest.json --output /tmp/bench-replay --timeout 30
+```
+
+Replay accepts only relative paths under `source_root`; absolute paths, `..`, symlinks, missing files and escapes are refused. It copies declared files into fresh scratch, runs the optional adapter, and writes `result.json` with copied files, adapter status, changed and created files, and `cleanup_verified`. Success prints a summary and exits 0; unsafe input, missing source, symlink or existing output exits 2.
+
+### Safety and failure handling
+
+1. Freeze the specification, case pack and proposal-session exclusions before running any candidate; never edit them to force an accept.
+2. Never read `credential`, `env_secret` or `account` tables; keep real credentials and unredacted session content out of retained reports.
+3. Stop on any nonzero exit or any verdict other than `ACCEPT` when promoting a candidate. Preserve raw evidence and return scope or contract defects to planning.
+4. Delete only output directories created by the run after verifying they are under plan scratch; never delete pre-existing outputs.
+5. The completed benchmark report template is `coding-benchmark/assets/templates/designs/documents/quality/benchmark-report.md`; it records commands, digests, per-case evidence, verdict and safety checks.
 
 
 ## Prerequisites
@@ -143,7 +216,7 @@ sh tests/test-dependencies.sh
 DEPENDENCIES_LIVE=1 sh tests/test-dependencies.sh
 ```
 
-The static, coverage and mutation tiers need the development tool environments named by `PYTHON_TOOLS_VENV` and `PYTHON_RUNTIME_VENV`, installed from `dependencies/python-dev-*.txt`; `sh tests/test-tiers.sh help` prints the usage. The coverage and mutation tiers measure the gates of `opencode/AGENTS.md` section 6.3 100 % gates over the file lists in `tests/test-tiers.sh`. The template gate checks the exact inventory, per-file contracts and that each diagram export embeds its source, with planted negative controls. These checks are structural; they do not certify that a design is correct, which is the job of review.
+The static, coverage and mutation tiers need the development tool environments named by `PYTHON_TOOLS_VENV` and `PYTHON_RUNTIME_VENV`, installed from `dependencies/python-dev-*.txt`; `sh tests/test-tiers.sh help` prints the usage. The coverage and mutation tiers measure the gates of `opencode/AGENTS.md` section 6.3 100 % gates over the file lists in `tests/test-tiers.sh`. The template gate checks the exact inventory, per-file contracts and that each diagram export embeds its source, with planted negative controls. These checks are structural; they do not certify that a design is correct, which is the job of review. The coding-benchmark scripts have dedicated unit, component and e2e tests; run them directly with `python3 -B -m unittest tests.unit.test_benchmark_scripts tests.component.test_benchmark_component tests.e2e.test_benchmark_e2e`.
 
 ## Not included
 
@@ -164,3 +237,4 @@ Each template lives once, under its owning skill's `assets/templates/`; there is
 |---|---|---|---|---|
 | `diagrams/harness-architecture.drawio` | architecture | Architecture: agent-harness | README | `![Architecture: agent-harness](diagrams/harness-architecture.drawio.svg)` |
 | `diagrams/harness-request-lifecycle.drawio` | architecture | Architecture: request lifecycle | README | `![Architecture: request lifecycle](diagrams/harness-request-lifecycle.drawio.svg)` |
+| `diagrams/harness-benchmark-pipeline.drawio` | flowchart | Flowchart: benchmark pipeline | README | `![Flowchart: benchmark pipeline](diagrams/harness-benchmark-pipeline.drawio.svg)` |

@@ -19,7 +19,7 @@ Select for a new or changed user capability. Require approved product/architectu
 |---|---|---|---|---|---|
 | {slice} | {tests/unit paths/cases} | {tests/component paths/cases} | {tests/live paths/cases} | {tests/e2e paths/cases} | {commands → expected outputs} |
 
-Each slice writes unit/component/live coverage during build; E2E is written and run last through the real composition root. The quality control owns completeness, coverage and mutation thresholds.
+Each slice follows specification-first, test-first delivery: write the authoritative specification, draft every applicable unit, component, live and E2E test with an independent oracle, and create only design-approved abstraction skeletons before implementation. Capture red evidence before behavior and green evidence after it; never delete, skip or weaken tests. E2E scenarios execute last through the real composition root. The quality control owns completeness, coverage and mutation thresholds.
 
 ## Exposure decisions
 | Slice | Hidden/held state | Intended audience | Enabling command/authority | Required gate evidence | Health observation window | Disable command |

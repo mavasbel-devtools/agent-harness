@@ -51,7 +51,7 @@ Select for new code, changed test architecture, or a changed validation boundary
 | unit: tests/unit | behavior, every branch | in process, no I/O | every covered use case | with feature |
 | component: tests/component | feature/use case | fakes at ports | every covered use case | with feature |
 | live: tests/live | dependency use case | real external dependency | every covered use case | with feature |
-| E2E: tests/e2e | product use case | real composition root | every covered use case | written/run last |
+| E2E: tests/e2e | product use case | real composition root | every covered use case | drafted before implementation; run last |
 
 ### Fixtures and isolation
 
@@ -125,7 +125,7 @@ Prove the user's outcome through the real composition root and real dependency b
 
 ### E2E trigger and journey
 
-Select for each new/changed product use case or composition-root behavior. Name actor, capability, scenario identity, real runtime entry point, observable success, data state, supported environment matrix, and out-of-scope journeys. Link unit/component/live evidence; E2E is written and run last.
+Select for each new/changed product use case or composition-root behavior. Name actor, capability, scenario identity, real runtime entry point, observable success, data state, supported environment matrix, and out-of-scope journeys. Follow specification-first, test-first delivery: bind the specification and draft every applicable test with an independent oracle before implementation; capture red evidence, implement the smallest behavior, and record green evidence. E2E scenarios are drafted before implementation and run last through the real composition root; never delete, skip or weaken a test.
 
 ### Environment contract
 

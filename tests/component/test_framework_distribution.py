@@ -30,6 +30,7 @@ NAMES = (
     "knowledge",
     "diagrams",
     "trust",
+    "benchmark",
 )
 # A fault hook runs before the guard's mkdir or link on a path; it replaces
 # the source-text fault prelude of the single-file guard.

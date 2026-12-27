@@ -1,6 +1,6 @@
 # Mutation-killing cases
 
-Turn surviving code mutations into precise assertions, distinguishing valid survivors from proved equivalent changes.
+Turn surviving code mutations into precise assertions, distinguishing valid survivors from proved equivalent changes. Tests are drafted with independent oracles before implementation and must stay intact: never delete, skip or weaken a test to hide a survivor.
 
 ## Selection trigger and scope
 

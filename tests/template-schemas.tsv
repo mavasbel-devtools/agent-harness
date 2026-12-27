@@ -70,3 +70,5 @@ plans/extensions/resilience-change.md	fault;recover;inject|exercise	command;expe
 plans/extensions/security-remediation.md	vulnerability|threat;control;residual	command;expect|pass|exit	exploit|abuse|negative;rollback	threat model|sequence;source;svg
 plans/extensions/ui-ux-delivery.md	interaction;state;accessib	command;expect|pass|exit	invalid|error|negative;rollback	user flow|wireframe|component library;source;svg
 plans/selection-matrix.md	artifact;exclusion|excluded;reason	command|check|validat|verif|gate;expect|pass|reject|evidence	missing|unsupported|exclu|reject	plan.{0,220}diagram|flowchart.{0,220}selection;source;svg
+designs/documents/quality/benchmark-spec.md	benchmark;proposal|session|snapshot;mode;held.out|held out;oracle|expected;verdict	command|check|shasum|expect;pass|digest|exit	block|missing|invalid|overlap|regress	flowchart|sequence;source;svg
+designs/documents/quality/benchmark-report.md	benchmark;verdict|accept|reject|blocked|inconclusive;digest|evidence;case;baseline;candidate	command|check|expect|pass|exit	fail|missing|invalid|block|regress|reject	flowchart|sequence;source;svg

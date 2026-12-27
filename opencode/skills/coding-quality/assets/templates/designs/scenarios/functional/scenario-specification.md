@@ -2,7 +2,7 @@
 
 ## Feature
 
-Describe one user capability as observable business rules, independent of its implementation.
+Describe one user capability as observable business rules, independent of its implementation. This specification is authored before implementation; draft every applicable test with an independent oracle from it and record red evidence before behavior and green evidence after it. Never delete, skip or weaken a test.
 
 ### Selection trigger
 

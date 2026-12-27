@@ -92,6 +92,7 @@ Then `coding-planner.md` "Order of work" and `coding-builder.md` "Order of work"
    - Flat control flow, explicit names, one source of truth per value, no reflection or metaprogramming; simplify what cannot be followed instead of explaining it.
    - One README command per test tier; no generated or vendored code without its source.
    - Anything not justified in the architecture tree is removed.
+5. **Specification-first, test-first.** Every behavior has one authoritative specification before implementation. Draft every applicable test with an independent oracle and create only the design-approved abstraction skeletons before any behavior exists. Run the drafted tests and record red evidence before implementation; implement the smallest behavior that turns them green, refactor under green, then record green and final proof. Never delete, skip or weaken a test to pass a gate. E2E scenarios are drafted before implementation and execute last through the real composition root.
 
 ## 7. Git
 
