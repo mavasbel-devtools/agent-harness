@@ -18,6 +18,16 @@ Define voice for normal versus high-stakes situations, consistent action verbs, 
 
 Load `ui-ux-pro-max` explicitly for interface content. Use a focused semantic-outcome domain search such as error clarity or label wrapping, then a separate detected-stack search only if implementation needs it. Verify category/domain, top result identity, and platform/task fit. Retry once on no/off-topic result. Retain query/mode, source/skill version, verified record, chosen/rejected guidance, and rationale; do not persist unverified matches. This skill offers design guidance, not package installation.
 
+## OpenPencil content visuals
+
+When copy is shown in a UI mockup, error-state visual or notification layout, author that visual with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX; inspect existing documents with `list_documents`, pages with `list_pages` and the page tree and masters with `get_page_tree` before editing, and change only authorized frames or overrides.
+
+Save the `.fig` source inside the project workspace and export review evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; never use drawio files, hand-written SVG or ad-hoc HTML/CSS mockups as copy visuals. Missing OpenPencil tooling or authoring reference blocks the visual work. Record the document path, page ID, frame ID, exported evidence paths and authoring-reference evidence below; a design export never replaces runtime message-key, localization or announcement tests.
+
+| Copy visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {copy or error visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Required diagrams
 
 Create a **flowchart** main diagram mapping task decisions to messages, actions, and recovery. Add a **state** diagram when async notifications must be ordered or deduplicated.

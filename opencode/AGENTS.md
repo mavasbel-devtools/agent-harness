@@ -15,6 +15,8 @@ Higher-priority system and harness instructions remain authoritative. Within thi
 | Templates | The artifact's fields and structure |
 | Project artifacts | The actual decisions, commands, approvals and results |
 
+Tool roles are distinct and never interchangeable: the `open-pencil` MCP server authors UI/UX visuals for `coding-experience`; draw.io authors plan and design diagrams through `coding-diagrams`; Plannotator reviews plans and design documents.
+
 Every request loads `coding-planning`, which selects the other skills the request needs. Load a selected skill before its work and read only the templates it points to. A missing or denied skill blocks its work; reading its file is not a substitute for loading it. Skills and templates grant no permissions and waive no rule here. When two owners conflict, stop and report both sources.
 
 ## 1. The standard
@@ -33,6 +35,7 @@ Applies to every artifact, claim and outcome.
    - keep each requirement, decision, definition, command, gate, failure mode and fact in one authoritative section; later sections name that section rather than restating it;
    - retain every fact needed to execute, verify, recover from or understand the work; remove filler, duplicate rationale, duplicate tables, repeated file inventories and procedural narration that adds no new fact;
    - name every reference by its target in words (section title, file path or step title); a number may stand beside the words only when the target shows that number; evidence may cite `path:line`; invented codes such as "D4" or "A1" are never used.
+   - write every document and diagram for a person to read without decoding: no obfuscated names, compressed shorthand or codes, and no saturation of cross-references; state the fact needed to understand the artifact where it is used and link another document only for its full context; diagram labels use full readable terms.
 7. **Measurable progress, never a loop.** Every unit of work (a step, a review pass, a fix, a retry) ends with a result the user can inspect and a number recorded in the session record: steps done of total, gates green of total, or open findings by severity. A repeat is allowed only while its number improves; a repeat that does not improve stops, and the remaining work is reported with its evidence. Every loop has a stated maximum (skill `coding-planning` "Review loop").
 
 A property may be exempt only when it is meaningless for the artifact, with the reason written in it (documentation-only work has no test, coverage or mutation gate). Section 6 Code has no exemptions for code projects.

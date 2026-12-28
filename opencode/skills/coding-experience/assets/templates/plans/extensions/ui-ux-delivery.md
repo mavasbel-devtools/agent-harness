@@ -49,6 +49,14 @@ Order token/component work before screen integration, then complete accessibilit
 
 Record browser/device/viewport evidence, numeric thresholds/tolerances and gates green/total. Manual procedures need explicit pass/fail observations; an automated scan alone does not prove screen-reader behavior.
 
+## OpenPencil UI visuals
+
+Every UI visual in this plan is authored with the `open-pencil` MCP server; drawio is reserved for diagrams through `coding-diagrams` and is never a UI substitute, and hand-written SVG or ad-hoc HTML/CSS mockups are also forbidden. Call `get_authoring_reference` before writing design JSX and inspect existing documents with `list_documents`, pages with `list_pages` and masters with `get_page_tree` before edits; change only authorized pages, frames or overrides. Save each `.fig` source inside the project workspace, export review evidence from OpenPencil and list every visual below with its document path, page ID, frame ID, exported evidence paths and authoring-reference evidence. Missing OpenPencil MCP, authoring reference or export blocks the visual step and leaves no substitute artifact. Exports are design and review evidence; they never replace runtime visual, interaction or assistive-technology gates.
+
+| Planned UI visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence | Gate |
+|---|---|---|---|---|---|---|
+| {screen or component visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} | {export inspection and runtime evidence commands} |
+
 ## Required diagrams
 
 Use **flowchart** for user tasks, navigation decisions and error recovery; **state** for screen/component idle/loading/empty/error/success/focus states; **sequence** per boundary-crossing use case where asynchronous interaction matters. Wireframes are supporting experience artifacts, not a new permitted diagram kind. Main plan is **plan**.

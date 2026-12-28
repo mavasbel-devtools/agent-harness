@@ -18,6 +18,16 @@ Explicitly load `ui-ux-pro-max` before choosing guidance. Use a design-system se
 
 Explain navigation hierarchy, information priority, progressive disclosure, focus movement, data preservation, and confirmation for irreversible actions. Link screen/component authorities for layout and state details.
 
+## OpenPencil journey visuals
+
+Author every journey wireframe, state visual and annotated flow visual with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX; inspect existing documents with `list_documents`, pages with `list_pages` and the page tree, masters and overrides with `get_page_tree` before editing. Change only the pages or overrides this task authorizes, and refuse unauthorized overrides.
+
+Save each visual's source as a `.fig` file inside the project workspace and export review evidence (PNG or SVG) from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; never use drawio files, hand-written SVG or ad-hoc HTML/CSS mockups as UI substitutes. A missing OpenPencil MCP server, authoring reference or export blocks the visual work and leaves no fallback artifact. OpenPencil exports are design evidence only; they never replace runtime interaction or assistive-technology proof in the project tests.
+
+| Journey visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {journey visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Required diagrams
 
 Create a **flowchart** main diagram of the user journey with decision points, success, back/cancel, and recovery. Add a **state** diagram for asynchronous interaction states and a **sequence** per use case for user/system feedback. Wireframes may supplement these but do not replace required diagrams.

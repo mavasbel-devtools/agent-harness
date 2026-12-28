@@ -1,5 +1,15 @@
 # UI specification
 
+## OpenPencil screen and component visuals
+
+Author all annotated layouts, wireframes and anatomy drawings for screens and components with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX; inspect existing documents with `list_documents`, pages with `list_pages` and the page tree and masters with `get_page_tree` before editing. Modify only the frames or overrides the task authorizes and preserve unrelated pages, masters and components.
+
+Save each visual source as `.fig` inside the project workspace and export review evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; drawio files, hand-written SVG and ad-hoc HTML/CSS mockups are forbidden as UI substitutes. A missing OpenPencil MCP server, authoring reference or export blocks the visual work and creates no fallback. Record every visual below; exports are design evidence and never replace route, component, interaction or assistive-technology tests.
+
+| Screen or component visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {screen layout or anatomy} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Screen specification
 
 Specify one route or view so its layout, data, and transitions can be implemented without guessing.

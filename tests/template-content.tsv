@@ -5,11 +5,11 @@ designs/documents/api/graphql-contract.md	nullab|non null;resolver;authorization
 designs/documents/api/graphql-schema.graphql	schema;type query;string;domain;replace
 designs/documents/api/http-api.openapi.yaml	openapi;paths;responses;security;schemas
 designs/documents/api/event-api.asyncapi.yaml	asyncapi;channels;messages;payload;operations;protocol
-designs/documents/experience/accessibility.md	wcag|standard.{0,45}version.{0,25}level;criterion|criteria;assistive;keyboard;exception|remediat|audit finding|unresolved.{0,30}finding
-designs/documents/experience/ui-specification.md	prop|input;slot|composition;state;keyboard|focus.{0,40}key|key.{0,40}focus;aria|accessible name|role;hierarchy|priority;breakpoint|responsive;focus;navigation;loading|empty
-designs/documents/experience/content-design.md	audience;terminology|vocabulary;voice|tone;locali[sz]|translat;error|recovery
-designs/documents/experience/design-system.md	token;semantic;theme;variant|component.{0,25}state;deprecat|contribut
-designs/documents/experience/ui-ux-design.md	user|actor;journey|flow;transition|state;recovery|error;usability
+designs/documents/experience/accessibility.md	wcag|standard.{0,45}version.{0,25}level;criterion|criteria;assistive;keyboard;exception|remediat|audit finding|unresolved.{0,30}finding;openpencil;authoring;fig;export
+designs/documents/experience/ui-specification.md	prop|input;slot|composition;state;keyboard|focus.{0,40}key|key.{0,40}focus;aria|accessible name|role;hierarchy|priority;breakpoint|responsive;focus;navigation;loading|empty;openpencil;authoring;fig;export
+designs/documents/experience/content-design.md	audience;terminology|vocabulary;voice|tone;locali[sz]|translat;error|recovery;openpencil;authoring;fig;export
+designs/documents/experience/design-system.md	token;semantic;theme;variant|component.{0,25}state;deprecat|contribut;openpencil;authoring;fig;export
+designs/documents/experience/ui-ux-design.md	user|actor;journey|flow;transition|state;recovery|error;usability;openpencil;authoring;fig;export
 designs/documents/foundation/architecture-tree.md	domain;inbound;outbound;adapter;composition root
 designs/documents/foundation/implementation-design.md	compatib;regression;source|module;revers|rollback;boundary|scope;operation;invariant;state;collaborat|sequence;failure|error
 designs/documents/foundation/data-lifecycle.md	collect|generat|acquisition;purpose|permitted;sharing|recipient;retention;eras|delet|dispos
@@ -38,9 +38,9 @@ designs/scenarios/contracts/contract-test-cases.md	provider;consumer;schema;comp
 designs/scenarios/contracts/graphql-conformance-cases.md	variable;field;authori[sz];null;partial;cost|complexity
 designs/scenarios/data/data-integrity-cases.md	constraint;concurren;corrupt;restore;reconcil
 designs/scenarios/data/migration-cases.md	baseline;forward;rollback;cutover;reconcil|validat
-designs/scenarios/experience/accessibility-cases.md	assistive;criterion|criteria|standard.{0,25}version.{0,15}level;keyboard;interaction|task step|task transcript;conformance|evidence
-designs/scenarios/experience/ui-interaction-cases.md	modality|pointer|touch|keyboard;state;focus;feedback;responsive
-designs/scenarios/experience/visual-regression-cases.md	viewport;reference|baseline;capture;comparison|diff;approval
+designs/scenarios/experience/accessibility-cases.md	assistive;criterion|criteria|standard.{0,25}version.{0,15}level;keyboard;interaction|task step|task transcript;conformance|evidence;openpencil;authoring;fig;export
+designs/scenarios/experience/ui-interaction-cases.md	modality|pointer|touch|keyboard;state;focus;feedback;responsive;openpencil;authoring;fig;export
+designs/scenarios/experience/visual-regression-cases.md	viewport;reference|baseline;capture;comparison|diff;approval;openpencil;authoring;fig;export
 designs/scenarios/functional/scenario-specification.md	business|rule;example;boundary;acceptance;invariant|outcome|expected.{0,35}(?:state|result);parameter;variant;concrete|instance;expected|outcome;input;dimension;partition;oracle|expected
 designs/scenarios/operations/incident-drill-cases.md	hypothesis;role;communicat;detect;mitigat;recover
 designs/scenarios/quality/mutation-killing-cases.md	mutant;input;assertion;kill;survivor|equivalent
@@ -68,7 +68,7 @@ plans/extensions/release-deployment.md	release;version|artifact;environment;depl
 plans/extensions/research-prototype.md	hypothesis;experiment;source|evidence;uncertainty|limitation|inconclusive|bounded finding;dispos|retain|decision
 plans/extensions/resilience-change.md	fault;blast radius|contain;degrad;recover;inject|exercise
 plans/extensions/security-remediation.md	threat|vulnerability;exploit|abuse;control;residual;regression|verification
-plans/extensions/ui-ux-delivery.md	interaction;accessibility|accessible;responsive|viewport;state;usability|user
+plans/extensions/ui-ux-delivery.md	interaction;accessibility|accessible;responsive|viewport;state;usability|user;openpencil;authoring;fig;export
 plans/selection-matrix.md	evidence;artifact;exclusion|excluded;scenario;plan;diagram
 designs/documents/quality/benchmark-spec.md	benchmark;specification|contract;provenance|digest;held.out|held out;proposal|session;oracle|expected;verdict|accept|reject|blocked|inconclusive;freeze
 designs/documents/quality/benchmark-report.md	benchmark;verdict|accept|reject|blocked|inconclusive;evidence|case;baseline;candidate;digest|provenance;blocking|limit;safety|redact|cleanup

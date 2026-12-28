@@ -20,6 +20,7 @@ Produce consistent, usable behaviour, proven with real input and assistive-techn
 - The users and tasks, current screens, brand and token authority, platform and the supported input and device matrix.
 - Existing findings.
 - The skill `ui-ux-pro-max`, loaded before any guidance work.
+- The `open-pencil` MCP server with its `get_authoring_reference`, `list_documents`, `list_pages`, `get_page_tree`, authoring tools and `export_image`/`export_svg`; OpenPencil MCP is for UI/UX visuals only and drawio is reserved for diagrams through `coding-diagrams`. Missing MCP blocks visual work.
 - The selected rows of the `coding-planning` selection table; the table decides which templates are required.
 
 ## Steps
@@ -31,7 +32,13 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 1. Inspect users, tasks, current screens, token authority, platform, device matrix and existing findings.
    - Load `ui-ux-pro-max` and check each search result against the actual interaction and platform.
    - On an empty or off-topic result retry once; then label the guidance as general and record the gap. Never persist unverified guidance.
-2. Complete the templates the selection table requires for the evidence:
+2. Author every UI visual with OpenPencil through the `open-pencil` MCP server.
+   - Call `get_authoring_reference` before writing any design JSX; then inspect existing documents with `list_documents`, pages with `list_pages` and the page tree, masters and overrides with `get_page_tree`.
+   - Change only the pages, frames, components or overrides the task authorizes; never overwrite an unrelated `.fig` document, page, master or override, and refuse unauthorized overrides.
+   - Save each visual's source as a `.fig` file inside the project workspace and export review evidence (PNG or SVG) from OpenPencil. Record the document path, page ID, frame ID, exported evidence paths and authoring-reference evidence in the selected UI templates.
+   - Drawio is reserved for diagrams through `coding-diagrams`; never use `.drawio` files, hand-written SVG or ad-hoc HTML/CSS mockups as substitutes for an OpenPencil visual. A missing OpenPencil MCP server, authoring reference or export blocks visual work and creates no fallback artifact.
+   - OpenPencil exports are design and review evidence only; they never replace runtime visual-regression, interaction or assistive-technology proof.
+3. Complete the templates the selection table requires for the evidence:
    - UI interaction: the [UI/UX design](assets/templates/designs/documents/experience/ui-ux-design.md), [design system](assets/templates/designs/documents/experience/design-system.md),
      [accessibility](assets/templates/designs/documents/experience/accessibility.md) and [UI delivery](assets/templates/plans/extensions/ui-ux-delivery.md) documents,
      plus the [screen spec](assets/templates/designs/documents/experience/ui-specification.md) or [component spec](assets/templates/designs/documents/experience/ui-specification.md).
@@ -39,23 +46,26 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
    - Interface copy: the [content design](assets/templates/designs/documents/experience/content-design.md),
      when labels, error language or localization change.
    - Existing master and page overrides stay authoritative unless a change to them is authorized.
-3. Bind the token, copy and state sources instead of copying their values.
-4. Adopt the [interaction cases](assets/templates/designs/scenarios/experience/ui-interaction-cases.md)
+4. Bind the token, copy and state sources instead of copying their values.
+5. Adopt the [interaction cases](assets/templates/designs/scenarios/experience/ui-interaction-cases.md)
    and the [accessibility cases](assets/templates/designs/scenarios/experience/accessibility-cases.md);
    for visual changes add the [visual regression cases](assets/templates/designs/scenarios/experience/visual-regression-cases.md).
    - Include loading, empty and error states, long text, keyboard escape and focus return, announcements, repeated activation and cancelled async work.
    - Automated scanning cannot prove manual assistive-technology outcomes.
-5. Bind the UI delivery extension to the actual state and device checks and exposure criteria.
-6. Get the flow, state and sequence diagrams from `coding-diagrams`; wireframes are supplemental.
+6. Bind the UI delivery extension to the actual state and device checks and exposure criteria.
+7. Get the flow, state and sequence diagrams from `coding-diagrams`; wireframes are supplemental and, when showing a UI screen, are authored in OpenPencil like every other UI visual.
 
 ## Gate
 
+- Every UI visual records its OpenPencil `.fig` source path inside the project workspace, page ID, frame ID, exported evidence paths and authoring-reference evidence.
+- No drawio file, hand-written SVG or ad-hoc HTML/CSS mockup is accepted as a UI visual; drawio is reserved for diagrams through `coding-diagrams`, and OpenPencil exports never substitute for runtime proof.
 - The plan binds the real visual, interaction and manual assistive-technology checks, each with its expected result.
 - Every required state and device of the matrix has a recorded result.
 
 ## Stop and recovery
 
 - Stop on a missing required guidance resource, an inaccessible recovery path or absent device evidence.
+- Stop when the OpenPencil MCP server, `get_authoring_reference` or export is unavailable, report the missing capability and create no fallback visual.
 - Preserve entered data and existing journeys; main may hold exposure or restore a compatible prior experience.
 - Return changed criteria to planning; visual similarity is never accessibility proof.
 - No guidance call installs tools or grants permissions.
@@ -63,4 +73,5 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 ## Outputs
 
 - The completed experience documents and adopted scenarios the selection requires, at the destinations recorded in the plan.
+- The OpenPencil `.fig` document paths, page IDs, frame IDs and exported evidence paths for every UI visual.
 - The bound visual, interaction and manual gates in the plan.

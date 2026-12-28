@@ -39,6 +39,18 @@ Require `State: rename collection dialog` with closed, editing, dirty, saving an
 
 Draw each diagram with skill `coding-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
+## OpenPencil interaction visuals
+
+Author every state visual, annotated dialog frame or interaction flow visual used by these cases with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX, then inspect existing documents with `list_documents`, pages with `list_pages` and the page tree and masters with `get_page_tree`; change only authorized pages, frames or overrides.
+
+Save each visual's source as a `.fig` file inside the project workspace and export review evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; never use drawio files, hand-written SVG or ad-hoc HTML/CSS mockups as UI substitutes. Record each visual below with its document path, page ID, frame ID, exported evidence paths and authoring-reference evidence. Missing OpenPencil MCP, authoring reference or export blocks the visual work and leaves no fallback artifact.
+
+OpenPencil exports are design and review evidence only. They never replace the runtime state-transition, focus, announcement and side-effect observations required by this case file, and a design export never closes a row above.
+
+| Interaction visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {state or dialog visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Project-command bindings and binary gates
 
 The UI test owner binds exact interaction runner, browser/environment matrix, request observer, persistence verifier and cleanup commands with absolute working directories, case selectors and evidence paths. Commands are **unbound**. Pass requires every transition's text/focus/announcement and side-effect assertions, zero duplicate or late requests, all configured viewport cases passing, zero missing tagged cases and cleanup counts 0; verification commands exit 0. Unbound cancellation or dismissal behavior blocks those cases.

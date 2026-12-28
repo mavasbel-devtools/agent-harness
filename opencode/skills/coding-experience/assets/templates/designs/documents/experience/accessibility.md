@@ -22,6 +22,16 @@ Specify focus entry/order/return, error identification and summary, contrast mea
 
 For each failed criterion, record affected task, user impact, reproducible evidence, remediation owner, due date, and retest method. Record any requested exception with its exact scope, approver, expiry, accessible alternative, and remaining user harm. An approved exception does not make a failed criterion conformant: retain the failure in the report and limit any conformance claim to the scope actually proven. Closure requires the bound retest to pass or the unresolved exception to remain explicitly open.
 
+## OpenPencil accessibility visuals
+
+Author annotated focus, keyboard-order and assistive-state visuals with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX; inspect existing documents with `list_documents`, pages with `list_pages` and the page tree and existing masters with `get_page_tree` before editing, and touch only authorized pages, frames or overrides.
+
+Save each visual as a `.fig` source in the project workspace and export evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; never substitute drawio files, hand-written SVG or ad-hoc HTML/CSS mockups for UI visuals. A missing OpenPencil tool or authoring reference blocks visual work. Record the document path, page ID, frame ID, exported evidence paths and authoring-reference evidence below; design visuals never replace manual keyboard and assistive-technology observations or runtime accessibility tests.
+
+| Accessibility visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {focus or state visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Required diagrams
 
 Create a **flowchart** main diagram of keyboard/assistive task navigation, error recovery, and escape paths. Add a **state** diagram for focus and announcements across modal, validation, or asynchronous states.

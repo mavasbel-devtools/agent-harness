@@ -24,6 +24,14 @@ The versioned source of the OpenCode agent harness: its rules, profiles, skills 
 | `tests/` | not installed | Test runners, test tiers and template contracts; see Test |
 | `pyproject.toml` | not installed | Ruff and mypy settings, targeting the Python 3.9 runtime |
 
+## Tool roles
+
+| Tool | Role | Owner | Never used for |
+|---|---|---|---|
+| OpenPencil MCP server | UI/UX visual authoring: `get_authoring_reference`, document inspection, design JSX, `.fig` save, PNG/SVG export | `coding-experience` and its UI templates | Plan or design diagrams |
+| draw.io Desktop CLI | Plan and design diagrams: 14 diagram kinds, `.drawio` source plus `.drawio.svg` export, `box_check.py` | `coding-diagrams`, `AGENTS.md` section 8.4 Diagrams | UI/UX visual design |
+| Plannotator | Review of plans and design documents | `coding-planner`, `coding-planning` review rounds | Authoring visuals or diagrams |
+
 ## How the components connect
 
 ![Architecture: agent-harness](diagrams/harness-architecture.drawio.svg)
@@ -46,7 +54,7 @@ Each skill owns every template it uses under `opencode/skills/{skill}/assets/tem
 | `coding-benchmark` | Selected by `coding-planning` for behavioral harness changes; uses a read-only snapshot from `coding-knowledge` and the `coding-benchmark` scripts | `designs/documents/quality/benchmark-spec.md`; `designs/documents/quality/benchmark-report.md` |
 | `coding-data` | Selected by `coding-planning`; input authority for `coding-interfaces`, `coding-trust` and `coding-reliability`; diagrams from `coding-diagrams` | `designs/documents/foundation/{data-lifecycle,data-model}.md`; `designs/documents/governance/migration.md`; `designs/scenarios/data/{data-integrity-cases,migration-cases}.md`; `plans/extensions/data-migration.md` |
 | `coding-diagrams` | Requested for diagrams by every domain skill, `coding-planning` and `coding-knowledge`; owns `scripts/box_check.py` | `designs/diagrams/README.md` and the 14 template pairs `{kind}.drawio` + `{kind}.drawio.svg` |
-| `coding-experience` | Selected by `coding-planning`; loads `ui-ux-pro-max`; diagrams from `coding-diagrams` | `designs/documents/experience/{ui-ux-design,design-system,accessibility,ui-specification,content-design}.md`; `designs/scenarios/experience/{ui-interaction-cases,accessibility-cases,visual-regression-cases}.md`; `plans/extensions/ui-ux-delivery.md` |
+| `coding-experience` | Selected by `coding-planning`; loads `ui-ux-pro-max`; authors UI visuals through the `open-pencil` MCP server; diagrams from `coding-diagrams` | `designs/documents/experience/{ui-ux-design,design-system,accessibility,ui-specification,content-design}.md`; `designs/scenarios/experience/{ui-interaction-cases,accessibility-cases,visual-regression-cases}.md`; `plans/extensions/ui-ux-delivery.md` |
 | `coding-foundation` | Selected by `coding-planning`; diagrams from `coding-diagrams` | `designs/documents/foundation/{product-tree,architecture-tree,implementation-design}.md`; `designs/documents/governance/decision-record.md` |
 | `coding-interfaces` | Selected by `coding-planning`; uses `coding-data`; diagrams from `coding-diagrams` | `designs/documents/api/{cli-or-file-contract,graphql-contract}.md`, `event-api.asyncapi.yaml`, `http-api.openapi.yaml`, `graphql-schema.graphql`; `designs/documents/foundation/interface-contract.md`; `designs/scenarios/contracts/{api-conformance-cases,contract-test-cases,graphql-conformance-cases}.md`; `plans/extensions/api-change.md` |
 | `coding-knowledge` | Selected by `coding-planning`; hands the complete-harness retrospective report and proposal backlog to `coding-planning`; diagrams from `coding-diagrams`; owns `scripts/snapshot.py` | `designs/documents/foundation/non-code-design.md`; `designs/documents/knowledge/{reader-document,reference-capture,research,retrospective-report,session-record}.md`; `plans/extensions/{documentation-only,research-prototype}.md` |
@@ -136,6 +144,7 @@ Replay accepts only relative paths under `source_root`; absolute paths, `..`, sy
 - A POSIX `sh`, `find`, `cmp`, `sed` and `shasum` or `sha256sum` (macOS and Linux have them; tested with macOS `/bin/sh` and `dash`, see Test).
 - Python 3.9 or newer, and Node.js 20 or newer with npm. The locked dependency graph needs Node 20, although drawio alone accepts older releases.
 - Plannotator and the draw.io Desktop CLI, as `opencode/managed/dependencies.md` states. The harness checks them and never installs or updates them.
+- The `open-pencil` MCP server configured in OpenCode for UI/UX visual authoring only; the harness never installs, claims or edits its MCP configuration. Missing OpenPencil MCP blocks UI visual work with no fallback; draw.io remains the diagram authoring tool.
 
 ## Install
 

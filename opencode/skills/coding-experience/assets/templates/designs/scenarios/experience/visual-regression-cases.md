@@ -39,6 +39,18 @@ Require `Flowchart: visual baseline decision` showing readiness, capture, stabil
 
 Draw each diagram with skill `coding-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
+## OpenPencil visual evidence
+
+Author every intended design reference, annotated layout and visual-state design used by these cases with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX, then inspect existing documents with `list_documents`, pages with `list_pages` and the page tree and masters with `get_page_tree`; change only authorized pages, frames or overrides.
+
+Save each visual's source as a `.fig` file inside the project workspace and export review evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; never use drawio files, hand-written SVG or ad-hoc HTML/CSS mockups as UI substitutes. Record each design visual below with its document path, page ID, frame ID, exported evidence paths and authoring-reference evidence. Missing OpenPencil MCP, authoring reference or export blocks the visual work and leaves no fallback artifact.
+
+OpenPencil exports are design and review evidence only. They never replace the runtime baseline images, candidate captures or comparison commands required by this case file, and a design export never authorizes a baseline update or replaces visual-regression proof.
+
+| Design visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {layout or state reference} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Project-command bindings and binary gates
 
 The visual test owner binds exact capture, comparison, manifest-validation, baseline-integrity and cleanup commands with absolute working directories, capture selectors, tolerance configuration and evidence paths. These are **unbound**. Pass requires every capture present, stability and unchanged positive control within tolerance, intentional hidden-total negative rejected, zero unreviewed differences, zero unapproved baseline edits and cleanup counts 0; verifiers exit 0. Missing approved baselines, environment pins or tolerances blocks the visual result.

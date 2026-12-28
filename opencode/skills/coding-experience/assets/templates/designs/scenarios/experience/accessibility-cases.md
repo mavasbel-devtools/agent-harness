@@ -38,6 +38,18 @@ Require `Flowchart: accessible signup recovery` with entry, named email field, v
 
 Draw each diagram with skill `coding-diagrams`. Files, links, embeds, the Diagrams table and the gate follow `AGENTS.md` section 8.4 Diagrams.
 
+## OpenPencil accessibility visuals
+
+Author every annotated focus, keyboard-order or assistive-state visual used by these cases with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX, then inspect existing documents with `list_documents`, pages with `list_pages` and the page tree and masters with `get_page_tree`; change only authorized pages, frames or overrides.
+
+Save each visual's source as a `.fig` file inside the project workspace and export review evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; never use drawio files, hand-written SVG or ad-hoc HTML/CSS mockups as UI substitutes. Record each visual below with its document path, page ID, frame ID, exported evidence paths and authoring-reference evidence. Missing OpenPencil MCP, authoring reference or export blocks the visual work and leaves no fallback artifact.
+
+OpenPencil exports are design and review evidence only. They never replace runtime accessibility tests or recorded manual keyboard and assistive-technology observations, and a passing design export does not close any criterion row above.
+
+| Accessibility visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {focus or state visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Project-command bindings and binary gates
 
 The accessibility owner binds exact automated evaluation, task-runner, inventory and cleanup commands with absolute working directories, environment selectors and report paths. Manual rows bind a named reviewer, scripted procedure, evidence path and an exact report-verifier command; manual review is not an executable placeholder. Commands and numeric targets are **unbound**. Pass requires all task observations in every supported environment, zero violated selected requirements, measured values within bound limits, complete signed manual evidence, exactly one subscription on positive flow, zero on rejected flows and cleanup counts 0; report verifiers exit 0. An automated-only run cannot close unperformed manual rows.

@@ -24,6 +24,16 @@ Specify supported component variants by purpose, size, emphasis, and interaction
 
 Inventory consuming components, deprecated tokens, replacements, migration order, versioning, and visual baseline approval. Explain how theme switching and page overrides remain deterministic.
 
+## OpenPencil design-system visuals
+
+Author token swatches, theme boards and component variant fixtures with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX, then inspect existing documents with `list_documents`, pages with `list_pages` and the page tree with masters using `get_page_tree`. Read existing master components, variables and page overrides before proposing edits; change only authorized overrides, refuse unauthorized overrides and leave unrelated pages and components unchanged.
+
+Save each visual source as `.fig` inside the project workspace and export theme and variant evidence from OpenPencil. Drawio is reserved for diagrams through `coding-diagrams`; drawio files, hand-written SVG and ad-hoc HTML/CSS mockups are forbidden as UI substitutes. Missing OpenPencil MCP, authoring reference or export blocks the visual work without changing existing visuals; exports never replace runtime contrast or visual-regression tests.
+
+| System visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
+|---|---|---|---|---|---|
+| {token or variant visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+
 ## Required diagrams
 
 Create an **architecture** main diagram of primitive, semantic, and component token layers, theme bindings, and override direction. Add a **flowchart** of master/page resolution and invalid-token rejection. Visual swatches are supplemental.
