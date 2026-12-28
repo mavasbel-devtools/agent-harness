@@ -95,6 +95,32 @@ python3 -B opencode/skills/coding-benchmark/scripts/workspace_replay.py \
 Writes `{replay-dir}/result.json` with copied files, adapter status/output, changed and created files and
 `cleanup_verified`. Exit 0 prints a summary; unsafe paths, missing sources, symlinks or existing output exit 2.
 
+### 6. Contract-probe lane
+
+Use `contract-probe` for deterministic script, schema, ordering and CLI contract changes. It separates visible case
+inputs from oracle checks: the adapter never receives oracle checks or expected values.
+
+```sh
+python3 -B opencode/skills/coding-benchmark/scripts/build_probes.py \
+  --config {probe-config.json} --output {probe-pack}
+
+python3 -B opencode/skills/coding-benchmark/scripts/run_probe_benchmark.py \
+  --spec {spec.json} --case-pack {probe-pack} \
+  --candidate {candidate-opencode-dir} --baseline {baseline-opencode-dir} \
+  --adapter "python3 -B opencode/skills/coding-benchmark/adapters/contract_probe.py" \
+  --output {evidence-dir} --timeout 30
+
+python3 -B opencode/skills/coding-benchmark/scripts/score_probe_benchmark.py \
+  --spec {spec.json} --case-pack {probe-pack} --evidence {evidence-dir} \
+  --output {report.md} --json {report.json}
+```
+
+The visible case contains `{"schema":"benchmark-case/v2","id":"case-0001","lane":"contract-probe","input":{},"timeout_seconds":30}`.
+The adapter materializes declared base64 fixture files in a fresh workspace, replaces `{arm}` in argv with the arm
+directory, runs the argv list without a shell, captures `exit_code`, bounded `stdout`/`stderr`, and named read-only
+SQLite query rows. Oracle checks are `observation_equals`, `observation_contains_all` and `observation_forbidden`.
+The pack writes `manifest.json`, `cases.jsonl` and `oracles.json` exclusively; an existing output exits 2.
+
 ## Verdicts
 
 | Condition | Verdict |
