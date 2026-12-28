@@ -40,6 +40,7 @@ Decide from recorded use, not from opinion, what each harness artifact should ke
 ### Harness retrospective
 
 - The window, at most seven days.
+- Optional session id for a focused latest-first snapshot of one session.
 - The repository path and its complete harness inventory.
 - The snapshot the script writes.
 - The report and proposal template path.
@@ -74,7 +75,8 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
    Generate it with `git -C {repository} ls-files | LC_ALL=C sort` and record one row per path; omit none.
 2. Inspect the window, the inventory and the OpenCode data path.
 3. Run `scripts/snapshot.py`; its method is in [snapshot method](references/snapshot.md).
-4. Query the snapshot and attribute tool calls, script executions and template reads to inventory artifacts with session, part and query evidence.
+   The snapshot orders sessions and messages latest-first; pass `--session ID` to focus one recently updated session.
+4. Query the snapshot from the latest sessions and latest messages first, and attribute tool calls, script executions and template reads to inventory artifacts with session, part and query evidence.
 5. Fill [retrospective report and proposals](assets/templates/designs/documents/knowledge/retrospective-report.md).
 6. Classify every inventory artifact keep, improve, cut, create or no signal with its evidence.
    Allow zero, one or many findings and proposals per artifact, including cross-artifact workflow proposals that optimize the complete harness.

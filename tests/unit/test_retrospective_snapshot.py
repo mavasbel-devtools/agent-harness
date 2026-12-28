@@ -469,6 +469,9 @@ class EdgeBehaviourTest(unittest.TestCase):
             sessions = snapshot.read_window(database, WINDOW).sessions
         expected = [
             snapshot.SessionRow(
+                "ses_b", None, "", "", "", "", "", 3000, 4000, 0.0, 0, 2, 3, 4, 5
+            ),
+            snapshot.SessionRow(
                 "ses_a",
                 "parent",
                 "slugv",
@@ -484,9 +487,6 @@ class EdgeBehaviourTest(unittest.TestCase):
                 33,
                 44,
                 55,
-            ),
-            snapshot.SessionRow(
-                "ses_b", None, "", "", "", "", "", 3000, 4000, 0.0, 0, 2, 3, 4, 5
             ),
         ]
         self.assertEqual(sessions, expected)
@@ -539,13 +539,13 @@ class EdgeBehaviourTest(unittest.TestCase):
             result = snapshot.read_window(database, WINDOW)
         expected = [
             snapshot.MessageRow(
-                "msg_bad", "ses_cols", 7, "user", 500, "[unparsable]", None
+                "msg_text", "ses_cols", 10, "assistant", 500, "plain", "boom"
             ),
             snapshot.MessageRow(
                 "msg_dict", "ses_cols", 9, "assistant", 500, "in ~/x", "Abort"
             ),
             snapshot.MessageRow(
-                "msg_text", "ses_cols", 10, "assistant", 500, "plain", "boom"
+                "msg_bad", "ses_cols", 7, "user", 500, "[unparsable]", None
             ),
         ]
         self.assertEqual(result.messages, expected)
@@ -840,7 +840,7 @@ class EdgeBehaviourTest(unittest.TestCase):
                 "m_a",
                 "s-1",
                 "assistant",
-                0,
+                1,
                 500,
                 500,
                 dump(
@@ -857,7 +857,7 @@ class EdgeBehaviourTest(unittest.TestCase):
                 "m_b",
                 "s-1",
                 "assistant",
-                1,
+                0,
                 500,
                 500,
                 dump(
@@ -928,7 +928,7 @@ class EdgeBehaviourTest(unittest.TestCase):
         add_session(database, "ses_art", 1000)
         insert = "insert into session_part values (?,?,?,?,?,?,?,?)"
         database.execute(
-            insert, ("msg_bad", "ses_art", 0, "tool", None, 500, 500, "{bad")
+            insert, ("msg_0_bad", "ses_art", 0, "tool", None, 500, 500, "{bad")
         )
         valid: dict[str, object] = {
             "type": "tool",
@@ -939,11 +939,11 @@ class EdgeBehaviourTest(unittest.TestCase):
             },
         }
         database.execute(
-            insert, ("msg_art", "ses_art", 1, "tool", None, 500, 500, dump(valid))
+            insert, ("msg_1_art", "ses_art", 1, "tool", None, 500, 500, dump(valid))
         )
         result = snapshot.read_window(database, WINDOW)
         expected_artifacts: list[snapshot.ArtifactRow] = [
-            snapshot.ArtifactRow("ses_art", "msg_art", "skill", "coding-diagrams")
+            snapshot.ArtifactRow("ses_art", "msg_1_art", "skill", "coding-diagrams")
         ]
         self.assertEqual(result.artifacts, expected_artifacts)
 
@@ -1065,6 +1065,135 @@ class EdgeBehaviourTest(unittest.TestCase):
         result = snapshot.read_window(database, WINDOW)
         self.assertEqual(result.unparsable, 4)
         self.assertEqual(result.oversized, 4)
+
+
+class ReverseOrderTest(unittest.TestCase):
+    """Latest activity and messages come first; `--session` narrows the source."""
+
+    def test_latest_updated_sessions_messages_and_parts_are_first(self) -> None:
+        """Sessions sort by update time, messages by descending seq, parts ascend.
+
+        Scenario: snapshot/create/unit/positive
+        """
+        database = connection()
+        add_session(database, "ses_old", 1_000)
+        database.execute(
+            "update session_v2 set time_updated = 4_000 where id = 'ses_old'"
+        )
+        add_session(database, "ses_new", 2_000)
+        database.execute(
+            "update session_v2 set time_updated = 9_000 where id = 'ses_new'"
+        )
+        add_session(database, "ses_tie", 3_000)
+        database.execute(
+            "update session_v2 set time_updated = 4_000 where id = 'ses_tie'"
+        )
+        add_message(database, "msg_low", "ses_new", "assistant", {"text": "low"})
+        database.execute(
+            "update session_message set seq = 1, time_updated = 9_000"
+            " where id = 'msg_low'"
+        )
+        add_message(database, "msg_high", "ses_new", "assistant", {"text": "high"})
+        database.execute(
+            "update session_message set seq = 2, time_updated = 9_000"
+            " where id = 'msg_high'"
+        )
+        add_part(
+            database, "msg_high", "ses_new", 0, "text", {"type": "text", "text": "a"}
+        )
+        add_part(
+            database, "msg_high", "ses_new", 1, "text", {"type": "text", "text": "b"}
+        )
+        result = snapshot.read_window(database, WINDOW)
+        session_ids = [row.id for row in result.sessions]
+        message_ids = [row.id for row in result.messages]
+        part_ids = [(row.message_id, row.ordinal) for row in result.parts]
+        expected_sessions = ["ses_new", "ses_tie", "ses_old"]
+        expected_messages = ["msg_high", "msg_low"]
+        expected_parts = [("msg_high", 0), ("msg_high", 1)]
+        self.assertEqual(session_ids, expected_sessions)
+        self.assertEqual(message_ids, expected_messages)
+        self.assertEqual(part_ids, expected_parts)
+
+    def test_orphan_part_sorts_between_known_messages(self) -> None:
+        """An orphan part ranks after the first message and before the second.
+
+        Scenario: snapshot/create/unit/positive
+        """
+        database = connection()
+        add_session(database, "ses_order", 1_000)
+        add_message(database, "msg_a", "ses_order", "assistant", {"text": "a"})
+        database.execute(
+            "update session_message set seq = 2, time_updated = 1_000"
+            " where id = 'msg_a'"
+        )
+        add_message(database, "msg_b", "ses_order", "assistant", {"text": "b"})
+        database.execute(
+            "update session_message set seq = 1, time_updated = 1_000"
+            " where id = 'msg_b'"
+        )
+        add_part(
+            database, "msg_a", "ses_order", 0, "text", {"type": "text", "text": "a"}
+        )
+        add_part(
+            database, "msg_b", "ses_order", 0, "text", {"type": "text", "text": "b"}
+        )
+        orphan = "insert into session_part values (?,?,?,?,?,?,?,?)"
+        database.execute(
+            orphan,
+            (
+                "msg_z",
+                "ses_order",
+                0,
+                "text",
+                None,
+                1_000,
+                1_000,
+                dump({"type": "text", "text": "z"}),
+            ),
+        )
+        result = snapshot.read_window(database, WINDOW)
+        part_ids = [row.message_id for row in result.parts]
+        expected_parts = ["msg_a", "msg_z", "msg_b"]
+        self.assertEqual(part_ids, expected_parts)
+
+    def test_session_option_returns_only_that_updated_session(self) -> None:
+        """A named session excludes other sessions and an inactive target is empty.
+
+        Scenario: snapshot/create/unit/positive
+        """
+        database = connection()
+        add_session(database, "ses_keep", 1_000)
+        database.execute(
+            "update session_v2 set time_updated = 5_000 where id = 'ses_keep'"
+        )
+        add_session(database, "ses_drop", 2_000)
+        database.execute(
+            "update session_v2 set time_updated = 5_000 where id = 'ses_drop'"
+        )
+        add_message(database, "msg_keep", "ses_keep", "assistant", {"text": "keep"})
+        add_message(database, "msg_drop", "ses_drop", "assistant", {"text": "drop"})
+        result = snapshot.read_window(database, WINDOW, "ses_keep")
+        session_ids = [row.id for row in result.sessions]
+        message_ids = [row.id for row in result.messages]
+        expected_sessions = ["ses_keep"]
+        expected_messages = ["msg_keep"]
+        self.assertEqual(session_ids, expected_sessions)
+        self.assertEqual(message_ids, expected_messages)
+        stale = snapshot.read_window(database, snapshot.Window(0, 4_000), "ses_keep")
+        self.assertEqual((stale.sessions, stale.messages), ([], []))
+
+    def test_session_argument_parsing_and_blank_refusal(self) -> None:
+        """`--session` is optional, retained in options, and an empty id refuses.
+
+        Scenario: snapshot/refuse/unit/negative
+        """
+        parsed = snapshot.parse_args(["--out", "o", "--session", "ses_target"])
+        self.assertEqual(parsed.session, "ses_target")
+        self.assertIsNone(snapshot.parse_args(["--out", "o"]).session)
+        with self.assertRaises(snapshot.Refusal) as caught:
+            snapshot.parse_args(["--out", "o", "--session", "   "])
+        self.assertIn("non-empty", str(caught.exception))
 
 
 if __name__ == "__main__":

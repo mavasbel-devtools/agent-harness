@@ -16,13 +16,17 @@ The script never reads `credential`, `env_secret` or `account`. It names its fiv
 
 Every text passes `redact` before storage. Home paths become `~`, and secret-looking values become `[redacted: {kind}]`. An oversized payload is stored as `[oversized]`, and a text that is only a secret keeps its placeholder, never the original.
 
-## Window
+## Window and order
 
-The window ends at `--now` (default the current UTC time) and starts `--days` before it. `--days` defaults to `7` and accepts a positive integer up to `7`. A fixed `--now` makes two runs identical.
+The window covers sessions whose `time_updated` falls in `[start, end)`, where the window ends at `--now` (default the current UTC time) and starts `--days` before it. `--days` defaults to `7` and accepts a positive integer up to `7`. A fixed `--now` makes two runs identical.
+
+Sessions are stored latest-first by `time_updated` descending, then session id descending. Messages are stored latest-first by sequence descending, then message id descending. Parts within one message stay in ordinal order so a message reads from start to end. The snapshot records `meta.order = latest-first`.
+
+Pass `--session ID` to restrict the snapshot to one session. The session must still have `time_updated` inside the window; an empty id is refused with exit `2`.
 
 ## Invocation
 
-    python3 -B snapshot.py --out PATH [--days N] [--now ISO8601] [--source PATH]
+    python3 -B snapshot.py --out PATH [--days N] [--now ISO8601] [--source PATH] [--session ID]
 
 On success the command prints one line: `snapshot {path}: {sessions} sessions, {messages} messages, {parts} parts`, and exits `0`.
 

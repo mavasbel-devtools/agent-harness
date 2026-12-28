@@ -653,6 +653,52 @@ class SnapshotCommandTests(unittest.TestCase):
         self.assertTrue(result.stderr.startswith("snapshot: "), result.stderr)
         self.assertFalse(output.exists())
 
+    def test_cli_orders_latest_messages_first_and_filters_session(self) -> None:
+        """The snapshot lists the newest message first and `--session` narrows it.
+
+        Scenario: snapshot/create/e2e/positive
+        """
+        full = self.root / "reverse.db"
+        result = self.run_cli(*self.snapshot_argv(full))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        narrow = self.root / "session.db"
+        narrowed = self.run_cli(*self.snapshot_argv(narrow, "--session", "ses_fixture"))
+        self.assertEqual(narrowed.returncode, 0, narrowed.stderr)
+        for path in (full, narrow):
+            connection = sqlite3.connect(str(path))
+            try:
+                message_rows = cast(
+                    "list[tuple[object, ...]]",
+                    connection.execute(
+                        "select id from message order by rowid"
+                    ).fetchall(),
+                )
+                session_rows = cast(
+                    "list[tuple[object, ...]]",
+                    connection.execute("select id from session").fetchall(),
+                )
+            finally:
+                connection.close()
+            message_ids = [row[0] for row in message_rows]
+            session_ids = [row[0] for row in session_rows]
+            expected_messages = ["msg_old", "msg_new"]
+            expected_sessions = ["ses_fixture"]
+            self.assertEqual(message_ids, expected_messages)
+            self.assertEqual(session_ids, expected_sessions)
+        self.assertEqual(self.meta(narrow)["order"], "latest-first")
+
+    def test_cli_refuses_blank_session_id(self) -> None:
+        """A blank `--session` value exits 2 and creates no output.
+
+        Scenario: snapshot/refuse/e2e/negative
+        """
+        output = self.root / "blank-session.db"
+        result = self.run_cli(*self.snapshot_argv(output, "--session", "  "))
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("non-empty session id", result.stderr)
+        self.assertFalse(output.exists())
+
     def test_cli_script_imports_without_running(self) -> None:
         """Importing the script runs no snapshot and exposes one entry point."""
         # Covers the false arc of the module's `__main__` guard.

@@ -3,7 +3,8 @@
 # the script is installed into a skill folder, which is no package (INP001).
 """Windowed, read-only snapshot of the OpenCode session database.
 
-Run `python3 -B snapshot.py --out PATH [--days N] [--now ISO8601] [--source PATH]`.
+Run `python3 -B snapshot.py --out PATH [--days N] [--now ISO8601] [--source PATH]
+[--session ID]`.
 The script reads the five allowed source tables, redacts home paths and the
 named secret patterns, bounds every text and writes seven snapshot tables.
 Success prints one line and exits 0; a refusal prints one line on standard
@@ -18,8 +19,13 @@ import re
 import sqlite3
 import sys
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
-from typing import NamedTuple, cast
+from typing import TYPE_CHECKING, NamedTuple, Optional, cast
+
+# pragma: no mutate  equivalent: AddNot: the guarded import affects no runtime value
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 MAX_DAYS = 7
 TEXT_LIMIT = 2000
@@ -91,6 +97,7 @@ class Options(NamedTuple):
     days: int
     now_ms: int
     source: str
+    session: str | None
 
 
 class Window(NamedTuple):
@@ -322,8 +329,14 @@ def _default_source() -> str:
 
 
 def parse_args(argv: list[str]) -> Options:
-    """Parse exactly `--out`, `--days`, `--now` and `--source`."""
-    flags = {"--out": "out", "--days": "days", "--now": "now", "--source": "source"}
+    """Parse exactly `--out`, `--days`, `--now`, `--source` and `--session`."""
+    flags = {
+        "--out": "out",
+        "--days": "days",
+        "--now": "now",
+        "--source": "source",
+        "--session": "session",
+    }
     values: dict[str, str] = {"days": str(DEFAULT_DAYS), "source": _default_source()}
     index = 0
     # A missing value refuses before index advances, so index never passes len.
@@ -361,7 +374,11 @@ def parse_args(argv: list[str]) -> Options:
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     if "now" in values:
         now_ms = _parse_now(values["now"])
-    return Options(values["out"], days, now_ms, values["source"])
+    session = values.get("session")
+    if session is not None and not session.strip():
+        message = "--session requires a non-empty session id"
+        raise Refusal(message)
+    return Options(values["out"], days, now_ms, values["source"], session)
 
 
 def window_bounds(now_ms: int, days: int) -> Window:
@@ -484,10 +501,22 @@ def _message(
     )
 
 
+def _window_parameters(
+    bounds: tuple[int, int],
+    session: Optional[str],  # noqa: UP045 - no union operator on this line
+) -> tuple[object, ...]:
+    """Return parameters for recent activity and an optional session filter."""
+    start_ms, end_ms = bounds
+    return (session, session, start_ms, end_ms)
+
+
 def _read_sessions(
-    connection: sqlite3.Connection, bounds: tuple[int, int]
+    connection: sqlite3.Connection,
+    bounds: tuple[int, int],
+    session: Optional[str],  # noqa: UP045 - no union operator on this line
 ) -> list[SessionRow]:
-    """Return every session created inside the window."""
+    """Return every recently updated session, latest first."""
+    parameters = _window_parameters(bounds, session)
     return [
         SessionRow(
             _text(row[0]),
@@ -511,28 +540,33 @@ def _read_sessions(
             "select s.id, s.parent_id, s.slug, s.title, s.directory, s.agent,"
             " s.model, s.time_created, s.time_updated, s.cost, s.tokens_input,"
             " s.tokens_output, s.tokens_reasoning, s.tokens_cache_read,"
-            " s.tokens_cache_write from session_v2 s"
-            " where s.time_created >= ? and s.time_created < ?"
-            " order by s.time_created",
-            bounds,
+            " s.tokens_cache_write from session_v2 s where"
+            " (? is null or s.id = ?)"
+            " and s.time_updated >= ? and s.time_updated < ?"
+            " order by s.time_updated desc, s.id desc",
+            parameters,
         )
     ]
 
 
 def _read_messages(
-    connection: sqlite3.Connection, bounds: tuple[int, int]
+    connection: sqlite3.Connection,
+    bounds: tuple[int, int],
+    session: Optional[str],  # noqa: UP045 - no union operator on this line
 ) -> tuple[list[MessageRow], dict[str, list[dict[str, object]]], int]:
-    """Return the messages, their content items and the unparsable count."""
+    """Return the messages latest first, their content items and unparsable count."""
     messages: list[MessageRow] = []
     contents: dict[str, list[dict[str, object]]] = {}
     unparsable = 0
+    parameters = _window_parameters(bounds, session)
     for row in _rows(
         connection,
         "select m.id, m.session_id, m.type, m.seq, m.time_created, m.data"
-        " from session_message m join session_v2 s on s.id = m.session_id"
-        " where s.time_created >= ? and s.time_created < ?"
-        " order by m.session_id, m.seq",
-        bounds,
+        " from session_message m join session_v2 s on s.id = m.session_id where"
+        " (? is null or s.id = ?)"
+        " and s.time_updated >= ? and s.time_updated < ?"
+        " order by m.session_id, m.seq desc, m.id desc",
+        parameters,
     ):
         message, items, broken = _message(row)
         messages.append(message)
@@ -542,21 +576,25 @@ def _read_messages(
 
 
 def _read_source_parts(
-    connection: sqlite3.Connection, bounds: tuple[int, int]
+    connection: sqlite3.Connection,
+    bounds: tuple[int, int],
+    session: Optional[str],  # noqa: UP045 - no union operator on this line
 ) -> tuple[list[PartRow], set[str], int, int]:
     """Return new-format parts, their message ids, oversized and unparsable counts."""
     parts: list[PartRow] = []
     with_parts: set[str] = set()
     oversized = 0
     unparsable = 0
+    parameters = _window_parameters(bounds, session)
     for row in _rows(
         connection,
         "select p.message_id, p.session_id, p.ordinal, p.type, p.data,"
         " p.time_created from session_part p"
-        " join session_v2 s on s.id = p.session_id"
-        " where s.time_created >= ? and s.time_created < ?"
-        " order by p.message_id, p.ordinal",
-        bounds,
+        " join session_v2 s on s.id = p.session_id where"
+        " (? is null or s.id = ?)"
+        " and s.time_updated >= ? and s.time_updated < ?"
+        " order by p.session_id, p.message_id, p.ordinal",
+        parameters,
     ):
         message_id = _text(row[0])
         with_parts.add(message_id)
@@ -623,17 +661,21 @@ def _read_old_parts(
 
 
 def _read_instructions(
-    connection: sqlite3.Connection, bounds: tuple[int, int]
+    connection: sqlite3.Connection,
+    bounds: tuple[int, int],
+    session: Optional[str],  # noqa: UP045 - no union operator on this line
 ) -> tuple[list[InstructionRow], int]:
     """Return every instruction value of the window and the unparsable count."""
     instructions: list[InstructionRow] = []
     unparsable = 0
+    parameters = _window_parameters(bounds, session)
     for row in _rows(
         connection,
         "select i.session_id, i.current_values from instruction_state i"
-        " join session_v2 s on s.id = i.session_id"
-        " where s.time_created >= ? and s.time_created < ?",
-        bounds,
+        " join session_v2 s on s.id = i.session_id where"
+        " (? is null or s.id = ?)"
+        " and s.time_updated >= ? and s.time_updated < ?",
+        parameters,
     ):
         try:
             values = _mapping(cast("object", json.loads(_text(row[1]))))
@@ -669,26 +711,33 @@ def _read_rules(
     return rules
 
 
-def read_window(connection: sqlite3.Connection, window: Window) -> Snapshot:
-    """Read the five allowed tables of `window` into one snapshot."""
+def read_window(
+    connection: sqlite3.Connection,
+    window: Window,
+    session: Optional[str] = None,  # noqa: UP045 - no union operator on this line
+) -> Snapshot:
+    """Read the five allowed tables of `window` into one latest-first snapshot."""
     _verify_tables(connection)
     bounds = (window.start_ms, window.end_ms)
-    sessions = _read_sessions(connection, bounds)
-    messages, contents, unparsable = _read_messages(connection, bounds)
-    parts, with_parts, oversized, broken_parts = _read_source_parts(connection, bounds)
+    sessions = _read_sessions(connection, bounds, session)
+    messages, contents, unparsable = _read_messages(connection, bounds, session)
+    parts, with_parts, oversized, broken_parts = _read_source_parts(
+        connection, bounds, session
+    )
     old_parts, old_artifacts, old_oversized = _read_old_parts(
         messages, contents, with_parts
     )
     unparsable += broken_parts
     parts.extend(old_parts)
-    parts.sort(key=_part_key)
-    instructions, broken = _read_instructions(connection, bounds)
+    message_order = {message.id: index for index, message in enumerate(messages)}
+    parts.sort(key=partial(_part_key, message_order=message_order))
+    instructions, broken = _read_instructions(connection, bounds, session)
     return Snapshot(
         window,
         sessions,
         messages,
         parts,
-        _artifacts(connection, bounds) + old_artifacts,
+        _artifacts(connection, bounds, session) + old_artifacts,
         instructions,
         _read_rules(connection, instructions),
         unparsable + broken,
@@ -696,22 +745,34 @@ def read_window(connection: sqlite3.Connection, window: Window) -> Snapshot:
     )
 
 
-def _part_key(part: PartRow) -> tuple[str, int]:
-    """Return the sort key of one part row."""
-    return part.message_id, part.ordinal
+def _part_key(
+    part: PartRow, message_order: Mapping[str, int]
+) -> tuple[str, int, str, int]:
+    """Return the latest-first message order with ordinal order inside a message."""
+    return (
+        part.session_id,
+        message_order.get(part.message_id, 0),
+        part.message_id,
+        part.ordinal,
+    )
 
 
 def _artifacts(
-    connection: sqlite3.Connection, bounds: tuple[int, int]
+    connection: sqlite3.Connection,
+    bounds: tuple[int, int],
+    session: Optional[str],  # noqa: UP045 - no union operator on this line
 ) -> list[ArtifactRow]:
     """Return one artifact use per attributed tool path of the window."""
     uses: list[ArtifactRow] = []
+    parameters = _window_parameters(bounds, session)
     for row in _rows(
         connection,
         "select p.session_id, p.message_id, p.data from session_part p"
         " join session_v2 s on s.id = p.session_id"
-        " where p.type = 'tool' and s.time_created >= ? and s.time_created < ?",
-        bounds,
+        " where p.type = 'tool' and (? is null or s.id = ?)"
+        " and s.time_updated >= ? and s.time_updated < ?"
+        " order by p.session_id, p.message_id, p.ordinal",
+        parameters,
     ):
         try:
             data = _mapping(cast("object", json.loads(_text(row[2]))))
@@ -747,6 +808,7 @@ def _meta(snapshot: Snapshot) -> Meta:
         "window_end_ms": str(windows.end_ms),
         "days": str(snapshot.days),
         "redaction": "1",
+        "order": "latest-first",
     }
     meta.update({key: str(value) for key, value in counts.items()})
     return meta
@@ -811,7 +873,11 @@ def _run(argv: list[str]) -> str:
     status = source.stat()
     connection = sqlite3.connect(source.resolve().as_uri() + "?mode=ro", uri=True)
     try:
-        snapshot = read_window(connection, window_bounds(options.now_ms, options.days))
+        snapshot = read_window(
+            connection,
+            window_bounds(options.now_ms, options.days),
+            options.session,
+        )
     except Refusal as error:
         message = f"source {options.source}: {error}"
         raise Refusal(message) from error

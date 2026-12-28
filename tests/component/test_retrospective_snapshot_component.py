@@ -334,7 +334,7 @@ class SnapshotComponentTests(unittest.TestCase):
         self.assertEqual(code, 0, stderr)
         connection = self.output_connection()
         meta = meta_rows(connection)
-        self.assertEqual(len(meta), 17)
+        self.assertEqual(len(meta), 18)
         counters = sorted(key for key in meta if key.startswith("rows_"))
         self.assertEqual(len(counters), 8)
         for key in counters:

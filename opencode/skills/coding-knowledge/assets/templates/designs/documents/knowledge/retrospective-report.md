@@ -7,12 +7,14 @@ One repository-ready report per retrospective run over the complete harness, dec
 | Parameter | Value |
 |---|---|
 | Window | {start} to {end}, at most seven days |
+| Order | latest-first: sessions by update time, messages by descending sequence |
+| Session filter | {all recently updated sessions, or one session id} |
 | Snapshot | {absolute path in scratch} |
 | Source | {absolute source database path} |
 | Snapshot summary | `snapshot {path}: {sessions} sessions, {messages} messages, {parts} parts` |
 | Refused or redacted | {none, or the refusal reason and the redaction applied} |
 
-State the window, the `--days` value and the `--now` value used for the snapshot. A refused or redacted window is reported as such before any claim.
+State the window, the `--days` value, the `--now` value and any `--session` value used for the snapshot. Read the latest sessions and latest messages first. A refused or redacted window is reported as such before any claim.
 
 ## Complete artifact inventory
 
