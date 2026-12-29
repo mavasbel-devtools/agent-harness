@@ -70,5 +70,5 @@ plans/extensions/resilience-change.md	fault;blast radius|contain;degrad;recover;
 plans/extensions/security-remediation.md	threat|vulnerability;exploit|abuse;control;residual;regression|verification
 plans/extensions/ui-ux-delivery.md	interaction;accessibility|accessible;responsive|viewport;state;usability|user;openpencil;authoring;fig;export
 plans/selection-matrix.md	evidence;artifact;exclusion|excluded;scenario;plan;diagram
-designs/documents/quality/benchmark-spec.md	benchmark;specification|contract;provenance|digest;held.out|held out;proposal|session;oracle|expected;verdict|accept|reject|blocked|inconclusive;freeze
-designs/documents/quality/benchmark-report.md	benchmark;verdict|accept|reject|blocked|inconclusive;evidence|case;baseline;candidate;digest|provenance;blocking|limit;safety|redact|cleanup
+designs/documents/quality/benchmark-spec.md	benchmark;specification|contract;provenance|digest;held.out|held out;proposal|session;oracle|expected;verdict|accept|reject|blocked|inconclusive;freeze;lane|contract-probe|decision-point;hidden|oracles;gate|decision
+designs/documents/quality/benchmark-report.md	benchmark;verdict|accept|reject|blocked|inconclusive;evidence|case|baseline|candidate|digest|provenance;blocking|limit;safety|redact|cleanup;proposal|gate|decision;integration|allow;oracle

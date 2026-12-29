@@ -11,6 +11,8 @@ new digests. The machine-readable JSON block is the contract consumed by the ben
 | Proposal authority | {absolute document path and section} |
 | Snapshot digest | {SHA-256 of the read-only snapshot} |
 | Mode | {decision-point or workspace-replay} |
+| Lane | {contract-probe, decision-point, workspace-replay or direct} |
+| Proposal id | {proposal id} |
 | Case cap | {integer >= 1} |
 | Seed | {integer} |
 | Frozen at | {ISO-8601 timestamp} |
@@ -21,6 +23,33 @@ Create a **sequence** diagram of snapshot, case-pack freeze, baseline and candid
 benchmark spans awaited calls between these stages; otherwise a **flowchart** of the verdict decision is sufficient.
 Draw each diagram with skill `coding-diagrams`. Keep each diagram source `.drawio` beside its `.svg` export, embed the
 export once in this document, list it in the Diagrams table, and run the diagram gate in `AGENTS.md` section 8.4 Diagrams.
+
+## Proposal and lane contract
+
+Record the proposal authority in a `benchmark-proposal/v1` JSON document before building cases. The proposal fields
+are `proposal_id`, `class` (`keep`, `improve`, `cut` or `create`), `lane`, `target_artifacts`, `proposal_sessions`,
+`probe_config` and `spec` for `contract-probe`, `direct_reason` for `direct`, and the acceptance gate commands.
+
+| Lane | Use when | Required case contract |
+|---|---|---|
+| `contract-probe` | Deterministic script, schema, ordering or CLI contract | Probe configuration and hidden oracle checks |
+| `decision-point` | Rule, profile, skill or template behavior | Configured answer adapter; otherwise `BLOCKED` |
+| `workspace-replay` | Filesystem change with a declared file manifest | Manifest and optional adapter |
+| `direct` | Non-behavioral change | Recorded `direct_reason`; no case pack |
+
+`proposal_gate.py` requires the proposal, probe configuration and specification to agree on `proposal_sessions` and
+`benchmark_id`. The proposal gate treats `decision-point` and `workspace-replay` as `BLOCKED` until a configured
+adapter exists.
+
+## Contract-probe pack
+
+A `contract-probe` configuration uses schema `benchmark-probe-config/v1` and lists cases with `id`, `source_session`,
+`input` (`files_b64` and `command`) and `oracle` (`checks`). The builder writes `manifest.json`, `cases.jsonl` and
+`oracles.json`. Each visible case carries only `schema` (`benchmark-case/v2`), `id`, `lane` (`contract-probe`), `input`
+and `timeout_seconds`; expected answers and `observation_equals`, `observation_contains_all` and
+`observation_forbidden` checks stay in `oracles.json` and are never sent to the adapter. The adapter receives the
+visible case only, materializes the declared files in a fresh workspace and returns `exit_code`, `stdout`, `stderr`
+and declared SQLite query rows.
 
 ## Held-out rule
 
@@ -50,6 +79,8 @@ Require at least one excluded proposal session and at least one case; cases from
 | Deterministic regression | `REJECT` |
 | Clean improvement with held-out cases | `ACCEPT` |
 | No regression and no improvement | `INCONCLUSIVE` |
+| `direct` lane with recorded `direct_reason` and all gates exit 0 | `DIRECT`; integration `allow` |
+| Any other proposal-gate verdict or any gate command exits nonzero | integration `block` |
 
 ## Machine-readable contract
 
@@ -70,3 +101,4 @@ Require at least one excluded proposal session and at least one case; cases from
 | Digest recorded | `shasum -a 256 {spec path}` | exit 0; SHA-256 printed before any run |
 | Case pack provenance | {case-pack check command} | exit 0; proposal sessions absent; `held_out` true |
 | Redaction | {secret and home-path scan command} | exit 0; matches 0 |
+| Proposal gate contract | {proposal and probe path digest command} | exit 0; proposal, probe configuration and specification agree on `proposal_sessions` and `benchmark_id` |
