@@ -121,6 +121,35 @@ directory, runs the argv list without a shell, captures `exit_code`, bounded `st
 SQLite query rows. Oracle checks are `observation_equals`, `observation_contains_all` and `observation_forbidden`.
 The pack writes `manifest.json`, `cases.jsonl` and `oracles.json` exclusively; an existing output exits 2.
 
+### 7. Proposal gate
+
+Use `proposal_gate.py` to run one proposal from its frozen document to an integration decision. The proposal JSON
+schema is `benchmark-proposal/v1` and requires `proposal_id`, `class` (`keep`, `improve`, `cut`, `create`), `lane`,
+`target_artifacts`, `proposal_sessions`, and for `contract-probe` the `probe_config` and `spec` paths. `direct`
+requires a non-empty `direct_reason`.
+
+| Lane | When to use | Gate behaviour |
+|---|---|---|
+| `contract-probe` | Script, schema, ordering or CLI contract change | Builds the pack, runs baseline and candidate with the built-in adapter, scores, runs gate commands |
+| `direct` | Non-behavioral change with a recorded reason | Skips the benchmark, runs gate commands |
+| `decision-point` | Rule, profile, skill or template behavior | Returns `BLOCKED` until a configured answer adapter exists |
+| `workspace-replay` | Filesystem change with a declared manifest | Returns `BLOCKED` in the gate until a configured adapter exists |
+
+```sh
+python3 -B opencode/skills/coding-benchmark/scripts/proposal_gate.py \
+  --proposal {proposal.json} --candidate {candidate-opencode-dir} \
+  --baseline {baseline-opencode-dir} --output {decision-dir} \
+  --gate "{gate command 1}" --gate "{gate command 2}" --timeout 900
+```
+
+The gate writes a frozen probe configuration whose `proposal_sessions` come from the proposal, and requires the
+proposal, probe configuration and specification to agree on `proposal_sessions` and on `benchmark_id`; a disagreement
+is refused. It writes `{decision-dir}/decision.json` with
+`schema: benchmark-decision/v1`, `benchmark_verdict`, `gates`, `reasons` and `integration` (`allow` or `block`), and
+exits 0 only for `integration: allow`, 1 for `block`, and 2 for refusal. Gate commands are shell-free argument lists
+split with `shlex.split`; any non-zero exit, timeout or missing command blocks integration. Existing outputs are
+refused, never overwritten.
+
 ## Verdicts
 
 | Condition | Verdict |

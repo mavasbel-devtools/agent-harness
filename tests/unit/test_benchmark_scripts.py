@@ -1461,6 +1461,7 @@ class BenchmarkMutationKillingTests(unittest.TestCase):
         self.assertIn("timeout must be positive", err.getvalue())
 
         calls: list[float] = []
+        visible_cases: list[dict[str, object]] = []
 
         def fake_execute(
             _adapter: list[str],
@@ -1472,6 +1473,7 @@ class BenchmarkMutationKillingTests(unittest.TestCase):
             timeout: float,
         ) -> dict[str, object]:
             calls.append(timeout)
+            visible_cases.append(json.loads(_case_path.read_text(encoding="utf-8")))
             return {
                 "case_id": case_item["id"],
                 "arm": arm,
@@ -1501,6 +1503,10 @@ class BenchmarkMutationKillingTests(unittest.TestCase):
         ):
             self.assertEqual(run_benchmark.run(run_args), 0)
         self.assertEqual(calls, [30.0, 30.0])
+        self.assertEqual(
+            visible_cases,
+            [{"id": "c1"}, {"id": "c1"}],
+        )
         self.assertIn("run: 2/2 ok", stdout.getvalue())
         run_text = (nested / "run.json").read_text(encoding="utf-8")
         evidence_text = (nested / "evidence" / "baseline" / "c1.json").read_text(
@@ -2099,6 +2105,83 @@ class BenchmarkMutationKillingTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 workspace_replay.run(
                     ["--manifest", str(race_manifest), "--output", str(existing)]
+                )
+
+    def test_run_benchmark_visible_envelope_status_identity_and_guard(self) -> None:
+        """Visible cases omit only expected, status compares by equality, guard uses equality."""
+        base = self.root / "run-survivors"
+        base.mkdir()
+        spec = base / "spec.json"
+        spec.write_text('{"benchmark_id": "b"}', encoding="utf-8")
+        pack = base / "pack"
+        pack.mkdir()
+        (pack / "manifest.json").write_text('{"case_count": 1}', encoding="utf-8")
+        (pack / "cases.jsonl").write_text(
+            '{"a": "keep", "id": "c1", "expected": "e"}\n', encoding="utf-8"
+        )
+        candidate = base / "candidate"
+        candidate.mkdir()
+        baseline = base / "baseline"
+        baseline.mkdir()
+        visible: list[dict[str, object]] = []
+
+        def fake_execute(
+            _adapter: list[str],
+            case_item: dict[str, object],
+            case_path: Path,
+            arm: str,
+            _candidate: Path,
+            _baseline: Path,
+            _timeout: float,
+        ) -> dict[str, object]:
+            visible.append(json.loads(case_path.read_text(encoding="utf-8")))
+            return {
+                "case_id": case_item["id"],
+                "arm": arm,
+                "status": bytearray(b"ok").decode("utf-8"),
+                "answer": "e",
+            }
+
+        stream = io.StringIO()
+        with (
+            patch.object(run_benchmark, "execute_case", fake_execute),
+            redirect_stdout(stream),
+        ):
+            self.assertEqual(
+                run_benchmark.run(
+                    [
+                        "--spec",
+                        str(spec),
+                        "--case-pack",
+                        str(pack),
+                        "--candidate",
+                        str(candidate),
+                        "--baseline",
+                        str(baseline),
+                        "--adapter",
+                        "true",
+                        "--output",
+                        str(base / "out"),
+                    ]
+                ),
+                0,
+            )
+        self.assertEqual(visible, [{"a": "keep", "id": "c1"}] * 2)
+        self.assertIn("run: 2/2 ok", stream.getvalue())
+        source = (SCRIPTS / "run_benchmark.py").read_text(encoding="utf-8")
+        target = SCRIPTS / "run_benchmark.py"
+        with patch.object(sys, "argv", ["prog"]), redirect_stderr(io.StringIO()):
+            exec(  # noqa: S102
+                compile(source, str(target), "exec"),
+                {"__name__": "A", "__file__": str(target)},
+            )
+            with self.assertRaises(SystemExit):
+                exec(  # noqa: S102
+                    compile(source, str(target), "exec"),
+                    {
+                        "__name__": bytearray(b"__main__").decode("utf-8"),
+                        "__file__": str(target),
+                    },
                 )
 
 

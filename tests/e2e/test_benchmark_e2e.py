@@ -266,6 +266,7 @@ class BenchmarkCommandTests(unittest.TestCase):
         adapter.write_text(
             "import json, os, sys\n"
             "pack=json.loads(open(sys.argv[1]).read())\n"
+            "assert 'expected' not in pack, pack\n"
             "answer='answer' if os.environ['BENCHMARK_CANDIDATE'].endswith('candidate') else 'wrong'\n"
             "print(json.dumps({'answer': answer}))\n",
             encoding="utf-8",

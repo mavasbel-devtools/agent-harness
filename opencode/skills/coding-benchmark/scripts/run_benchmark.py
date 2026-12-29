@@ -187,7 +187,12 @@ def run(argv: list[str]) -> int:
                         prefix="benchmark-case-"
                     ) as scratch:
                         case_path = Path(scratch) / "case.json"
-                        case_path.write_text(json.dumps(case), encoding="utf-8")
+                        visible = {
+                            key: value
+                            for key, value in case.items()
+                            if key != "expected"
+                        }
+                        case_path.write_text(json.dumps(visible), encoding="utf-8")
                         evidence = execute_case(
                             adapter,
                             case,

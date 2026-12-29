@@ -36,24 +36,36 @@ candidate run, draft the refusal and negative cases, freeze the digest of the sp
 then evaluate candidates. Never edit the frozen case pack or delete, skip or weaken a benchmark case after seeing a
 result. Never read credential, env_secret or account tables; redact secret-like values and home paths.
 
-1. **Freeze the benchmark contract.** Complete the specification template: benchmark id, proposal source sessions,
-   mode (`decision-point` first; `workspace-replay` only when a case manifest is available), case cap, seed, scoring
-   rule and the list of proposal sessions that must stay out of cases. Record the specification digest before running.
-2. **Build the case pack.** Run `build_cases.py` on a read-only snapshot into a new scratch directory, excluding every
-   proposal source session. Require `cases.jsonl`, `manifest.json` and `coverage.json`; a pre-existing output, missing
-   table, zero cases or overlapping proposal session exits nonzero and preserves existing files.
-3. **Run baseline and candidate.** Run `run_benchmark.py` with the frozen specification, case pack, both harness
-   directories, a command adapter and a fresh output directory. Each case runs in a fresh scratch workspace with a
-   bounded timeout; every timeout, nonzero exit or malformed response is recorded as non-ok evidence.
-4. **Score fail-closed.** Run `score_benchmark.py`. Missing or malformed evidence, overlapping proposal sessions or a
-   non-held-out case yields `BLOCKED` or `INCONCLUSIVE`; any case that baseline passed and candidate failed yields
-   `REJECT`; improvement over baseline on a non-empty held-out case pack with zero regressions yields `ACCEPT`.
-5. **Replay only when declared.** For `workspace-replay`, run `workspace_replay.py` with a manifest that lists the
+1. **Freeze the proposal and choose the lane.** Record proposal id, class, target artifacts, proposal source
+   sessions, lane and acceptance gates in a `benchmark-proposal/v1` JSON document. Route `contract-probe` for
+   deterministic script, schema, ordering and CLI changes; `decision-point` for rules, profiles, skills and template
+   behavior (requires a configured answer adapter, otherwise the lane is `BLOCKED`); `workspace-replay` for
+   filesystem changes; `direct` only for a non-behavioral change with a recorded `direct_reason`. Freeze the
+   specification: benchmark id, proposal sessions, case cap, seed, scoring rule and excluded sessions.
+2. **Build the case pack for the lane.** `contract-probe` runs `build_probes.py` on the probe configuration into a new
+   scratch directory; visible cases carry only the input and hidden oracles stay in `oracles.json`. `decision-point`
+   runs `build_cases.py` on a read-only snapshot, excluding every proposal source session. Require the lane's
+   manifest, cases and coverage files; a pre-existing output, missing table, zero cases or overlapping proposal
+   session exits nonzero and preserves existing files.
+3. **Run baseline and candidate.** Run `run_probe_benchmark.py` for `contract-probe` or `run_benchmark.py` for
+   `decision-point` with the frozen specification, case pack, both harness directories, a command adapter and a fresh
+   output directory. Each case runs in a fresh scratch workspace with a bounded timeout; every timeout, nonzero exit
+   or malformed response is recorded as non-ok evidence. The adapter never receives expected answers or oracles.
+4. **Score fail-closed.** Run `score_probe_benchmark.py` for `contract-probe` or `score_benchmark.py` for
+   `decision-point`. Missing or malformed evidence, overlapping proposal sessions or a non-held-out case yields
+   `BLOCKED`; any case that baseline passed and candidate failed yields `REJECT`; improvement over baseline on a
+   non-empty held-out case pack with zero regressions yields `ACCEPT`.
+5. **Run the proposal gate.** For a `contract-probe` or `direct` proposal, run `proposal_gate.py` with the proposal,
+   candidate and baseline directories, a fresh output directory and repeatable `--gate` commands. It runs the
+   lane, executes the gate commands, writes `decision.json` and exits 0 only when the verdict is `ACCEPT` or `DIRECT`
+   and every gate exits 0; otherwise it exits 1 and records `integration: block`. `decision-point` and
+   `workspace-replay` report `BLOCKED` in this gate until a configured adapter exists.
+6. **Replay only when declared.** For `workspace-replay`, run `workspace_replay.py` with a manifest that lists the
    source root and relative files. Reject absolute paths, `..`, missing entries, symlink escapes and existing output;
    copy only declared files into fresh scratch, run the optional adapter, capture diffs/artifacts and prove cleanup.
-6. **Report and hand off.** Complete the benchmark report with commands, digests, per-case evidence, verdict and
-   safety checks. A `REJECT`, `BLOCKED` or `INCONCLUSIVE` verdict stops promotion; return scope or contract changes
-   to planning.
+7. **Report and hand off.** Complete the benchmark report with commands, digests, per-case evidence, verdict and
+   safety checks. A `REJECT`, `BLOCKED` or `INCONCLUSIVE` verdict, or `integration: block`, stops promotion; return
+   scope or contract changes to planning.
 
 The script commands, options, defaults, examples and limits are in [the benchmark method](references/benchmark-method.md).
 

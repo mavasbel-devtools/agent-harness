@@ -71,7 +71,7 @@ For every code change, `coding-planning` selects `coding-quality` and records a 
 
 ## Dynamic benchmarks: usage tutorial
 
-Use `coding-benchmark` when a retrospective proposal or direct candidate changes rules, profiles, skills, templates or runtime behavior. A non-behavioral change can use the Direct lane and record why no benchmark is required. The complete command, option, default, limit, verdict and safety reference is [`opencode/skills/coding-benchmark/references/benchmark-method.md`](opencode/skills/coding-benchmark/references/benchmark-method.md).
+Use `coding-benchmark` when a retrospective proposal or direct candidate changes rules, profiles, skills, templates or runtime behavior. Choose the lane from the change: `contract-probe` for deterministic script, schema, ordering or CLI contracts; `decision-point` for rule, profile, skill or template behavior (needs a configured answer adapter, otherwise `BLOCKED`); `workspace-replay` for filesystem changes with a declared manifest; and `direct` only for a non-behavioral change with a recorded `direct_reason`. The complete command, option, default, limit, verdict and safety reference is [`opencode/skills/coding-benchmark/references/benchmark-method.md`](opencode/skills/coding-benchmark/references/benchmark-method.md).
 
 ![Flowchart: benchmark pipeline](diagrams/harness-benchmark-pipeline.drawio.svg)
 
@@ -128,6 +128,20 @@ python3 -B opencode/skills/coding-benchmark/scripts/workspace_replay.py \
 ```
 
 Replay accepts only relative paths under `source_root`; absolute paths, `..`, symlinks, missing files and escapes are refused. It copies declared files into fresh scratch, runs the optional adapter, and writes `result.json` with copied files, adapter status, changed and created files, and `cleanup_verified`. Success prints a summary and exits 0; unsafe input, missing source, symlink or existing output exits 2.
+
+### Step 5: proposal gate
+
+For a `contract-probe` or `direct` proposal, `proposal_gate.py` consumes a `benchmark-proposal/v1` JSON document and produces one decision:
+
+```sh
+python3 -B opencode/skills/coding-benchmark/scripts/proposal_gate.py \
+  --proposal /tmp/proposal.json --candidate /path/to/candidate-opencode \
+  --baseline /path/to/baseline-opencode --output /tmp/proposal-decision \
+  --gate "python3 -B -m unittest tests.unit.test_probe_benchmark_contract" \
+  --gate "python3 -B -m unittest tests.component.test_probe_benchmark_component"
+```
+
+The gate writes a frozen probe configuration with the proposal's `proposal_sessions`, requires the proposal, probe configuration and specification to agree on `proposal_sessions` and `benchmark_id`, runs `build_probes.py`, `run_probe_benchmark.py` and `score_probe_benchmark.py`, executes every `--gate` command without a shell, and writes `decision.json` with `benchmark_verdict`, `gates`, `reasons` and `integration`. It exits 0 only when the verdict is `ACCEPT` or `DIRECT` and every gate exits 0; any failure exits 1 with `integration: block`; invalid input exits 2. `decision-point` and `workspace-replay` report `BLOCKED` in this gate until a configured adapter exists. The adapter never receives expected answers or oracle checks.
 
 ### Safety and failure handling
 

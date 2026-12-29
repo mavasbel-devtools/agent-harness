@@ -363,3 +363,9 @@ benchmark/probe-adapter/component/negative	tests/component/test_probe_benchmark_
 benchmark/probe-run/component/negative	tests/component/test_probe_benchmark_component.py::ProbeComponentTests::test_oracle_sentinel_not_visible
 benchmark/probe-adapter/component/negative	tests/component/test_probe_benchmark_component.py::ProbeComponentTests::test_adapter_timeout_blocks
 benchmark/probe-run/component/negative	tests/component/test_probe_benchmark_component.py::ProbeComponentTests::test_adapter_timeout_blocks
+benchmark/proposal-gate/unit/positive	tests/unit/test_proposal_gate.py::ProposalGateUnitTests::test_load_proposal_valid_lanes
+benchmark/proposal-gate/unit/negative	tests/unit/test_proposal_gate.py::ProposalGateUnitTests::test_run_refusals_and_blocks
+benchmark/proposal-gate/component/positive	tests/component/test_proposal_gate_component.py::ProposalGateComponentTests::test_accept_positive
+benchmark/proposal-gate/component/negative	tests/component/test_proposal_gate_component.py::ProposalGateComponentTests::test_gate_failure_negative
+benchmark/proposal-gate/e2e/positive	tests/e2e/test_proposal_gate_e2e.py::ProposalGateCommandTests::test_accept_positive
+benchmark/proposal-gate/e2e/negative	tests/e2e/test_proposal_gate_e2e.py::ProposalGateCommandTests::test_reject_negative
