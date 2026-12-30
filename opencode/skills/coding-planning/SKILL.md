@@ -30,6 +30,10 @@ The planner and builder profiles own the phase order; `AGENTS.md` owns the unive
 
 Every behavior has one authoritative specification before implementation. The plan records a test-first ledger per step: specification authority, tests drafted with independent oracles, design-approved abstraction skeletons, red evidence before behavior, implementation scope, and green evidence after implementation. Draft every applicable unit, component, live and E2E test before implementation; E2E scenarios execute last through the real composition root. Never delete, skip or weaken a test to pass a gate.
 
+### Abstraction-first and design-artifact-first ordering
+
+Non-visually-rich work plans place the completion and consistency gate for all abstractions and contracts (OpenAPI, ports, domain objects for port arguments and return types) before any step implementing business logic, adapters, controllers, presenters, services, validations or other implementation modules. Visually rich work plans place the completion and consistency gate for all OpenPencil design artifacts (styles, tokens, atoms, molecules, organisms, templates, pages, mockups, prototypes as actual OpenPencil components) before any step exporting tokens or implementing UI code; implementation follows atoms, fragments, primitives, components, containers, layouts and slots.
+
 ### Select
 
 1. Inspect the repository, the request and the current authorization.
@@ -90,12 +94,14 @@ PLANNOTATOR_SHARE=disabled NO_ANON_PING=1 plannotator annotate "{absolute artifa
 
 - Selection: every row of the selection table decided with evidence; unknown rows = 0; every selected artifact has an absolute destination.
 - Plan: every step has its nine fields and a runnable gate; placeholders in gates = 0.
+- Ordering: no implementation step precedes its abstraction-first gate for non-visually-rich work or its design-artifact-first gate for visually rich work.
 - Review: the last round's `decision` is `approved` with zero high and medium findings.
 - Approval: `shasum -a 256 -c {plan}.sha256` prints `OK` (`AGENTS.md` section 3 Plans, approval, scratch).
 
 ## Stop and recovery
 
 - A missing or denied skill, an unknown selection row or a missing template blocks handoff; report it with its evidence.
+- A plan that places implementation before its abstraction-first or design-artifact-first gate blocks handoff.
 - A dismissed decision stops for the user's decision. A non-improving count stops the loop with the open findings reported.
 - A Plannotator failure is not a verdict: keep the artifact, report the failure and retry only within the review loop.
 - A withdrawn scope returns to the previous verified selection; unrelated work is preserved.

@@ -44,6 +44,17 @@ Follow specification-first, test-first delivery: author the allocation and decis
 
 This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
 
+### Abstraction-first principle (non-visually-rich work)
+
+For backend, CLI, library, service, API and other non-visually-rich modules, define all abstractions and contracts before implementation:
+
+1. Complete every applicable external contract specification, including OpenAPI for an HTTP API.
+2. Define every inbound and outbound port.
+3. Define every domain object used as a port argument or return type.
+4. Verify that ports, domain objects and external contracts are complete and mutually consistent.
+
+Until this gate passes, do not implement business logic, adapters, controllers, presenters, services, validations or other implementation modules. The specification-first, test-first rule still applies: draft tests and create only design-approved abstraction skeletons before behavior.
+
 ### Capability-to-code allocation
 
 1. Inspect entry points, existing capabilities, composition and dependency edges.
@@ -83,6 +94,7 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 
 - The plan binds the actual dependency, allocation and regression commands from the project definitions, each with its expected output.
 - Every source file is allocated to one node; outward dependencies of the core = 0.
+- Abstraction-first gate: every applicable external contract specification (including OpenAPI), every port and every domain object used as a port argument or return type is defined and consistent; business logic, adapters, controllers, presenters, services, validations and other implementation modules start only after this gate passes.
 - UI build starts only after the component-state matrix, directory responsibility map and framework, styling and state choices are approved; duplicate components are rejected.
 
 ### Evidence-backed decisions
@@ -96,6 +108,7 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 ### Capability-to-code allocation
 
 - Stop on an unallocated source file, an outward core dependency or an unexplained abstraction.
+- Stop when a port, port argument or return type, domain object or external contract is missing or inconsistent; complete the abstraction before implementation.
 - Recover by correcting the authoritative allocation; return changed approved scope to planning.
 - Preserve unrelated user code.
 

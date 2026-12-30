@@ -29,6 +29,17 @@ Follow specification-first, test-first delivery: author the experience, accessib
 
 This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
 
+### Design-artifact-first principle (visually rich work)
+
+For mobile app, web app, desktop app and other visually rich screens, define all design artifacts in OpenPencil before UI code:
+
+1. Define styles, tokens, atoms, molecules, organisms, templates, pages, mockups and prototypes.
+2. Author every artifact with actual OpenPencil components, not flat drawings or substitutes.
+3. Verify that tokens, styles, component hierarchy, states and prototypes are complete and mutually consistent.
+4. Record the OpenPencil document, page, frame, component and prototype evidence in the selected UI templates.
+
+Until this gate passes, do not implement UI code. After the gate passes, export tokens and implement UI code in order: atoms, fragments, primitives, components, containers, layouts and slots. Existing OpenPencil authoring, save, export and runtime proof rules still apply.
+
 1. Inspect users, tasks, current screens, token authority, platform, device matrix and existing findings.
    - Load `ui-ux-pro-max` and check each search result against the actual interaction and platform.
    - On an empty or off-topic result retry once; then label the guidance as general and record the gap. Never persist unverified guidance.
@@ -58,6 +69,7 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 ## Gate
 
 - Every UI visual records its OpenPencil `.fig` source path inside the project workspace, page ID, frame ID, exported evidence paths and authoring-reference evidence.
+- Design-artifact-first gate: every required style, token, atom, molecule, organism, template, page, mockup and prototype exists in OpenPencil as actual components and is consistent; UI code starts only after this gate passes, beginning with exported tokens and then atoms, fragments, primitives, components, containers, layouts and slots.
 - No drawio file, hand-written SVG or ad-hoc HTML/CSS mockup is accepted as a UI visual; drawio is reserved for diagrams through `coding-diagrams`, and OpenPencil exports never substitute for runtime proof.
 - The plan binds the real visual, interaction and manual assistive-technology checks, each with its expected result.
 - Every required state and device of the matrix has a recorded result.
@@ -66,6 +78,7 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 
 - Stop on a missing required guidance resource, an inaccessible recovery path or absent device evidence.
 - Stop when the OpenPencil MCP server, `get_authoring_reference` or export is unavailable, report the missing capability and create no fallback visual.
+- Stop when a required design artifact is missing, is not an actual OpenPencil component, or is inconsistent with the tokens, component hierarchy, states or prototypes; complete the design before UI code.
 - Preserve entered data and existing journeys; main may hold exposure or restore a compatible prior experience.
 - Return changed criteria to planning; visual similarity is never accessibility proof.
 - No guidance call installs tools or grants permissions.
