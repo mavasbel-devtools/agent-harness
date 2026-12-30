@@ -35,6 +35,10 @@ A plan is composed of ordered stages 1 through N. Each stage is a complete worki
 2. Complete every selected requirement with evidence. Use `none` with a reason only for a meaningless property.
 3. An unknown names its verifier and blocks the dependent step.
 
+## Pre-UI-build gate
+
+For any UI work, the plan records the approved component-state matrix, directory responsibility map and framework, styling and state-management choices before the first UI build step. Bind a real project check or mark the step blocked; never start UI build on unapproved choices. A duplicate component for an existing screen or block fails the gate and returns to coding-foundation design review.
+
 ## Step contracts
 Group the steps under their stage headings 1 through N. Each stage is a complete working increment that can be tested on its own; each step belongs to exactly one stage.
 

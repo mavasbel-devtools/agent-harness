@@ -20,6 +20,18 @@ Name writable paths, untouched paths, exact architecture nodes, contract/data ch
 
 Define rollback separately from forward repair: trigger, authorized owner, last reversible point, exact prior code/configuration/data state, and compatibility of effects created after rollout. Bind the rollback rehearsal and post-rollback invariant checks to real project commands in Regression gates. If data effects cannot be reversed safely, name the irreversible boundary and forward-repair procedure; block rollout until its authorization and rehearsal evidence exist.
 
+### Directory ownership and UI stack decisions
+
+Record the approved framework, styling and state-management choices for UI work, their evidence, the owning directories and the attributes that must not change. Link the architecture tree's directory responsibility map instead of repeating its dependency edges.
+
+| Decision | Approved choice | Evidence | Owning directory | Preserved invariant |
+|---|---|---|---|---|
+| Framework | {choice} | {source and approval} | {absolute directory} | {what cannot change} |
+| Styling | {choice} | {source and approval} | {absolute directory} | {what cannot change} |
+| State management | {choice} | {source and approval} | {absolute directory} | {what cannot change} |
+
+UI build is blocked until these decisions and the component-state matrix in user experience and interaction design are approved. A later change to the framework, styling, state management or directory map returns to planning before code changes.
+
 ### Test allocation
 
 Assign behavior/branch tests to unit, feature tests with port fakes to component, real dependency tests to live, and real composition-root use cases to E2E. Include negatives in each covering tier. Write unit/component/live with each feature; write and run E2E last. Apply `AGENTS.md` section 6 Code coverage, mutation, and granularity requirements without waivers.

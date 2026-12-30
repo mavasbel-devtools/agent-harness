@@ -53,13 +53,17 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
    Keep capability names stable across artifacts.
 3. Complete the [architecture tree](assets/templates/designs/documents/foundation/architecture-tree.md).
    - Record exact node names, source paths, inbound and outbound ports, adapter responsibilities, the composition root and each tier's source inventory.
+   - Record the directory responsibility map: directory, responsibility, owning architecture nodes and forbidden reverse dependencies.
    - Draw only dependencies supported by inspected code or approved implementation scope.
-4. Use the [code change](assets/templates/designs/documents/foundation/implementation-design.md) for before and after observable behaviour.
+4. For UI work, complete the component-state matrix in [user experience and interaction design](../coding-experience/assets/templates/designs/documents/experience/ui-ux-design.md) before the first UI build step.
+   - One screen or block maps to one component; each state is a row of that component, never a new component.
+   - Record the approved framework, styling and state-management choices and their owning directories in the [implementation design](assets/templates/designs/documents/foundation/implementation-design.md).
+5. Use the [code change](assets/templates/designs/documents/foundation/implementation-design.md) for before and after observable behaviour.
    Use the [component design](assets/templates/designs/documents/foundation/implementation-design.md) for owned state, operation walkthroughs and port interactions.
    Introduce a component only for a concrete use case.
-5. Walk invalid input, missing access, downstream failure, timeout and cancellation through the same allocation.
+6. Walk invalid input, missing access, downstream failure, timeout and cancellation through the same allocation.
    Assign each preserved invariant to a negative scenario and a responsible module.
-6. Get the architecture, product tree and sequence diagrams from `coding-diagrams`.
+7. Get the architecture, product tree and sequence diagrams from `coding-diagrams`.
 
 ### Evidence-backed decisions
 
@@ -79,6 +83,7 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 
 - The plan binds the actual dependency, allocation and regression commands from the project definitions, each with its expected output.
 - Every source file is allocated to one node; outward dependencies of the core = 0.
+- UI build starts only after the component-state matrix, directory responsibility map and framework, styling and state choices are approved; duplicate components are rejected.
 
 ### Evidence-backed decisions
 

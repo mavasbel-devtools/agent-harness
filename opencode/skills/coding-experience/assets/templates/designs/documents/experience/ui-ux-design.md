@@ -18,6 +18,16 @@ Explicitly load `ui-ux-pro-max` before choosing guidance. Use a design-system se
 
 Explain navigation hierarchy, information priority, progressive disclosure, focus movement, data preservation, and confirmation for irreversible actions. Link screen/component authorities for layout and state details.
 
+## Component-state matrix
+
+Complete this matrix before the first UI build step. Map each screen or block to one component; a new visual state adds a row for that component, never a second component. Record the owning path and the approved framework, styling and state-management choices.
+
+| Screen or block | One component | States (row each) | Owning path | Framework, styling and state decision |
+|---|---|---|---|---|
+| {screen or block} | {component name} | {default, loading, empty, error, disabled, etc.} | {absolute source path} | {approved decision and evidence} |
+
+A duplicate component for an existing screen or block fails design review. A new state without a row fails the pre-UI-build gate.
+
 ## OpenPencil journey visuals
 
 Author every journey wireframe, state visual and annotated flow visual with the `open-pencil` MCP server. Call `get_authoring_reference` before writing any design JSX; inspect existing documents with `list_documents`, pages with `list_pages` and the page tree, masters and overrides with `get_page_tree` before editing. Change only the pages or overrides this task authorizes, and refuse unauthorized overrides.

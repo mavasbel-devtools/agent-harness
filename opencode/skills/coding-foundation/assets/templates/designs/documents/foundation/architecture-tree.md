@@ -14,6 +14,16 @@ Select for code work that adds or changes responsibilities, dependencies, or com
 
 The domain core depends on no external system. Inbound adapters use inbound ports; outbound adapters implement outbound ports. Each adapter is one module at the port level. Port arguments and returns use abstraction types. Name the one composition root and its wiring responsibilities.
 
+## Directory responsibility map
+
+Record each directory that owns source, locale, style, state or test files, the behavior it owns and the architecture nodes that may depend on it. Record forbidden reverse dependencies explicitly before implementation.
+
+| Directory | Responsibility | Owning architecture node | Allowed dependents | Forbidden reverse dependency |
+|---|---|---|---|---|
+| {absolute directory path} | {single responsibility} | {exact node name} | {nodes} | {edges that must not appear} |
+
+The map is the path authority for the product tree, implementation design and delivery plan; a file outside its owning directory fails allocation review.
+
 ## Allowed dependency edges
 
 Record source node, target node, compile/runtime direction, reason, and forbidden reverse edge. Justify each abstraction by a port or two production implementations. Record processes, queues, caches, and stores only for an actual use case or measured constraint, including their failure modes.
