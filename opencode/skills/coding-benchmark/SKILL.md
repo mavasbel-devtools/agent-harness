@@ -60,12 +60,18 @@ result. Never read credential, env_secret or account tables; redact secret-like 
    lane, executes the gate commands, writes `decision.json` and exits 0 only when the verdict is `ACCEPT` or `DIRECT`
    and every gate exits 0; otherwise it exits 1 and records `integration: block`. `decision-point` and
    `workspace-replay` report `BLOCKED` in this gate until a configured adapter exists.
-6. **Replay only when declared.** For `workspace-replay`, run `workspace_replay.py` with a manifest that lists the
+6. **Run at least three disposable agent-session attempts.** Give a fresh copy of the candidate harness to a fresh,
+   disposable copy of a held-out benchmark session workspace with the agent. Never run in the source session or modify
+   the source snapshot. Run the real agent in the copied session, execute every proposal gate command, and record one
+   `benchmark-session-attempt/v1` evidence file per attempt. Each attempt is independent and starts from a new copy.
+   Require at least three valid attempts and every gate exiting 0 in all three; fewer than three valid attempts or any
+   failed gate blocks integration. A failed attempt is never reused or repaired in place.
+7. **Replay only when declared.** For `workspace-replay`, run `workspace_replay.py` with a manifest that lists the
    source root and relative files. Reject absolute paths, `..`, missing entries, symlink escapes and existing output;
    copy only declared files into fresh scratch, run the optional adapter, capture diffs/artifacts and prove cleanup.
-7. **Report and hand off.** Complete the benchmark report with commands, digests, per-case evidence, verdict and
-   safety checks. A `REJECT`, `BLOCKED` or `INCONCLUSIVE` verdict, or `integration: block`, stops promotion; return
-   scope or contract changes to planning.
+8. **Report and hand off.** Complete the benchmark report with commands, digests, per-case evidence, attempt evidence,
+   verdict and safety checks. A `REJECT`, `BLOCKED` or `INCONCLUSIVE` verdict, fewer than three valid attempts, any
+   attempt gate failure, or `integration: block`, stops promotion; return scope or contract changes to planning.
 
 The script commands, options, defaults, examples and limits are in [the benchmark method](references/benchmark-method.md).
 
@@ -74,13 +80,14 @@ The script commands, options, defaults, examples and limits are in [the benchmar
 - Specification and case pack were frozen before evaluation; case pack has provenance and `held_out` metadata.
 - Proposal source sessions are excluded from cases; secret-like values and home paths do not appear in emitted files.
 - Every required evidence file exists, every case ran in fresh scratch, and cleanup is verified.
+- At least three valid disposable agent-session attempts exist; every gate passed in all three; the source session and snapshot were never modified.
 - Verdict is one of `ACCEPT`, `REJECT`, `BLOCKED`, `INCONCLUSIVE` and matches the method's verdict matrix.
 - No benchmark case was deleted, skipped or weakened after results were observed.
 
 ## Stop and recovery
 
-- Stop on missing specification, invalid snapshot tables, zero cases, existing output, adapter timeout or malformed
-  evidence; never overwrite an existing output directory or edit the snapshot.
+- Stop on missing specification, invalid snapshot tables, zero cases, existing output, adapter timeout, malformed
+  evidence, fewer than three valid agent-session attempts or any attempt gate failure; never overwrite an existing output directory or edit the snapshot.
 - Delete only an output directory this run created, after confirming it is under plan scratch; preserve all
   pre-existing files.
 - If workspace replay cannot prove path and cleanup safety, mark workspace mode blocked and keep decision-point mode.
@@ -89,5 +96,6 @@ The script commands, options, defaults, examples and limits are in [the benchmar
 ## Outputs
 
 - The frozen benchmark specification, case pack, run evidence and JSON result in scratch or an approved path.
-- The completed benchmark report with verdict, per-case outcomes, reasons and safety evidence.
+- At least three `benchmark-session-attempt/v1` evidence records for disposable agent-session attempts.
+- The completed benchmark report with verdict, per-case outcomes, attempt outcomes, reasons and safety evidence.
 - A pass/fail decision for promotion; candidate changes proceed only through the normal planning and installation flow.

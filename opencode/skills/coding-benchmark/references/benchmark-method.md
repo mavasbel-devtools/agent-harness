@@ -22,6 +22,9 @@ Use this reference for exact benchmark commands, options, defaults, limits, verd
 - Never read `credential`, `env_secret` or `account` tables. Emitted cases redact secret patterns and home paths.
 - Workspace replay accepts only relative file paths under `source_root`; absolute paths, `..`, symlinks, missing
   files and escapes are refused. Cleanup is verified before success.
+- Agent-session attempts run only in fresh disposable copies of a held-out session workspace under scratch; the
+  source session, snapshot and candidate harness directory stay read-only. At least three independent attempts are
+  required and no attempt may reuse another attempt's copy.
 
 ## Commands
 
@@ -150,17 +153,44 @@ exits 0 only for `integration: allow`, 1 for `block`, and 2 for refusal. Gate co
 split with `shlex.split`; any non-zero exit, timeout or missing command blocks integration. Existing outputs are
 refused, never overwritten.
 
+### 8. Disposable agent-session attempts
+
+After the proposal gate and before promotion, give a fresh copy of the candidate harness to a fresh, disposable copy
+of a held-out benchmark session workspace with the agent. A held-out session is any session that is not listed in
+`proposal_sessions`. Never run the agent in the source session or modify the source snapshot. For each attempt:
+
+1. Create a new scratch directory, copy the held-out session workspace into it, and copy the candidate harness into
+   the disposable session's harness location. Record the source session id and candidate harness digest.
+2. Run the real agent in the copied session, then execute every proposal gate command in that copied session's
+   workspace without modifying the frozen specification or case pack.
+3. Write `attempt-{n}.json` exclusively under `{decision-dir}/attempts/` with schema
+   `benchmark-session-attempt/v1`, `attempt` (`1`, `2` or `3`), `session_id`, `harness_digest`, `disposable_copy`
+   (the scratch path), `gates` (`command`, `exit_code`, `ok` for each gate), `agent_exit_code` and
+   `cleanup_verified`. Delete only the scratch copy this attempt created after recording cleanup evidence.
+
+Run at least three valid attempts. An attempt is valid only when its evidence file is present and well formed, the
+agent ran in its own fresh disposable copy, every gate command exited 0, and cleanup is verified. Every gate must
+exit 0 in all three attempts; a failed attempt is never reused, repaired in place or dropped from the record.
+
+| Attempt condition | Effect |
+|---|---|
+| Fewer than three valid attempts | `BLOCKED`; integration `block` |
+| Any attempt gate exits nonzero or agent run fails | `REJECT`; integration `block` |
+| Three valid attempts, all gates exit 0 in each | Proposal may proceed to integration |
+
 ## Verdicts
 
 | Condition | Verdict |
 |---|---|
 | Missing/malformed case evidence, proposal-session overlap, non-held-out cases | `BLOCKED` |
+| Fewer than three valid disposable agent-session attempts | `BLOCKED` |
 | Any deterministic regression (baseline pass, candidate fail) | `REJECT` |
 | More candidate passes than baseline with non-empty held-out cases and zero regressions | `ACCEPT` |
 | Valid evidence with no regression and no improvement | `INCONCLUSIVE` |
 
 ## Failure handling
 
-Stop on any nonzero exit or non-`ACCEPT` verdict when promoting a candidate. Preserve raw evidence, return scope or
-contract defects to planning, and delete only outputs created by the run after verifying ownership under scratch.
+Stop on any nonzero exit, fewer than three valid disposable agent-session attempts, any attempt gate failure or
+non-`ACCEPT` verdict when promoting a candidate. Preserve raw evidence, return scope or contract defects to planning,
+and delete only outputs created by the run after verifying ownership under scratch.
 Never edit a frozen case pack, specification or report evidence to force an accept.

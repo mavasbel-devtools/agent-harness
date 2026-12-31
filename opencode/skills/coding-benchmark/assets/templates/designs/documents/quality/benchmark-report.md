@@ -46,6 +46,14 @@ only and never receives expected answers or oracle checks.
 
 Counts: baseline passes `{n}`; candidate passes `{n}`; regressions `{n}`; missing evidence `{n}`.
 
+## Disposable agent-session attempts
+
+| Attempt | Session | Harness digest | Gate results | Agent exit | Copy cleaned |
+|---|---|---|---|---|---|
+| {1} | {held-out session id} | {SHA-256} | {command 1: exit 0; command 2: exit 0} | {exit code} | {true/false} |
+
+Valid attempts: `{n}` of at least `3`; failed attempts: `{n}`; all gates passed in all three attempts: `{true/false}`.
+
 ## Blocking reasons and limits
 
 {exact reasons from the scorer, or "none"; scope limits, unverified claims and approver}
@@ -58,4 +66,6 @@ Counts: baseline passes `{n}`; candidate passes `{n}`; regressions `{n}`; missin
 | Oracle separation | {command} | exit 0; adapter received visible cases only; oracles absent |
 | Secret and home-path scan | {command} | exit 0; matches 0 |
 | Scratch cleanup | {command} | exit 0; scratch absent |
+| Disposable session isolation | {command} | exit 0; 3 attempt files, fresh copies, source unchanged |
+| Attempt gate pass | {command} | exit 0; every gate exited 0 in all 3 valid attempts |
 | Report output exclusivity | {command} | exit 0; pre-existing outputs unchanged |

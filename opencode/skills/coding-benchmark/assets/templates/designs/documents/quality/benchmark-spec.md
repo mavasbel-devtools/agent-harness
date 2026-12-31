@@ -62,6 +62,21 @@ List every proposal source session that must be excluded from the case pack:
 Require at least one excluded proposal session and at least one case; cases from non-excluded sessions carry
 `held_out: true`. A case source overlapping a proposal session blocks the verdict.
 
+## Disposable agent-session attempts
+
+| Attempt rule | Frozen value |
+|---|---|
+| Held-out session source | {session-id not in `proposal_sessions`} |
+| Disposable copies | At least `3` fresh independent copies under scratch |
+| Harness copy | Fresh copy of the candidate harness per attempt |
+| Gate commands | {same proposal gate commands per attempt} |
+| Pass rule | Every gate exits `0` in all `3` valid attempts |
+| Isolation rule | Source session, snapshot and candidate directory stay read-only |
+
+Each attempt records `benchmark-session-attempt/v1` evidence with attempt number, session id, harness digest,
+disposable copy path, gate exit codes, agent exit code and cleanup verification. Fewer than three valid attempts
+yields `BLOCKED`; any failed attempt gate blocks integration.
+
 ## Expected oracle and scoring
 
 | Field | Rule |
@@ -89,6 +104,7 @@ Require at least one excluded proposal session and at least one case; cases from
   "benchmark_id": "{stable-id}",
   "proposal_sessions": ["{session-id}"],
   "mode": "decision-point",
+  "session_attempts": 3,
   "case_cap": 20,
   "seed": 0
 }
