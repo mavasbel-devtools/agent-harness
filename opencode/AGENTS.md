@@ -15,7 +15,7 @@ Higher-priority system and harness instructions remain authoritative. Within thi
 | Templates | The artifact's fields and structure |
 | Project artifacts | The actual decisions, commands, approvals and results |
 
-Tool roles are distinct and never interchangeable: the `open-pencil` MCP server authors UI/UX visuals for `coding-experience`; draw.io authors plan and design diagrams through `coding-diagrams`; Plannotator reviews plans and design documents.
+Tool roles are distinct and never interchangeable: the `open-pencil` MCP server authors UI/UX visuals for `coding-experience`; draw.io authors plan and design diagrams through `coding-diagrams`; Plannotator reviews plans and design documents. All UI/UX design reading, editing, saving and export use `open-pencil` MCP tools through `execute`; do not call `@open-pencil/cli` or another OpenPencil CLI from shell. When the MCP server is unreachable, record the failure and repair it or report `BLOCKED` instead of switching to the CLI.
 
 Every request loads `coding-planning`, which selects the other skills the request needs. Load a selected skill before its work and read only the templates it points to. A missing or denied skill blocks its work; reading its file is not a substitute for loading it. Skills and templates grant no permissions and waive no rule here. When two owners conflict, stop and report both sources.
 

@@ -44,6 +44,7 @@ Until this gate passes, do not implement UI code. After the gate passes, export 
    - Load `ui-ux-pro-max` and check each search result against the actual interaction and platform.
    - On an empty or off-topic result retry once; then label the guidance as general and record the gap. Never persist unverified guidance.
 2. Author every UI visual with OpenPencil through the `open-pencil` MCP server.
+   - All UI/UX design reading, editing, saving and export use `open-pencil` MCP tools through `execute`; do not call `@open-pencil/cli` or another OpenPencil CLI from shell. When the MCP server is unreachable, record the failure and repair it or report `BLOCKED` instead of switching to the CLI.
    - Call `get_authoring_reference` before writing any design JSX; then inspect existing documents with `list_documents`, pages with `list_pages` and the page tree, masters and overrides with `get_page_tree`.
    - Change only the pages, frames, components or overrides the task authorizes; never overwrite an unrelated `.fig` document, page, master or override, and refuse unauthorized overrides.
    - Save each visual's source as a `.fig` file inside the project workspace and export review evidence (PNG or SVG) from OpenPencil. Record the document path, page ID, frame ID, exported evidence paths and authoring-reference evidence in the selected UI templates.

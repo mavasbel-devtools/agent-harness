@@ -125,6 +125,28 @@ class UiTemplateOpenPencilContractTest(unittest.TestCase):
                 self.assertRegex(text, r"(?i)(?:block|missing openpencil)")
 
 
+class OpenPencilMcpOnlyContractTest(unittest.TestCase):
+    """The harness requires OpenPencil MCP tools and forbids CLI fallback."""
+
+    def test_agents_and_experience_skill_require_mcp_only(self) -> None:
+        """Both the global rule and the UI skill name the MCP-only boundary."""
+        for path in ("opencode/AGENTS.md", SKILL):
+            with self.subTest(path=path):
+                text = " ".join(read(path).split())
+                for token in (
+                    (
+                        "All UI/UX design reading, editing, saving and export use "
+                        "`open-pencil` MCP tools through `execute`"
+                    ),
+                    (
+                        "do not call `@open-pencil/cli` or another OpenPencil CLI "
+                        "from shell"
+                    ),
+                    "report `BLOCKED` instead of switching to the CLI",
+                ):
+                    self.assertIn(token, text)
+
+
 class ExperienceSkillOpenPencilContractTest(unittest.TestCase):
     """The coding-experience skill requires the OpenPencil authoring sequence."""
 
