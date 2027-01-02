@@ -19,6 +19,10 @@ Include authorization, cancellation, timeouts, data loss prevention, and depende
 ## Acceptance boundary
 
 State the entry condition and terminal result of each use case. Map leaves to architecture nodes by reference, not by adding technology to this tree. Record changed versus preserved behavior and the evidence proving preservation.
+## Canonical names
+
+Record a canonical name table for the repository, workspace directory, compose project, container and service; scan for every retired name and require zero occurrences before implementation closes.
+
 
 ## Required diagrams
 

@@ -56,6 +56,14 @@ Every UI visual in this plan is authored with the `open-pencil` MCP server; draw
 | Planned UI visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence | Gate |
 |---|---|---|---|---|---|---|
 | {screen or component visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} | {export inspection and runtime evidence commands} |
+## OpenPencil page and frame inventory gate
+
+Before design export, check every page and frame against the canonical page number, screen identity, modal-as-state frame, dimension, pagination and orphan rules; a missing screen, orphan page, pass-through screen or mismatched modal dimension blocks delivery.
+
+## Component reuse and sync gate
+
+Keep one component per screen or block with no duplicate component; reuse the shared component. Record the design digest and code commit before sync, and run visual regression against the updated design after sync.
+
 
 ## Required diagrams
 

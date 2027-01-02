@@ -27,6 +27,10 @@ The map is the path authority for the product tree, implementation design and de
 ## Allowed dependency edges
 
 Record source node, target node, compile/runtime direction, reason, and forbidden reverse edge. Justify each abstraction by a port or two production implementations. Record processes, queues, caches, and stores only for an actual use case or measured constraint, including their failure modes.
+## React Model-View-ViewModel architecture
+
+When React is the approved frontend framework, always use Model-View-ViewModel (MVVM). Dependencies point View -> ViewModel -> Model. View renders and forwards user events and has no direct domain or API dependency; ViewModel owns presentation state, commands, validation and one-way data flow and has no DOM dependency; Model owns domain data and API contracts.
+
 
 ## Required diagrams
 

@@ -29,6 +29,10 @@ Follow specification-first, test-first delivery: author the experience, accessib
 
 This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
 
+### React frontend architecture
+
+When React is the approved frontend framework, always use Model-View-ViewModel (MVVM). Model owns domain data and API contracts; View renders and forwards user events; ViewModel owns presentation state, commands, validation and one-way data flow. Dependencies point View -> ViewModel -> Model; View has no direct domain or API dependency and ViewModel has no DOM dependency.
+
 ### Design-artifact-first principle (visually rich work)
 
 For mobile app, web app, desktop app and other visually rich screens, define all design artifacts in OpenPencil before UI code:
@@ -71,6 +75,8 @@ Until this gate passes, do not implement UI code. After the gate passes, export 
 
 - Every UI visual records its OpenPencil `.fig` source path inside the project workspace, page ID, frame ID, exported evidence paths and authoring-reference evidence.
 - Design-artifact-first gate: every required style, token, atom, molecule, organism, template, page, mockup and prototype exists in OpenPencil as actual components and is consistent; UI code starts only after this gate passes, beginning with exported tokens and then atoms, fragments, primitives, components, containers, layouts and slots.
+- Before export, record the OpenPencil page and frame inventory: every page has a canonical page number and title, every screen appears exactly once, every modal is a state frame of its base screen with the same dimension and controls, no orphan or pass-through screen exists, and pagination, loading, empty and error states are listed.
+- Component reuse and sync gate: Keep one component per screen or block with no duplicate component; reuse the shared component. Record the design digest and code commit before sync, and run visual regression against the updated design after sync.
 - No drawio file, hand-written SVG or ad-hoc HTML/CSS mockup is accepted as a UI visual; drawio is reserved for diagrams through `coding-diagrams`, and OpenPencil exports never substitute for runtime proof.
 - The plan binds the real visual, interaction and manual assistive-technology checks, each with its expected result.
 - Every required state and device of the matrix has a recorded result.

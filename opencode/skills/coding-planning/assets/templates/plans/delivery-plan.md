@@ -23,6 +23,8 @@ State every deliverable, preserved behavior, non-goal, credential boundary and i
 ## Architecture and scenarios
 Link the product tree, the architecture tree, the selected document templates, the required diagrams and the positive and negative scenarios.
 
+Record one port map of local service ports and URLs per environment; generate the live OpenAPI viewer from routes, grouped by screen for each product group.
+
 ## Plan structure
 A plan is composed of ordered stages 1 through N. Each stage is a complete working increment that can be tested on its own, contains one or more steps, and ends green before the next stage starts. A plan has at most seven stages; when work seems to need more, move shared groundwork into an existing stage rather than adding another stage. Controls, extensions, skills and templates apply inside those stages and steps; none adds a stage of its own. The **plan** diagram shows every stage in order, with its steps and who runs each one.
 
@@ -37,7 +39,7 @@ A plan is composed of ordered stages 1 through N. Each stage is a complete worki
 
 ## Pre-UI-build gate
 
-For any UI work, the plan records the approved component-state matrix, directory responsibility map and framework, styling and state-management choices before the first UI build step. Bind a real project check or mark the step blocked; never start UI build on unapproved choices. A duplicate component for an existing screen or block fails the gate and returns to coding-foundation design review.
+For any UI work, the plan records the approved component-state matrix, directory responsibility map and framework, styling and state-management choices before the first UI build step. Bind a real project check or mark the step blocked; never start UI build on unapproved choices. A duplicate component for an existing screen or block fails the gate and returns to coding-foundation design review. When React is the approved framework, the plan records Model-View-ViewModel (MVVM) ownership for View, ViewModel and Model; dependencies point View -> ViewModel -> Model, View has no direct domain or API dependency, and ViewModel has no DOM dependency.
 
 ## Step contracts
 Group the steps under their stage headings 1 through N. Each stage is a complete working increment that can be tested on its own; each step belongs to exactly one stage.

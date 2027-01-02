@@ -50,6 +50,8 @@ This skill applies inside the plan's ordered stages and steps: a plan has stages
 
 ### Operate and recover from evidence
 
+Record a canonical name table for the repository, workspace directory, compose project, container and service; scan for every retired name and require zero occurrences before implementation closes.
+
 1. Inspect the environment and service identity, on-call owner, access, deployed version and actual signals.
    Preserve logs and the timeline before changing state. Missing telemetry or access blocks a readiness claim.
 2. Use the [operations](assets/templates/designs/documents/operations/operations.md) document for the objectives that link each signal to an action.

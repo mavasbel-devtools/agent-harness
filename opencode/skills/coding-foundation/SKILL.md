@@ -15,6 +15,10 @@ Create one authoritative decision, not an implementation plan disguised as a pro
 
 ## When to use
 
+### React frontend architecture
+
+When React is the approved frontend framework, always use Model-View-ViewModel (MVVM). Model owns domain data and API contracts; View renders and forwards user events; ViewModel owns presentation state, commands, validation and one-way data flow. Dependencies point View -> ViewModel -> Model; View has no direct domain or API dependency and ViewModel has no DOM dependency.
+
 ### Capability-to-code allocation
 
 - Any code change, and any new or changed user capability.
@@ -52,6 +56,10 @@ For backend, CLI, library, service, API and other non-visually-rich modules, def
 2. Define every inbound and outbound port.
 3. Define every domain object used as a port argument or return type.
 4. Verify that ports, domain objects and external contracts are complete and mutually consistent.
+
+Record one port map of local service ports and URLs per environment; generate the live OpenAPI viewer from routes, grouped by screen for each product group.
+
+Record a canonical name table for the repository, workspace directory, compose project, container and service; scan for every retired name and require zero occurrences before implementation closes.
 
 Until this gate passes, do not implement business logic, adapters, controllers, presenters, services, validations or other implementation modules. The specification-first, test-first rule still applies: draft tests and create only design-approved abstraction skeletons before behavior.
 

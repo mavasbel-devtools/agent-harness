@@ -32,6 +32,10 @@ Bind exact viewport dimensions, pixel ratio, browser/OS/rendering versions, them
 ## Isolation and cleanup
 
 Use fresh profiles and run-owned output directories; do not overwrite the canonical baselines during testing. Stop browsers and pending requests, remove owned candidate scratch images after evidence retention and prove zero active browsers/tasks and unapproved baseline modifications. Retain only declared baseline/candidate/diff evidence with its environment manifest.
+## Design-code sync and visual regression
+
+After design sync, keep one component per screen or block with no duplicate component; reuse the shared component. Record the design digest and code commit before sync, and run visual regression against the updated design after sync.
+
 
 ## Required diagrams
 

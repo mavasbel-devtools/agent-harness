@@ -30,7 +30,7 @@ Record the approved framework, styling and state-management choices for UI work,
 | Styling | {choice} | {source and approval} | {absolute directory} | {what cannot change} |
 | State management | {choice} | {source and approval} | {absolute directory} | {what cannot change} |
 
-UI build is blocked until these decisions and the component-state matrix in user experience and interaction design are approved. A later change to the framework, styling, state management or directory map returns to planning before code changes.
+Record one port map of local service ports and URLs per environment; generate the live OpenAPI viewer from routes, grouped by screen for each product group. Record a canonical name table for the repository, workspace directory, compose project, container and service; scan for every retired name and require zero occurrences before implementation closes. When React is the approved framework, always use Model-View-ViewModel (MVVM) and record View, ViewModel and Model ownership. Dependencies point View -> ViewModel -> Model; View has no direct domain or API dependency and ViewModel has no DOM dependency. UI build is blocked until these decisions and the component-state matrix in user experience and interaction design are approved. A later change to the framework, styling, state management or directory map returns to planning before code changes.
 
 ### Test allocation
 

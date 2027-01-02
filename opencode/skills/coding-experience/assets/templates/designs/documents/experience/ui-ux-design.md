@@ -37,6 +37,10 @@ Save each visual's source as a `.fig` file inside the project workspace and expo
 | Journey visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
 |---|---|---|---|---|---|
 | {journey visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+## OpenPencil page and frame inventory
+
+Record every page with a canonical page number and title, every screen exactly once, and every modal as a state frame of its base screen with the same dimension and controls. List pagination, loading, empty and error states. Refuse export when a page is orphan, a screen is a pass-through, or a modal dimension differs.
+
 
 ## Required diagrams
 

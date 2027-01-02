@@ -27,6 +27,8 @@ Follow specification-first, test-first delivery: author the interface and wire-c
 
 This skill applies inside the plan's ordered stages and steps: a plan has stages 1..N (at most seven), each a complete working increment that can be tested on its own and contains one or more steps. This skill adds no stage of its own.
 
+Record one port map of local service ports and URLs per environment; generate the live OpenAPI viewer from routes, grouped by screen for each product group.
+
 1. Inspect the actual producers, consumers, versions, fixtures and tool definitions. List every changed boundary separately.
    An unknown consumer or an unsupported tool blocks compatibility claims.
 2. Choose the native template for each boundary; never force an HTTP form onto another protocol:

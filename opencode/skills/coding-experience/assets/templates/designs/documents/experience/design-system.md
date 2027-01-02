@@ -33,6 +33,10 @@ Save each visual source as `.fig` inside the project workspace and export theme 
 | System visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
 |---|---|---|---|---|---|
 | {token or variant visual} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+## Component reuse and sync
+
+Keep one component per screen or block with no duplicate component; reuse the shared component. Record the design digest and code commit before sync, and run visual regression against the updated design after sync.
+
 
 ## Required diagrams
 

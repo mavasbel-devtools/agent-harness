@@ -9,6 +9,14 @@ Save each visual source as `.fig` inside the project workspace and export review
 | Screen or component visual | `.fig` document path | Page ID | Frame ID | Exported evidence paths | Authoring reference evidence |
 |---|---|---|---|---|---|
 | {screen layout or anatomy} | {workspace .fig path} | {page id} | {frame id} | {png or svg paths} | {reference evidence} |
+## OpenPencil page and frame inventory
+
+Record the canonical page number and title, the screen identity, its base screen and any modal state frame with dimension and controls. Pagination, loading, empty and error states are required rows; an orphan page, pass-through screen or mismatched modal dimension refuses export.
+
+## Component reuse and sync
+
+Keep one component per screen or block with no duplicate component; reuse the shared component. Record the design digest and code commit before sync, and run visual regression against the updated design after sync.
+
 
 ## Screen specification
 
